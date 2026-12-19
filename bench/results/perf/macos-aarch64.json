@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "generated_at_unix_s": 1797386024,
+  "host": {
+    "host_id": "macos-aarch64",
+    "os": "macos",
+    "arch": "aarch64",
+    "platform": "macos-arm64",
+    "cpu_brand": "Apple M1 Pro",
+    "host_slug": "apple-m1-pro",
+    "physical_cores": 10,
+    "logical_cores": 10,
+    "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "runtime": "tract",
+  "thread_mode": "1_thread",
+  "models": [
+    {
+      "id": "blazeface-short-range-onnx",
+      "format": "onnx",
+      "sha256": "2d83bf713a7bf67b1d8d65b3d4eb297a4f1029bce51cf0d9f7723046648f10a7",
+      "size_bytes": 425659
+    },
+    {
+      "id": "sface-2021dec-onnx",
+      "format": "onnx",
+      "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+      "size_bytes": 38696353
+    }
+  ],
+  "runs_count": 1,
+  "median_measurements": {
+    "cold_load_blazeface_ms": 30.8654,
+    "cold_load_sface_ms": 188.1339,
+    "cold_start_ms": 218.9993,
+    "peak_rss_bytes": 203784192,
+    "peak_rss_mb": 194.34375,
+    "preprocess_blazeface_us": {
+      "p50": 145.667,
+      "p95": 154.292,
+      "p99": 154.667,
+      "mean": 142.263
+    },
+    "align_umeyama_112_us": {
+      "p50": 167.0,
+      "p95": 169.416,
+      "p99": 175.709,
+      "mean": 166.959
+    },
+    "blazeface_infer_us": {
+      "p50": 2075.041,
+      "p95": 2116.0,
+      "p99": 2160.375,
+      "mean": 2076.234
+    },
+    "sface_infer_us": {
+      "p50": 16707.375,
+      "p95": 17196.667,
+      "p99": 17927.0,
+      "mean": 16647.135
+    },
+    "e2e_detect_align_embed_us": {
+      "p50": 18256.125,
+      "p95": 18860.167,
+      "p99": 19325.292,
+      "mean": 18352.017
+    },
+    "frame_convert_us": {
+      "p50": 424.625,
+      "p95": 444.958,
+      "p99": 451.667,
+      "mean": 417.262
+    },
+    "frame_convert_640x480_us": {
+      "p50": 460.375,
+      "p95": 474.959,
+      "p99": 488.959,
+      "mean": 450.242
+    },
+    "frame_convert_1920x1080_us": {
+      "p50": 429.792,
+      "p95": 455.25,
+      "p99": 489.625,
+      "mean": 423.644
+    },
+    "e2e_detect_align_embed_yuv_us": {
+      "p50": 18376.625,
+      "p95": 18869.292,
+      "p99": 19200.125,
+      "mean": 18421.159
+    }
+  },
+  "runs": [
+    {
+      "cold_load_blazeface_ms": 30.8654,
+      "cold_load_sface_ms": 188.1339,
+      "cold_start_ms": 218.9993,
+      "peak_rss_bytes": 203784192,
+      "peak_rss_mb": 194.34375,
+      "preprocess_blazeface_us": {
+        "p50": 145.667,
+        "p95": 154.292,
+        "p99": 154.667,
+        "mean": 142.263
+      },
+      "align_umeyama_112_us": {
+        "p50": 167.0,
+        "p95": 169.416,
+        "p99": 175.709,
+        "mean": 166.959
+      },
+      "blazeface_infer_us": {
+        "p50": 2075.041,
+        "p95": 2116.0,
+        "p99": 2160.375,
+        "mean": 2076.234
+      },
+      "sface_infer_us": {
+        "p50": 16707.375,
+        "p95": 17196.667,
+        "p99": 17927.0,
+        "mean": 16647.135
+      },
+      "e2e_detect_align_embed_us": {
+        "p50": 18256.125,
+        "p95": 18860.167,
+        "p99": 19325.292,
+        "mean": 18352.017
+      },
+      "frame_convert_us": {
+        "p50": 424.625,
+        "p95": 444.958,
+        "p99": 451.667,
+        "mean": 417.262
+      },
+      "frame_convert_640x480_us": {
+        "p50": 460.375,
+        "p95": 474.959,
+        "p99": 488.959,
+        "mean": 450.242
+      },
+      "frame_convert_1920x1080_us": {
+        "p50": 429.792,
+        "p95": 455.25,
+        "p99": 489.625,
+        "mean": 423.644
+      },
+      "e2e_detect_align_embed_yuv_us": {
+        "p50": 18376.625,
+        "p95": 18869.292,
+        "p99": 19200.125,
+        "mean": 18421.159
+      }
+    }
+  ],
+  "budget_evaluations": [
+    {
+      "id": "host-dev.macos-arm64.tract.cold_start.cold_ms",
+      "status": "active",
+      "stage": "cold_start",
+      "metric": "cold_ms",
+      "measured": 218.9993,
+      "limit": 277.5,
+      "headroom": 58.500699999999995,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.preprocess.p50_ms",
+      "status": "active",
+      "stage": "preprocess",
+      "metric": "p50_ms",
+      "measured": 0.145667,
+      "limit": 0.35,
+      "headroom": 0.204333,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.preprocess.p95_ms",
+      "status": "active",
+      "stage": "preprocess",
+      "metric": "p95_ms",
+      "measured": 0.154292,
+      "limit": 0.35,
+      "headroom": 0.19570799999999997,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.preprocess.p99_ms",
+      "status": "report",
+      "stage": "preprocess",
+      "metric": "p99_ms",
+      "measured": 0.154667,
+      "limit": 0.45,
+      "headroom": 0.295333,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect.p50_ms",
+      "status": "active",
+      "stage": "detect",
+      "metric": "p50_ms",
+      "measured": 2.075041,
+      "limit": 3.0,
+      "headroom": 0.9249589999999999,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect.p95_ms",
+      "status": "active",
+      "stage": "detect",
+      "metric": "p95_ms",
+      "measured": 2.116,
+      "limit": 3.0,
+      "headroom": 0.8839999999999999,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect.p99_ms",
+      "status": "report",
+      "stage": "detect",
+      "metric": "p99_ms",
+      "measured": 2.160375,
+      "limit": 3.5,
+      "headroom": 1.3396249999999998,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.align.p50_ms",
+      "status": "active",
+      "stage": "align",
+      "metric": "p50_ms",
+      "measured": 0.167,
+      "limit": 0.3,
+      "headroom": 0.13299999999999998,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.align.p95_ms",
+      "status": "active",
+      "stage": "align",
+      "metric": "p95_ms",
+      "measured": 0.16941599999999998,
+      "limit": 0.3,
+      "headroom": 0.130584,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.align.p99_ms",
+      "status": "report",
+      "stage": "align",
+      "metric": "p99_ms",
+      "measured": 0.175709,
+      "limit": 0.4,
+      "headroom": 0.22429100000000002,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.embed.p50_ms",
+      "status": "active",
+      "stage": "embed",
+      "metric": "p50_ms",
+      "measured": 16.707375,
+      "limit": 21.0,
+      "headroom": 4.292625000000001,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.embed.p95_ms",
+      "status": "active",
+      "stage": "embed",
+      "metric": "p95_ms",
+      "measured": 17.196667,
+      "limit": 22.0,
+      "headroom": 4.8033329999999985,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.embed.p99_ms",
+      "status": "report",
+      "stage": "embed",
+      "metric": "p99_ms",
+      "measured": 17.927,
+      "limit": 27.0,
+      "headroom": 9.073,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect_align_embed.p50_ms",
+      "status": "active",
+      "stage": "detect_align_embed",
+      "metric": "p50_ms",
+      "measured": 18.256125,
+      "limit": 23.0,
+      "headroom": 4.743874999999999,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect_align_embed.p95_ms",
+      "status": "active",
+      "stage": "detect_align_embed",
+      "metric": "p95_ms",
+      "measured": 18.860167,
+      "limit": 23.5,
+      "headroom": 4.639832999999999,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect_align_embed.p99_ms",
+      "status": "report",
+      "stage": "detect_align_embed",
+      "metric": "p99_ms",
+      "measured": 19.325292,
+      "limit": 29.0,
+      "headroom": 9.674707999999999,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.process.peak_rss_mb",
+      "status": "active",
+      "stage": "process",
+      "metric": "peak_rss_mb",
+      "measured": 194.34375,
+      "limit": 223.0,
+      "headroom": 28.65625,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.frame_convert.p50_ms",
+      "status": "active",
+      "stage": "frame_convert",
+      "metric": "p50_ms",
+      "measured": 0.424625,
+      "limit": 0.65,
+      "headroom": 0.22537500000000005,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.frame_convert.p95_ms",
+      "status": "active",
+      "stage": "frame_convert",
+      "metric": "p95_ms",
+      "measured": 0.444958,
+      "limit": 0.7,
+      "headroom": 0.25504199999999994,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.frame_convert.p99_ms",
+      "status": "report",
+      "stage": "frame_convert",
+      "metric": "p99_ms",
+      "measured": 0.451667,
+      "limit": 0.75,
+      "headroom": 0.298333,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.frame_convert_640x480.p95_ms",
+      "status": "report",
+      "stage": "frame_convert_640x480",
+      "metric": "p95_ms",
+      "measured": 0.474959,
+      "limit": 0.75,
+      "headroom": 0.275041,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.frame_convert_1920x1080.p95_ms",
+      "status": "report",
+      "stage": "frame_convert_1920x1080",
+      "metric": "p95_ms",
+      "measured": 0.45525,
+      "limit": 0.7,
+      "headroom": 0.24474999999999997,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect_align_embed_yuv.p50_ms",
+      "status": "active",
+      "stage": "detect_align_embed_yuv",
+      "metric": "p50_ms",
+      "measured": 18.376625,
+      "limit": 23.5,
+      "headroom": 5.123374999999999,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect_align_embed_yuv.p95_ms",
+      "status": "active",
+      "stage": "detect_align_embed_yuv",
+      "metric": "p95_ms",
+      "measured": 18.869292,
+      "limit": 24.0,
+      "headroom": 5.1307079999999985,
+      "passed": true
+    },
+    {
+      "id": "host-dev.macos-arm64.tract.detect_align_embed_yuv.p99_ms",
+      "status": "report",
+      "stage": "detect_align_embed_yuv",
+      "metric": "p99_ms",
+      "measured": 19.200125,
+      "limit": 29.5,
+      "headroom": 10.299875,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

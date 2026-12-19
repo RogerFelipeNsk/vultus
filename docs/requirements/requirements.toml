@@ -1,0 +1,1531 @@
+# Fonte da verdade dos requisitos do Vultus.
+# Validado por `cargo xtask docs` e usado para gerar `docs/requirements/REQUIREMENTS.md`.
+
+# --- CAP: Captura, pipeline de frames, feedback e UI ---
+
+[[req]]
+id = "REQ-CAP-001"
+title = "Captura automática de selfie por qualidade"
+statement = "O SDK deve disparar a captura automática da face assim que os critérios configurados de enquadramento e qualidade forem atendidos, sem exigir ação manual do usuário."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §3", "plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Fluxo padrão de captura automática no enrollment e na verificação."
+
+[[req]]
+id = "REQ-CAP-002"
+title = "Captura nativa no Android via CameraX"
+statement = "A integração de captura no Android deve utilizar a API nativa CameraX para adquirir frames e encaminhá-los ao core Rust."
+kind = "functional"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §3", "plan.md §4", "plan.md §18"]
+verification = "demo"
+status = "accepted"
+adrs = []
+notes = "Android é a plataforma piloto definida para o PoC e MVP."
+
+[[req]]
+id = "REQ-CAP-003"
+title = "Captura nativa no iOS via AVFoundation"
+statement = "A integração de captura no iOS deve utilizar o framework nativo AVFoundation para adquirir frames e encaminhá-los ao core Rust."
+kind = "functional"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §3", "plan.md §4", "plan.md §18"]
+verification = "demo"
+status = "accepted"
+adrs = ["ADR-0009"]
+notes = "Spike mínimo de compilação e inferência em iOS é antecipado para o PoC."
+
+[[req]]
+id = "REQ-CAP-004"
+title = "Feedback de orientação facial em tempo real"
+statement = "O SDK deve emitir em tempo real eventos estruturados de orientação cobrindo rosto fora da área, distância inadequada, iluminação insuficiente, movimento excessivo, múltiplos rostos, olhos fechados, ângulo inadequado e reflexos ou obstruções."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Sinalização de olhos fechados aplica-se quando relevante ao estágio ou desafio."
+
+[[req]]
+id = "REQ-CAP-005"
+title = "Interface padrão personalizável"
+statement = "O SDK deve disponibilizar interface gráfica pronta de captura com parâmetros configuráveis de estilo e textos pelo aplicativo integrador."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §3", "plan.md §5"]
+verification = "demo"
+status = "accepted"
+adrs = []
+notes = "Permite adoção rápida sem exigir construção de tela própria."
+
+[[req]]
+id = "REQ-CAP-006"
+title = "API headless de eventos e estados de captura"
+statement = "O SDK deve expor stream ou callbacks públicos de eventos e estados de captura para que integradores construam interface própria sobre o core."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §3", "plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Desacopla a lógica de captura da camada visual."
+
+[[req]]
+id = "REQ-CAP-007"
+title = "Limite configurável de tentativas por política de risco"
+statement = "O fluxo de captura e autenticação deve impor um número máximo de tentativas configurável conforme o perfil de risco da operação."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Evita tentativas ilimitadas contra captura e verificação."
+
+[[req]]
+id = "REQ-CAP-008"
+title = "Timeout global de sessão de captura"
+statement = "Cada sessão de captura deve aplicar um timeout global configurável, encerrando o fluxo com estado determinístico ao atingir o prazo."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Impede sessões abertas indefinidamente na câmera."
+
+[[req]]
+id = "REQ-CAP-009"
+title = "Orientações acionáveis em falhas de captura"
+statement = "Ao falhar por qualidade ou timeout, o SDK deve retornar código específico e orientação acionável sobre a causa sempre que a exposição do motivo não comprometer controles antifraude."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Evita mensagens genéricas quando a causa for segura para o usuário final."
+
+[[req]]
+id = "REQ-CAP-010"
+title = "Especificação de acessibilidade e internacionalização na UI"
+statement = "Os requisitos de acessibilidade (leitores de tela e contraste) e o catálogo de idiomas das mensagens de captura devem estar especificados em documentação dedicada em `docs/` antes da fase Beta."
+kind = "quality"
+priority = "should"
+phase = "beta"
+sources = ["plan.md §16"]
+verification = "inspection"
+status = "proposed"
+adrs = []
+notes = "Inspeção do documento de especificação de UX e tabelas de localização em `docs/`."
+
+# --- ENR: Enrollment ---
+
+[[req]]
+id = "REQ-ENR-001"
+title = "Fluxo de enrollment offline completo"
+statement = "O SDK deve executar captura facial, avaliação de qualidade, liveness conforme política e criação de template de enrollment sem depender de conexão com backend."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §2", "plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Fluxo básico offline obrigatório."
+
+[[req]]
+id = "REQ-ENR-002"
+title = "Validação de qualidade antes da aceitação no enrollment"
+statement = "O fluxo de enrollment deve exigir aprovação pelo avaliador de qualidade facial antes de aceitar qualquer captura para extração de template."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §2", "plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Reduz templates degradados e FTE/FRR posteriores."
+
+[[req]]
+id = "REQ-ENR-003"
+title = "Protocolo e número de capturas de enrollment definidos no PoC"
+statement = "O protocolo definitivo de enrollment, fixando o número de capturas e regras de consistência entre frames, deve ser publicado em especificação técnica em `docs/` após experimentos no PoC."
+kind = "quality"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §5", "plan.md §16"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Avaliação experimental decide entre captura única ou múltiplas poses/ângulos."
+
+[[req]]
+id = "REQ-ENR-004"
+title = "Suporte a múltiplos templates por usuário"
+statement = "O modelo de identidade do SDK deve permitir armazenar e consultar um ou mais templates biométricos vinculados ao mesmo usuário."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §5", "plan.md §9"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Suporta múltiplas capturas de referência ou transição de versões."
+
+[[req]]
+id = "REQ-ENR-005"
+title = "Atualização facial e novo enrollment configuráveis"
+statement = "O SDK deve disponibilizar operação configurável para atualizar ou substituir templates em novo enrollment de usuário já cadastrado."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §5", "plan.md §9"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Sujeito à política de proteção contra account takeover (REQ-ENR-006)."
+
+[[req]]
+id = "REQ-ENR-006"
+title = "Autorização prévia no novo enrollment contra account takeover"
+statement = "A política de atualização e novo enrollment deve exigir verificação biométrica positiva contra o template existente ou prova explícita de autenticação externa antes de alterar templates vinculados ao usuário."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan-revised.md P4", "plan-revised.md A4"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Mitiga sequestro de conta por re-enrollment não autorizado."
+
+[[req]]
+id = "REQ-ENR-007"
+title = "Exclusão de validação civil e foto de documento no MVP"
+statement = "Os contratos públicos do SDK até o MVP não devem incluir módulo de validação de identidade civil nem comparação contra foto de documento, verificável pela inspeção das APIs públicas em `crates/`."
+kind = "constraint"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §2"]
+verification = "inspection"
+status = "accepted"
+adrs = []
+notes = "Validação civil do primeiro cadastro cabe ao fluxo integrador."
+
+# --- VER: Verificação 1:1 ---
+
+[[req]]
+id = "REQ-VER-001"
+title = "Verificação facial 1:1 offline"
+statement = "O SDK deve executar a verificação facial 1:1 comparando a captura atual contra o template associado a uma identidade sem depender de backend."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §2", "plan.md §3", "plan.md §5", "plan.md §18"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Requisito central do fluxo 1:1 offline-first."
+
+[[req]]
+id = "REQ-VER-002"
+title = "Localização do template pelo identificador na verificação"
+statement = "O fluxo de verificação 1:1 deve receber ou resolver o identificador do usuário para recuperar os templates correspondentes na camada de armazenamento."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §5"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Compatível com identificador externo ou interno."
+
+[[req]]
+id = "REQ-VER-003"
+title = "Avaliação separada dos sinais na verificação 1:1"
+statement = "Durante a verificação 1:1, o core deve avaliar de forma independente qualidade facial, liveness, similaridade e risco do dispositivo antes da decisão final."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §5", "plan.md §8", "plan.md §18"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Evita acoplamento opaco entre inferências distintas."
+
+[[req]]
+id = "REQ-VER-004"
+title = "Retorno estruturado com evidências técnicas permitidas"
+statement = "A verificação 1:1 deve retornar estrutura tipada contendo decisão, nível de assurance, metadados da sessão e somente as evidências técnicas autorizadas pela política de privacidade."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §5", "plan.md §10"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Estrutura evolui do MVP para o Alpha com evidências e assinatura."
+
+[[req]]
+id = "REQ-VER-005"
+title = "Exclusão de identificação facial 1:N no escopo 1.0"
+statement = "As APIs públicas do core Rust e bindings até a versão 1.0 não devem expor busca ou identificação biométrica 1:N, verificável por inspeção das interfaces públicas em `crates/` e bindings."
+kind = "constraint"
+priority = "must"
+phase = "v1"
+sources = ["plan.md §1"]
+verification = "inspection"
+status = "accepted"
+adrs = []
+notes = "Escopo inicial estritamente 1:1."
+
+# --- LIV: Liveness e antifraude / PAD ---
+
+[[req]]
+id = "REQ-LIV-001"
+title = "Análise inicial por liveness passivo"
+statement = "O pipeline de verificação e enrollment deve executar análise de liveness passivo sobre a captura facial antes de acionar desafios ativos."
+kind = "security"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §6"]
+verification = "eval"
+status = "accepted"
+adrs = []
+notes = "Minimiza fricção para usuários legítimos antes de desafios ativos."
+
+[[req]]
+id = "REQ-LIV-002"
+title = "Desafios ativos sob política de risco"
+statement = "O SDK deve solicitar desafios ativos de liveness quando a política configurada exigir confirmação adicional após a análise passiva."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §1", "plan.md §6"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Ativação condicionada ao risco ou resultado passivo inconclusivo."
+
+[[req]]
+id = "REQ-LIV-003"
+title = "Desafios ativos dinâmicos e configuráveis"
+statement = "O módulo de liveness ativo deve suportar seleção dinâmica e sequência configurável entre os desafios de virar a cabeça, aproximar/afastar o rosto, piscar e expressões faciais conforme suporte dos modelos."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §6"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Ordem e subconjunto configuráveis por política."
+
+[[req]]
+id = "REQ-LIV-004"
+title = "Detecção de ataques de apresentação físicos e em tela"
+statement = "O módulo de PAD deve ser avaliado contra ataques por fotografia impressa, fotografia em tela, replay de vídeo e máscaras/artefatos físicos com eficácia medida por cenários e indicadores documentados."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §1", "plan.md §6"]
+verification = "eval"
+status = "accepted"
+adrs = []
+notes = "Eficácia medida por cenários documentados, sem alegação de infalibilidade."
+
+[[req]]
+id = "REQ-LIV-005"
+title = "Mitigação contra câmeras virtuais e injeção de frames"
+statement = "As camadas de captura nativa e validação de pipeline devem detectar sinais de câmera virtual, injeção/substituição de frames e manipulação do pipeline de captura."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §1", "plan.md §6"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Complementa o PAD óptico na camada de captura."
+
+[[req]]
+id = "REQ-LIV-006"
+title = "Avaliação contra deepfakes e mídia sintética"
+statement = "A suíte de avaliação antifraude deve executar cenários controlados com deepfakes e mídia sintética e publicar APCER/BPCER obtidos antes da versão 1.0."
+kind = "security"
+priority = "should"
+phase = "beta"
+sources = ["plan.md §6"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Avaliação contínua diante da evolução de mídia sintética."
+
+[[req]]
+id = "REQ-LIV-007"
+title = "Coleta de sinais de root, jailbreak e emulador"
+statement = "O módulo de risco de dispositivo deve detectar indicadores de execução sob root, jailbreak ou emulador e expô-los como sinal estruturado para a política de decisão."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §6"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Complementa, sem substituir, atestação de plataforma."
+
+[[req]]
+id = "REQ-LIV-008"
+title = "Configuração explícita de política antifraude"
+statement = "A estrutura de política do SDK deve permitir configurar habilitação de liveness passivo/ativo, limite e sequência de desafios, tratamento de root/jailbreak/emulador e exigência de atestação."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §6"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Política parametrizável pelo integrador sem recompilar o core."
+
+# --- POL: Scores e política de decisão ---
+
+[[req]]
+id = "REQ-POL-001"
+title = "Separação entre score de similaridade e decisão de autenticação"
+statement = "A API do core deve manter o score de similaridade facial separado da decisão final de autenticação, impedindo que a similaridade isolada determine aprovação."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §5", "plan.md §8", "plan.md §18"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Invariante arquitetural contra bypass por alto score com falha de PAD."
+
+[[req]]
+id = "REQ-POL-002"
+title = "Combinação configurável dos quatro sinais independentes"
+statement = "O motor de política deve combinar os scores independentes de qualidade, similaridade facial, liveness e risco do dispositivo conforme critérios configuráveis de aprovação e rejeição."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §8"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Regras explícitas e auditáveis na camada de política."
+
+[[req]]
+id = "REQ-POL-003"
+title = "Tratamento configurável de resultados inconclusivos"
+statement = "Quando os sinais avaliados resultarem em estado inconclusivo, a camada de política deve aplicar a ação configurada entre nova tentativa, etapa adicional ou rejeição."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §6", "plan.md §8"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Respeita o limite global de tentativas configurado."
+
+[[req]]
+id = "REQ-POL-004"
+title = "Calibração empírica obrigatória de thresholds"
+statement = "Os thresholds padrão de qualidade, similaridade e PAD só podem ser publicados como definitivos após calibração empírica documentada em datasets com licença validada e análise de risco."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §8", "plan.md §16"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Proíbe valores mágicos sem evidência de FAR/FRR e APCER/BPCER."
+
+[[req]]
+id = "REQ-POL-005"
+title = "Registro da versão de política aplicada no resultado"
+statement = "Todo resultado de decisão emitido pelo core deve registrar o identificador e a versão da política utilizada na avaliação."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §8", "plan.md §12"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Necessário para auditoria e reprodutibilidade."
+
+# --- MOD: Modelos e inferência ---
+
+[[req]]
+id = "REQ-MOD-001"
+title = "Abstração substituível de runtime de inferência"
+statement = "A camada de modelos do core Rust deve isolar o motor de inferência atrás de interface abstrata permitindo trocar o runtime sem alterar a API pública do core."
+kind = "functional"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §3", "plan.md §7", "plan.md §18"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0009"]
+notes = "Evita aprisionamento a um único runtime de ML."
+
+[[req]]
+id = "REQ-MOD-002"
+title = "Execução adaptativa com fallback automático para CPU"
+statement = "O runtime de inferência deve suportar execução em CPU como linha de base, usar GPU ou NPU quando disponíveis e vantajosas em benchmark e reverter automaticamente para CPU diante de falha ou indisponibilidade."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §7", "plan.md §17"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0009"]
+notes = "Mitiga fragmentação de drivers e falhas em aceleradores móveis."
+
+[[req]]
+id = "REQ-MOD-003"
+title = "Avaliação de runtimes candidatos considerando fim do NNAPI"
+statement = "A avaliação técnica do PoC deve comparar os runtimes candidatos (ONNX Runtime, LiteRT, ncnn e tract) contemplando delegates ativos no Android 15+ após a descontinuação do NNAPI."
+kind = "quality"
+priority = "must"
+phase = "poc"
+sources = ["plan-revised.md L4"]
+verification = "analysis"
+status = "accepted"
+adrs = ["ADR-0009"]
+notes = "Documentar escolha recomendada e alternativas no ADR-0009."
+
+[[req]]
+id = "REQ-MOD-004"
+title = "Seleção de modelos baseada em benchmark em dispositivos físicos"
+statement = "A escolha de modelos comerciais definitivos para detecção, qualidade, embedding e PAD deve ser justificada por benchmarks reproduzíveis executados em dispositivos físicos das faixas alvo."
+kind = "quality"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §7", "plan.md §16"]
+verification = "bench"
+status = "accepted"
+adrs = ["ADR-0008"]
+notes = "Somente modelos pré-aprovados na auditoria de licença entram em benchmark."
+
+[[req]]
+id = "REQ-MOD-005"
+title = "Uso de modelos pré-treinados licenciáveis até o MVP"
+statement = "Até a entrega do MVP, o SDK deve utilizar modelos existentes comercialmente compatíveis otimizados para dispositivos móveis, sem depender de treinamento de modelo próprio, verificável no inventário em `models/registry.toml`."
+kind = "constraint"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §7"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0008"]
+notes = "Treinamento próprio só será avaliado após validação do MVP."
+
+[[req]]
+id = "REQ-MOD-006"
+title = "Proteção e entrega separada de pesos de modelos avançados"
+statement = "Antes de qualquer abertura pública do repositório, os pesos de modelos avançados comerciais devem possuir mecanismo definido em ADR e implementado para entrega separada ou cifra em repouso, verificável no empacotamento e carregador de modelos."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §6", "plan.md §14", "plan-revised.md L5", "plan-revised.md A4"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0008"]
+notes = "Evita extração trivial de modelos comerciais em repositório aberto."
+
+[[req]]
+id = "REQ-MOD-007"
+title = "Verificação de integridade de modelos na inicialização"
+statement = "O carregador de modelos deve validar o digest criptográfico esperado dos arquivos de modelo antes de carregá-los para execução."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §6"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0008"]
+notes = "Detecta adulteração local dos arquivos de pesos."
+
+# --- TPL: Templates e armazenamento ---
+
+[[req]]
+id = "REQ-TPL-001"
+title = "Camada de armazenamento de templates abstrata"
+statement = "O core deve abstrair o repositório de templates por interface configurável permitindo persistência local padrão ou implementação fornecida pelo integrador."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §9"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Desacopla representação criptografada do meio físico de armazenamento."
+
+[[req]]
+id = "REQ-TPL-002"
+title = "Criptografia autenticada de templates em repouso"
+statement = "Templates biométricos persistidos no armazenamento local ou no backend devem ser cifrados com cifra autenticada segundo o desenho criptográfico especificado."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §9", "plan.md §11", "plan.md §17"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Protege templates contra extração direta de armazenamento."
+
+[[req]]
+id = "REQ-TPL-003"
+title = "Especificação de proteção de chaves em Keystore e enclave Apple"
+statement = "O desenho criptográfico deve especificar o uso de Android Keystore e Apple Keychain/Secure Enclave para proteção das chaves dos templates, tratando explicitamente limites de aparelhos sem suporte forte de hardware."
+kind = "security"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §9", "plan.md §16"]
+verification = "analysis"
+status = "accepted"
+adrs = ["ADR-0003", "ADR-0005"]
+notes = "Keystore protege chaves, não o template automaticamente."
+
+[[req]]
+id = "REQ-TPL-004"
+title = "Versionamento de template por modelo extrator"
+statement = "O formato versionado de template deve armazenar identificador e versão do modelo extrator, recusando comparação direta contra embeddings gerados por modelo ou versão incompatível."
+kind = "functional"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §11", "plan-revised.md P4", "plan-revised.md A4"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Impede mistura silenciosa de embeddings incompatíveis."
+
+[[req]]
+id = "REQ-TPL-005"
+title = "Definição sobre descarte ou retenção cifrada da selfie original (D2)"
+statement = "A decisão D2 sobre descartar imediatamente a selfie original após extração do template ou permitir retenção cifrada para reextração deve estar registrada no `ADR-0005` antes da fase MVP, verificável por inspeção de `docs/adr/0005-*.md`."
+kind = "privacy"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §11", "plan.md §16", "plan-revised.md P4"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Padrão recomendado no ADR-0005 é descarte imediato por minimização LGPD."
+
+# --- LCY: Identidade, ciclo de vida e sincronização ---
+
+[[req]]
+id = "REQ-LCY-001"
+title = "Identificador externo ou geração interna de identidade"
+statement = "A API de ciclo de vida deve aceitar identificador externo fornecido pelo integrador ou gerar identificador interno único quando omitido."
+kind = "functional"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §5", "plan.md §9"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Flexibilidade para apps com ou sem cadastro prévio."
+
+[[req]]
+id = "REQ-LCY-002"
+title = "API rastreável de exclusão de templates"
+statement = "O SDK deve expor operação rastreável para exclusão de templates associados a um identificador de usuário no armazenamento local."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §2", "plan.md §9", "plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Atende requisitos de ciclo de vida e direitos do titular."
+
+[[req]]
+id = "REQ-LCY-003"
+title = "API rastreável de revogação de dispositivos"
+statement = "O sistema deve expor operação para revogar um dispositivo associado a uma identidade, invalidando seu uso em futuras sincronizações e autenticações online."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §2", "plan.md §9", "plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Complementada por especificação de propagação offline (REQ-LCY-005)."
+
+[[req]]
+id = "REQ-LCY-004"
+title = "Operação em dispositivo isolado com sincronização opcional"
+statement = "O SDK deve operar integralmente em dispositivos isolados sem sincronização e oferecer sincronização opcional cifrada de templates e metadados quando configurada."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §2", "plan.md §9"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Sincronização permanece estritamente opcional."
+
+[[req]]
+id = "REQ-LCY-005"
+title = "Especificação de propagação offline e resolução de conflitos"
+statement = "Antes da fase Alpha, documento de arquitetura deve especificar versionamento de sincronização, resolução de conflitos e propagação de revogações para dispositivos offline."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §9"]
+verification = "analysis"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Evita divergência entre dispositivos sincronizados após revogação ou re-enrollment."
+
+# --- OFF: Resultado offline, confiança e atestação ---
+
+[[req]]
+id = "REQ-OFF-001"
+title = "Níveis explícitos de assurance no resultado de verificação"
+statement = "O resultado da verificação deve declarar explicitamente o nível de assurance obtido entre `offline_unattested`, `offline_attested` e `online`."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §10", "plan-revised.md P3", "plan-revised.md A4"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Permite que a política do integrador diferencie garantia por contexto."
+
+[[req]]
+id = "REQ-OFF-002"
+title = "Vinculação não forjável do resultado offline a chave de hardware"
+statement = "O SDK deve oferecer modo opcional que vincula o sucesso da verificação 1:1 à liberação de operação criptográfica protegida por hardware (Keystore/Secure Enclave) em vez de retornar apenas booleano ao aplicativo."
+kind = "security"
+priority = "should"
+phase = "alpha"
+sources = ["plan-revised.md P3"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Eleva o custo de bypass por hooking em fluxos offline."
+
+[[req]]
+id = "REQ-OFF-003"
+title = "Payload offline assinado com sessão, timestamp e nonce"
+statement = "O resultado offline deve incluir assinatura digital sobre estrutura versionada contendo identificador de sessão, timestamp, nonce contra replay e evidências técnicas permitidas."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §10", "plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Mitiga reutilização de provas capturadas anteriormente."
+
+[[req]]
+id = "REQ-OFF-004"
+title = "Especificação de validade temporal e chaves do resultado offline"
+statement = "Antes do uso em produção crítica, protocolo versionado deve definir janelas de validade temporal, limitações de relógio local não confiável e gestão/verificação das chaves de assinatura offline."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §10", "plan.md §16", "plan-revised.md P3"]
+verification = "analysis"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Timestamp local isolado não garante horário confiável."
+
+[[req]]
+id = "REQ-OFF-005"
+title = "Declaração explícita de garantia baixa em modo offline sem atestação"
+statement = "A documentação técnica e de segurança do SDK em `docs/` deve declarar explicitamente que `offline_unattested` possui garantia baixa contra hooking e root em dispositivo do atacante, verificável por inspeção documental."
+kind = "compliance"
+priority = "must"
+phase = "alpha"
+sources = ["plan-revised.md P3"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Alinhado ao princípio de transparência nas limitações."
+
+[[req]]
+id = "REQ-OFF-006"
+title = "Atestação de dispositivo opcional controlada por política"
+statement = "O SDK deve integrar atestação nativa de dispositivo como módulo opcional, exigida ou dispensada dinamicamente pela política de risco configurada."
+kind = "security"
+priority = "should"
+phase = "alpha"
+sources = ["plan.md §6", "plan.md §10", "plan.md §16"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Principalmente integrada ao backend ou à verificação atestada."
+
+# --- BCK: Backend de referência ---
+
+[[req]]
+id = "REQ-BCK-001"
+title = "Backend de referência em Go opcional e independente do core"
+statement = "O backend de referência deve ser implementado inicialmente em Go como componente separado e opcional, sem acoplamento obrigatório para operação offline do core Rust, verificável pela ausência de dependências de rede obrigatórias em `crates/vultus-core`."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §1", "plan.md §3", "plan.md §10", "plan.md §18"]
+verification = "inspection"
+status = "accepted"
+adrs = []
+notes = "Contratos independentes da linguagem permitem substituição do servidor."
+
+[[req]]
+id = "REQ-BCK-002"
+title = "Gerenciamento de usuários no backend de referência"
+statement = "O backend de referência deve prover endpoints autenticados para cadastro, consulta e ciclo de vida de usuários associados às aplicações integradoras."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §10"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Escopo inicial previsto para fase Alpha."
+
+[[req]]
+id = "REQ-BCK-003"
+title = "Gerenciamento de aplicações, chaves e políticas no backend"
+statement = "O backend de referência deve prover operações para gerenciar aplicações integradoras, chaves públicas/de assinatura e distribuição de políticas de segurança."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §10"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Centraliza políticas quando o integrador opta por backend."
+
+[[req]]
+id = "REQ-BCK-004"
+title = "Endpoints de sincronização cifrada e revogação no backend"
+statement = "O backend de referência deve prover endpoints para sincronizar templates cifrados e registrar ou consultar revogações de dispositivos."
+kind = "functional"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §10"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "O servidor recebe somente templates cifrados, nunca biometria em texto claro."
+
+[[req]]
+id = "REQ-BCK-005"
+title = "Auditoria e observabilidade operacional no backend"
+statement = "O backend de referência deve registrar eventos de auditoria rastreáveis e exportar métricas operacionais sem persistir dados biométricos brutos nos logs."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §10", "plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Observabilidade respeita minimização biométrica."
+
+[[req]]
+id = "REQ-BCK-006"
+title = "Especificação OpenAPI com autenticação, idempotência e rate limit"
+statement = "Antes de liberar o backend Alpha, o repositório deve incluir especificação OpenAPI versionada em `docs/` definindo autenticação, chaves de idempotência para mutações e limites de rate limit, verificável por inspeção do arquivo de contrato."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §3", "plan.md §16"]
+verification = "inspection"
+status = "proposed"
+adrs = []
+notes = "Contratos de API independentes da linguagem do servidor."
+
+# --- SEC: Segurança ---
+
+[[req]]
+id = "REQ-SEC-001"
+title = "Defesa em camadas sem dependência de controle único"
+statement = "A arquitetura de segurança e antifraude deve combinar controles de captura, liveness, risco de dispositivo, criptografia e política sem depender de um único ponto de verificação para decisões de alto risco."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §1", "plan.md §17", "plan.md §18"]
+verification = "analysis"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Princípio estrutural de engenharia."
+
+[[req]]
+id = "REQ-SEC-002"
+title = "Gestão, rotação e revogação de chaves criptográficas"
+statement = "O sistema deve implementar ciclo de vida completo de chaves criptográficas (geração, rotação versionada e revogação) para cifra de templates, sincronização e assinatura de resultados."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §9", "plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0003", "ADR-0005"]
+notes = "Especificado no desenho criptográfico."
+
+[[req]]
+id = "REQ-SEC-003"
+title = "Entrega de threat model e desenho criptográfico até início do MVP"
+statement = "O threat model e o desenho criptográfico do Vultus devem ser concluídos como entregas bloqueadoras até o início do MVP, pois definem o formato de template, proteção de pesos e contrato offline."
+kind = "security"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §16", "plan-revised.md A1"]
+verification = "analysis"
+status = "accepted"
+adrs = ["ADR-0003", "ADR-0005"]
+notes = "Ajuste de roadmap A1: deixa de ser trabalho paralelo opcional."
+
+[[req]]
+id = "REQ-SEC-004"
+title = "Controle de acesso e segregação de responsabilidades"
+statement = "Os serviços e operações administrativas do backend devem aplicar controle de acesso baseado em escopo e segregação entre gestão de chaves, operação de políticas e leitura de auditoria."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Minimiza impacto de comprometimento de credencial única."
+
+[[req]]
+id = "REQ-SEC-005"
+title = "Auditoria contínua de vulnerabilidades em dependências"
+statement = "O pipeline de CI deve executar verificação automática de advisories, fontes e licenças de dependências (`cargo deny`) em cada build."
+kind = "security"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §11", "plan.md §13"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0001"]
+notes = "Já operacionalizado em `cargo xtask ci` (gate `deny`)."
+
+[[req]]
+id = "REQ-SEC-006"
+title = "Avaliação de vetores de hooking e adulteração de binário"
+statement = "Os testes de segurança da fase Beta devem avaliar e documentar contramedidas e limites residuais contra hooking em runtime (ex.: Frida) e adulteração do binário do SDK."
+kind = "security"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §6", "plan-revised.md P3"]
+verification = "analysis"
+status = "accepted"
+adrs = ["ADR-0003"]
+notes = "Limitações remanescentes devem ser publicadas antes da 1.0."
+
+[[req]]
+id = "REQ-SEC-007"
+title = "Criptografia autenticada em trânsito via TLS"
+statement = "Toda comunicação de rede entre o SDK e o backend de referência deve exigir canal TLS autenticado, rejeitando conexões em texto claro."
+kind = "security"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §6", "plan.md §9", "plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Mitiga interceptação de comunicação e templates em trânsito."
+
+# --- PRV: Privacidade e LGPD ---
+
+[[req]]
+id = "REQ-PRV-001"
+title = "Ausência de telemetria ativa por padrão"
+statement = "O SDK não deve transmitir telemetria, métricas operacionais ou eventos para servidores externos por padrão; qualquer envio deve depender de habilitação explícita (opt-in) pelo integrador, verificável por inspeção da configuração padrão e módulo de rede."
+kind = "privacy"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §11", "plan-revised.md L6"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0004"]
+notes = "Garante comportamento 100% offline sem tráfego oculto."
+
+[[req]]
+id = "REQ-PRV-002"
+title = "Telemetria opt-in estritamente sem dados biométricos"
+statement = "Quando habilitada por opt-in, a telemetria operacional nunca deve incluir imagens faciais, frames, embeddings ou templates biométricos, verificável por inspeção do schema de eventos em `docs/` e testes de serialização."
+kind = "privacy"
+priority = "must"
+phase = "alpha"
+sources = ["plan-revised.md L6"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0004"]
+notes = "Restringe telemetria apenas a métricas técnicas agregadas."
+
+[[req]]
+id = "REQ-PRV-003"
+title = "Minimização de dados biométricos desde o desenho"
+statement = "As estruturas persistidas e transmitidas pelo SDK devem conter apenas os atributos mínimos necessários ao fluxo configurado pelo integrador, verificável por inspeção dos schemas de template e resultado em `crates/`."
+kind = "privacy"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §11", "plan.md §18"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Princípio de Privacy by Design."
+
+[[req]]
+id = "REQ-PRV-004"
+title = "Proibição de dados biométricos brutos em logs"
+statement = "Os logs operacionais emitidos pelo core Rust, bindings nativos e backend não devem registrar imagens faciais, frames ou vetores de embedding."
+kind = "privacy"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0004"]
+notes = "Verificável por suíte automatizada de captura de logs durante fluxos de teste."
+
+[[req]]
+id = "REQ-PRV-005"
+title = "Retenção configurável de templates e registros de auditoria"
+statement = "A camada de armazenamento local e o backend devem permitir configurar prazos de retenção e executar expurgo de templates e logs expirados conforme política do integrador."
+kind = "privacy"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §11", "plan.md §16", "plan.md §17"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Suporta limitação do armazenamento prevista na LGPD."
+
+[[req]]
+id = "REQ-PRV-006"
+title = "Suporte técnico aos direitos dos titulares sob LGPD"
+statement = "O SDK e o backend devem expor operações rastreáveis de consulta de metadados, atualização, exclusão de templates e revogação de dispositivos para viabilizar o atendimento aos direitos dos titulares previstos na LGPD."
+kind = "compliance"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §11"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Fornece capacidade técnica ao controlador dos dados."
+
+[[req]]
+id = "REQ-PRV-007"
+title = "Neutralidade de base legal sem presumir consentimento único"
+statement = "Os fluxos, códigos de configuração e textos padrão do SDK não devem presumir consentimento como única base legal possível na LGPD, permitindo customização pelo integrador conforme análise jurídica aplicável, verificável por inspeção dos templates de UI e documentação."
+kind = "compliance"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §11"]
+verification = "inspection"
+status = "accepted"
+adrs = []
+notes = "Permite uso sob prevenção à fraude, execução contratual ou outra base aplicável."
+
+[[req]]
+id = "REQ-PRV-008"
+title = "Formalização jurídica de papéis, base legal, retenção e RIPD"
+statement = "Antes do lançamento em Beta, documentação jurídica e de privacidade publicada em `docs/` deve formalizar papéis de controlador/operador, matriz de bases legais, prazos recomendados de retenção e avaliação de necessidade de RIPD, verificável por inspeção documental."
+kind = "compliance"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §11", "plan.md §16"]
+verification = "inspection"
+status = "proposed"
+adrs = []
+notes = "Depende de revisão jurídica dedicada (tema LGPD §16)."
+
+# --- PRF: Performance, memória e tamanho ---
+
+[[req]]
+id = "REQ-PRF-001"
+title = "Metas de latência por estágio e faixa de dispositivo"
+statement = "O SDK deve ser medido e cumprir metas de latência `p50/p95/p99` diferenciadas por faixa (`low`, `mid`, `high`) para os estágios `cold_start`, `time_to_accepted_capture` e `frame_to_decision` especificadas em `docs/requirements/targets.toml`."
+kind = "performance"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §12", "plan.md §16", "plan-revised.md P5"]
+verification = "bench"
+status = "accepted"
+adrs = ["ADR-0006"]
+notes = "Substitui a meta única ambígua de 1.000 ms por estágios e faixas explícitas."
+
+[[req]]
+id = "REQ-PRF-002"
+title = "Meta separada para desafio ativo fora do limite de 1 segundo"
+statement = "O estágio `active_challenge` deve possuir meta própria em `docs/requirements/targets.toml` desvinculada do teto preliminar de 1.000 ms, pois envolve interação humana de vários segundos."
+kind = "performance"
+priority = "must"
+phase = "poc"
+sources = ["plan-revised.md P5"]
+verification = "bench"
+status = "accepted"
+adrs = ["ADR-0006"]
+notes = "Corrige incompatibilidade apontada na revisão P5."
+
+[[req]]
+id = "REQ-PRF-003"
+title = "Instrumentação separada de conversão de frames e subcomponentes de inferência"
+statement = "Os benchmarks do PoC devem medir e reportar separadamente latência `p50/p95/p99` dos componentes `frame_convert` (YUV→RGB e rotação), `detect`, `quality`, `embed` e `pad_passive` por faixa de dispositivo em `docs/requirements/targets.toml`."
+kind = "performance"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §12", "plan.md §16", "plan-revised.md P5", "plan-revised.md L7"]
+verification = "bench"
+status = "accepted"
+adrs = ["ADR-0006"]
+notes = "Conversão/rotação entre CameraX e Rust costuma dominar em aparelhos fracos."
+
+[[req]]
+id = "REQ-PRF-004"
+title = "Orçamento de pico de memória RSS por faixa de dispositivo"
+statement = "O pico de memória RSS durante inicialização e inferência deve respeitar os limites registrados por estágio e faixa em `docs/requirements/targets.toml`, usando 150 MB como premissa provisória pendente do ADR-0006."
+kind = "performance"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §12", "plan.md §16", "plan-revised.md P5"]
+verification = "bench"
+status = "accepted"
+adrs = ["ADR-0006"]
+notes = "Dispositivos concretos de referência dependem da decisão D4."
+
+[[req]]
+id = "REQ-PRF-005"
+title = "Orçamento de tamanho por componente distinguindo download e instalado"
+statement = "O tamanho dos artefatos do SDK deve ser medido e orçado em `docs/requirements/targets.toml` separando core por ABI, cada modelo e bindings (download vs. instalado) a partir da premissa preliminar de 30 MB."
+kind = "performance"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §12", "plan.md §16", "plan-revised.md P5"]
+verification = "bench"
+status = "accepted"
+adrs = ["ADR-0006"]
+notes = "Base direta para o orçamento automatizado em T06."
+
+[[req]]
+id = "REQ-PRF-006"
+title = "Medição de consumo de bateria e comportamento frio vs. quente"
+statement = "A suíte de benchmark até a fase Beta deve medir consumo de energia/bateria por sessão e comparar latências entre inicialização a frio (`cold_start`) e execuções aquecidas."
+kind = "performance"
+priority = "should"
+phase = "beta"
+sources = ["plan.md §12"]
+verification = "bench"
+status = "accepted"
+adrs = ["ADR-0006"]
+notes = "Monitora impacto térmico e energético em sessões consecutivas."
+
+# --- QA: Qualidade, benchmark e avaliação ---
+
+[[req]]
+id = "REQ-QA-001"
+title = "Avaliação biométrica com métricas FAR, FRR e EER"
+statement = "A suíte de avaliação deve calcular e reportar FAR, FRR e EER para a verificação facial 1:1."
+kind = "quality"
+priority = "must"
+phase = "mvp"
+sources = ["plan.md §1", "plan.md §12"]
+verification = "eval"
+status = "accepted"
+adrs = []
+notes = "Permite comparar modelos e calibrar thresholds."
+
+[[req]]
+id = "REQ-QA-002"
+title = "Avaliação antifraude com métricas APCER, BPCER e ACER"
+statement = "A suíte de avaliação antifraude deve calcular e reportar APCER, BPCER e ACER por espécie de ataque de apresentação."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan.md §1", "plan.md §12"]
+verification = "eval"
+status = "accepted"
+adrs = []
+notes = "Avalia eficácia real do PAD sem declarações absolutas."
+
+[[req]]
+id = "REQ-QA-003"
+title = "Medição de taxas de falha de aquisição e cadastro (FTA e FTE)"
+statement = "Os relatórios de avaliação biométrica devem medir e reportar Failure to Acquire (FTA) e Failure to Enroll (FTE) em conjuntos de captura controlados e em campo."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan-revised.md L2"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Captura impacto prático do gate de qualidade na usabilidade."
+
+[[req]]
+id = "REQ-QA-004"
+title = "Desagregação demográfica de métricas biométricas (fairness)"
+statement = "Antes da versão 1.0, a avaliação biométrica deve reportar FAR, FRR, FTA e FTE desagregados por grupos demográficos representativos do público brasileiro."
+kind = "quality"
+priority = "must"
+phase = "beta"
+sources = ["plan-revised.md L2"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Detecta disparidades por tom de pele, faixa etária e gênero."
+
+[[req]]
+id = "REQ-QA-005"
+title = "Adoção das normas ISO/IEC 30107-3, 19795, 29794-5 e CEN/TS 18099"
+statement = "Os protocolos e relatórios de avaliação de qualidade facial, biometria, PAD e ataques de injeção em `docs/` e `bench/` devem referenciar explicitamente ISO/IEC 29794-5, ISO/IEC 19795, ISO/IEC 30107-3 e CEN/TS 18099, verificável por inspeção documental."
+kind = "quality"
+priority = "must"
+phase = "poc"
+sources = ["plan-revised.md L1"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Estabelece vocabulário técnico comum e rigor metodológico."
+
+[[req]]
+id = "REQ-QA-006"
+title = "Metadados completos de reprodutibilidade em relatórios de benchmark"
+statement = "Todo relatório emitido pela suíte de testes e benchmarks deve registrar dataset, modelo de dispositivo, versão dos modelos, configuração aplicada e condições de execução."
+kind = "quality"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §12", "plan.md §18"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Garante comparabilidade histórica entre execuções."
+
+[[req]]
+id = "REQ-QA-007"
+title = "Regressão automatizada de desempenho e qualidade por mudança de modelo ou runtime"
+statement = "Toda alteração em modelo, pesos ou runtime de inferência deve disparar testes automatizados de regressão verificando variação dentro das tolerâncias de latência, memória e acurácia."
+kind = "quality"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §12", "plan.md §13"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Impede degradação silenciosa entre releases."
+
+[[req]]
+id = "REQ-QA-008"
+title = "Registro de taxa de falhas operacionais em dispositivos físicos"
+statement = "A suíte de validação em dispositivos físicos deve medir e publicar a taxa de falhas operacionais por plataforma, modelo de aparelho e versão de sistema antes da fase Beta."
+kind = "quality"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §12", "plan.md §13"]
+verification = "eval"
+status = "accepted"
+adrs = []
+notes = "Valida compatibilidade prática fora de emuladores."
+
+[[req]]
+id = "REQ-QA-009"
+title = "Alinhamento metodológico dos testes biométricos à ISO/IEC 19795"
+statement = "Os protocolos de cálculo e reporte de FAR, FRR e EER da suíte de avaliação biométrica devem seguir metodologia alinhada à norma ISO/IEC 19795."
+kind = "quality"
+priority = "must"
+phase = "mvp"
+sources = ["plan-revised.md L1"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Adiciona alinhamento normativo da revisão L1 sem alterar a obrigação base aceita em REQ-QA-001."
+
+[[req]]
+id = "REQ-QA-010"
+title = "Alinhamento metodológico da avaliação PAD à ISO/IEC 30107-3"
+statement = "Os protocolos de cálculo e reporte de APCER, BPCER e ACER da suíte antifraude devem seguir metodologia alinhada à norma ISO/IEC 30107-3."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan-revised.md L1"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Adiciona alinhamento normativo da revisão L1 sem alterar a obrigação base aceita em REQ-QA-002 e REQ-LIV-004."
+
+[[req]]
+id = "REQ-QA-011"
+title = "Alinhamento dos cenários de ataque de injeção à CEN/TS 18099"
+statement = "Os cenários de teste de câmera virtual, injeção de frames e manipulação do pipeline de captura devem seguir especificação alinhada à norma CEN/TS 18099."
+kind = "quality"
+priority = "must"
+phase = "alpha"
+sources = ["plan-revised.md L1"]
+verification = "eval"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Adiciona alinhamento normativo da revisão L1 complementar a REQ-LIV-005."
+
+# --- PLT: Plataformas, FFI e distribuição ---
+
+[[req]]
+id = "REQ-PLT-001"
+title = "Core compartilhado em Rust para processamento biométrico"
+statement = "O processamento de qualidade facial, extração de características, comparação 1:1 e política de liveness deve ser implementado no core compartilhado em Rust (`vultus-core`) reutilizado por todas as plataformas."
+kind = "functional"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §1", "plan.md §3", "plan.md §18"]
+verification = "test"
+status = "accepted"
+adrs = ["ADR-0002"]
+notes = "Elimina divergência de regras biométricas entre Android, iOS e bindings."
+
+[[req]]
+id = "REQ-PLT-002"
+title = "Validação piloto completa em Android físico no PoC e MVP"
+statement = "O fluxo ponta a ponta (captura CameraX → core Rust → enrollment e verificação 1:1) deve ser validado primeiro em dispositivo físico Android como plataforma piloto do PoC e MVP."
+kind = "functional"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §4", "plan.md §15"]
+verification = "demo"
+status = "accepted"
+adrs = []
+notes = "Reduz complexidade inicial antes de expandir para iOS e frameworks híbridos."
+
+[[req]]
+id = "REQ-PLT-003"
+title = "Matriz mínima de compatibilidade de SO, ABIs e hardware"
+statement = "Durante o PoC, uma matriz publicada em `docs/` deve definir versões mínimas suportadas de Android e iOS, ABIs alvo e requisitos mínimos de hardware equilibrando alcance e segurança, verificável por inspeção documental."
+kind = "constraint"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §4", "plan.md §16"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0006", "ADR-0009"]
+notes = "Versões de SO e ABIs ficam separadas da classificação de hardware de targets.toml."
+
+[[req]]
+id = "REQ-PLT-004"
+title = "Spike mínimo de compilação e inferência iOS no PoC"
+statement = "Na fase PoC, o projeto deve executar spike mínimo em iOS compilando o core Rust e executando inferência de um modelo em alvo Apple (sem interface gráfica completa)."
+kind = "functional"
+priority = "must"
+phase = "poc"
+sources = ["plan-revised.md L3", "plan-revised.md A3"]
+verification = "demo"
+status = "accepted"
+adrs = ["ADR-0009"]
+notes = "Valida portabilidade do core e runtime cedo antes do Beta."
+
+[[req]]
+id = "REQ-PLT-005"
+title = "Definição da abordagem de FFI no PoC"
+statement = "Durante o PoC, o projeto deve comparar UniFFI e C ABI manual em protótipo funcional e registrar a escolha arquitetural para os bindings nativos no ADR-0009, verificável por inspeção do ADR atualizado."
+kind = "quality"
+priority = "must"
+phase = "poc"
+sources = ["plan-revised.md L4", "plan-revised.md A3"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0009"]
+notes = "Considera ergonomia Kotlin/Swift e custo zero-copy de buffers de frame."
+
+[[req]]
+id = "REQ-PLT-006"
+title = "Pacote React Native reutilizando módulos nativos"
+statement = "Até a fase Beta, o SDK deve disponibilizar pacote npm para React Native que reutilize as integrações nativas Android/iOS e o core Rust."
+kind = "functional"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §3", "plan.md §4", "plan.md §15"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Mantém paridade funcional com os bindings nativos."
+
+[[req]]
+id = "REQ-PLT-007"
+title = "Pacote Flutter reutilizando módulos nativos"
+statement = "Até a fase Beta, o SDK deve disponibilizar pacote pub.dev para Flutter que reutilize as integrações nativas Android/iOS e o core Rust."
+kind = "functional"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §3", "plan.md §4", "plan.md §15"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Mantém paridade funcional com os bindings nativos."
+
+[[req]]
+id = "REQ-PLT-008"
+title = "Pacote Expo com Config Plugin"
+statement = "Até a fase Beta, o SDK deve disponibilizar pacote npm e Config Plugin para Expo compatível com development builds reutilizando o módulo nativo."
+kind = "functional"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §3", "plan.md §4", "plan.md §15"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Permite configuração automatizada de permissões de câmera e código nativo."
+
+[[req]]
+id = "REQ-PLT-009"
+title = "Empacotamento oficial para Android (Maven) e iOS (SPM/XCFramework)"
+statement = "Até a conclusão da fase Beta, os scripts de build e distribuição devem gerar artefatos validados para publicação via Maven (Android Kotlin/Java) e Swift Package Manager / XCFramework (iOS Swift), verificável por inspeção dos workflows e artefatos de empacotamento."
+kind = "functional"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §4", "plan.md §15"]
+verification = "inspection"
+status = "accepted"
+adrs = []
+notes = "Canais oficiais definidos em plan.md §4."
+
+# --- REL: Repositórios, CI/CD e releases ---
+
+[[req]]
+id = "REQ-REL-001"
+title = "Monorepo no PoC com separação reavaliada na transição MVP/Alpha"
+statement = "Durante o PoC, todo código e documentação residem no monorepo único conforme `ADR-0002`, reavaliando a separação em repositórios dedicados quando os contratos públicos estabilizarem, verificável pela estrutura do workspace."
+kind = "constraint"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §13"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0002"]
+notes = "Substitui criação imediata de múltiplos repositórios durante o PoC."
+
+[[req]]
+id = "REQ-REL-002"
+title = "Pipeline de CI em GitHub Actions"
+statement = "O projeto deve executar automaticamente em GitHub Actions os gates de formatação, policy, documentação, lint, testes unitários/integração e auditoria de dependências."
+kind = "quality"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §13"]
+verification = "test"
+status = "accepted"
+adrs = []
+notes = "Definido em `.github/workflows/ci.yml` via `cargo xtask ci`."
+
+[[req]]
+id = "REQ-REL-003"
+title = "Versionamento semântico e changelog nas releases"
+statement = "Toda release pública do SDK deve seguir Semantic Versioning (SemVer) com registro das alterações em `CHANGELOG.md` e suíte de testes aprovada, verificável por inspeção da tag, changelog e histórico do CI."
+kind = "quality"
+priority = "must"
+phase = "v1"
+sources = ["plan.md §13", "plan.md §15"]
+verification = "inspection"
+status = "accepted"
+adrs = []
+notes = "Padroniza evolução de contratos públicos."
+
+[[req]]
+id = "REQ-REL-004"
+title = "Matriz de compatibilidade entre versões de core, bindings e modelos"
+statement = "Cada release deve publicar matriz de compatibilidade indicando versões suportadas entre core Rust, bindings por plataforma e versões de modelos/templates, verificável em `docs/` e notas de release."
+kind = "quality"
+priority = "must"
+phase = "v1"
+sources = ["plan.md §13", "plan.md §15"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0005"]
+notes = "Previne falhas de integração por desalinhamento entre core e bindings."
+
+[[req]]
+id = "REQ-REL-005"
+title = "Controles de segurança de release (SBOM, assinatura e proveniência)"
+statement = "Antes da versão 1.0, o pipeline automatizado de release deve gerar SBOM dos artefatos publicados, assinatura criptográfica e atestado de proveniência verificável na saída do workflow."
+kind = "security"
+priority = "must"
+phase = "v1"
+sources = ["plan.md §13", "plan.md §16"]
+verification = "inspection"
+status = "proposed"
+adrs = []
+notes = "Endereça segurança da cadeia de suprimentos para distribuição oficial."
+
+# --- LEG: Licenciamento, governança e limites de alegações ---
+
+[[req]]
+id = "REQ-LEG-001"
+title = "Auditoria de licença de modelos, pesos e datasets antes de benchmark"
+statement = "Todo modelo pré-treinado, arquivo de pesos e dataset candidato no PoC deve estar registrado em `models/registry.toml` com `classification = \"green\"` (ou exceção registrada em ADR) antes da execução de benchmarks, verificável por inspeção do registro."
+kind = "compliance"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §7", "plan.md §16", "plan.md §17", "plan-revised.md P1", "plan-revised.md A2"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0008"]
+notes = "Impede investimento em pesos derivados de datasets não comerciais (ex.: MS1M/WebFace)."
+
+[[req]]
+id = "REQ-LEG-002"
+title = "Repositório privado e licença proprietária provisória antes da revisão jurídica"
+statement = "O repositório deve permanecer privado usando licença proprietária provisória (`LICENSE` e `LicenseRef-Proprietary` com `publish = false`) até definição jurídica formal prévia ao primeiro push público, verificável pelo gate `cargo xtask policy` e `ADR-0001`."
+kind = "compliance"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §14", "plan.md §16", "plan-revised.md P2", "plan-revised.md A2"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0001"]
+notes = "Commits públicos antigos sem licença clara são juridicamente irretratáveis."
+
+[[req]]
+id = "REQ-LEG-003"
+title = "Definição jurídica dos termos source-available e escopo de derivados"
+statement = "Antes da publicação externa do código, parecer jurídico documentado em `docs/` deve definir os termos definitivos (source-available ou dual licensing), esclarecendo se aplicativos comerciais que embutem o SDK configuram derivados proibidos de revenda, verificável por inspeção do documento jurídico e `LICENSE`."
+kind = "compliance"
+priority = "must"
+phase = "beta"
+sources = ["plan.md §14", "plan.md §16", "plan-revised.md P2"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0001"]
+notes = "Compatibilizar também com licenças das dependências via `deny.toml`."
+
+[[req]]
+id = "REQ-LEG-004"
+title = "Governança centralizada sem contribuições externas iniciais"
+statement = "O projeto deve manter aprovação centralizada de mudanças e releases oficiais, declarando explicitamente que não aceita contribuições externas inicialmente, verificável por inspeção de `CONTRIBUTING.md` e políticas do repositório."
+kind = "compliance"
+priority = "must"
+phase = "v1"
+sources = ["plan.md §14"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0001"]
+notes = "Preserva controle sobre o modelo comercial e IP durante fases iniciais."
+
+[[req]]
+id = "REQ-LEG-005"
+title = "Proibição de alegações absolutas ou certificação sem evidência"
+statement = "Documentação técnica, `README.md` e especificações não devem declarar certificação oficial, conformidade normativa ou resistência infalível a fraudes sem referenciar relatório de avaliação independente correspondente, verificável por inspeção em `docs/` e `README.md`."
+kind = "compliance"
+priority = "must"
+phase = "poc"
+sources = ["plan.md §1", "plan.md §6", "plan.md §11", "plan.md §17", "plan.md §18"]
+verification = "inspection"
+status = "accepted"
+adrs = ["ADR-0007"]
+notes = "Inclui publicação obrigatória de escopo, resultados e limitações conhecidas."

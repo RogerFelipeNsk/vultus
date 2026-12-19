@@ -1,0 +1,56 @@
+# Manifesto de artefatos de modelos usados pelo Vultus
+# Validado pelo gate `models` (sem rede) e baixado por `cargo xtask fetch-models` para models/cache/.
+
+schema_version = 1
+
+[[artifact]]
+id = "blazeface-short-range-tflite"
+model = "blazeface-short-range"
+usage = "distributable"
+format = "tflite"
+url = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite"
+sha256 = "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f"
+size_bytes = 229746
+notes = "Detector facial 128x128 RGB com 6 keypoints (Apache-2.0, green). Hash verificado com o ponteiro LFS oficial da comunidade LiteRT/MediaPipe."
+
+[[artifact]]
+id = "sface-2021dec-onnx"
+model = "sface-2021dec"
+usage = "internal-poc"
+format = "onnx"
+url = "https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx"
+sha256 = "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79"
+size_bytes = 38696353
+notes = "Reconhecimento facial 112x112 BGR (embedding float32 128-D). Modelo yellow restrito a PoC interno (ADR-0010); sha256 e size_bytes correspondem ao ponteiro Git LFS oficial do OpenCV Zoo."
+
+[[artifact]]
+id = "blazeface-short-range-onnx"
+model = "blazeface-short-range"
+usage = "distributable"
+format = "onnx"
+derived_from = "blazeface-short-range-tflite"
+converter = "tflite2onnx==0.4.1; onnx==1.23.2 (canonicalized initializer/value_info)"
+output_filename = "blaze_face_short_range.onnx"
+sha256 = "2d83bf713a7bf67b1d8d65b3d4eb297a4f1029bce51cf0d9f7723046648f10a7"
+size_bytes = 425659
+notes = "Derivado localmente de `blazeface-short-range-tflite` via `cargo xtask convert-models` para execução em ONNX Runtime e tract; preserva licença Apache-2.0."
+
+[[artifact]]
+id = "ediffiqa-tiny-2024jun-onnx"
+model = "ediffiqa-tiny-2024jun"
+usage = "internal-poc"
+format = "onnx"
+url = "https://github.com/opencv/opencv_zoo/raw/main/models/face_image_quality_assessment_ediffiqa/ediffiqa_tiny_jun2024.onnx"
+sha256 = "9426c899cc0f01665240cb7d9e7f98e18e24e456c178326c771a43da289bfc6a"
+size_bytes = 7272678
+notes = "Avaliação de qualidade facial 112x112 RGB NCHW [-1.0, 1.0] (CC-BY-4.0: OpenCV Zoo eDifFIQA(T) / Žiga Babnik et al., IEEE TBIOM 2024). Modelo yellow (treino VGGFace2) restrito a PoC interno (ADR-0010); sha256 e size_bytes do ponteiro Git LFS oficial do OpenCV Zoo."
+
+[[runtime_artifact]]
+id = "onnxruntime-macos-arm64"
+runtime = "onnxruntime"
+platform = "macos-arm64"
+url = "https://github.com/microsoft/onnxruntime/releases/download/v1.31.1/onnxruntime-osx-arm64-1.31.1.tgz"
+sha256 = "2e1344a1926ee50eb25b38153cb6992c3567515aef0e677a1a520a1798896d6f"
+size_bytes = 36936435
+dylib_relpath = "onnxruntime-osx-arm64-1.31.1/lib/libonnxruntime.1.31.1.dylib"
+notes = "Binário oficial Microsoft ONNX Runtime 1.31.1 (MIT, API 31) para carregamento dinâmico (`load-dynamic`) em avaliação de host macOS arm64."

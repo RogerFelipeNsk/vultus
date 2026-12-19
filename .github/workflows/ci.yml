@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  ci:
+    name: Quality Gates (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-deny 0.20.2
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny@0.20.2
+
+      - name: Fetch face fixtures (not versioned)
+        run: cargo xtask fetch-fixtures
+
+      - name: Run quality gates
+        env:
+          VULTUS_REQUIRE_FIXTURES: "1"
+        run: cargo xtask ci
+
+  selftest:
+    name: Gates Self-Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run gate self-tests
+        run: cargo xtask selftest
+
+  # Build release com `lto = "fat"` leva ~4 min limpo (vs ~4 s do `cargo xtask ci`),
+  # por isso `size` roda em job paralelo separado em `push`/`pull_request`.
+  size:
+    name: Binary Size Gate (macos-arm64)
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run size budget check
+        run: cargo xtask size
+
+  # `perf` fica fora do `ci` padrão devido ao ruído de runners compartilhados.
+  # Em runners do GitHub sem orçamentos para a CPU do runner (H1), `cargo xtask perf`
+  # funciona apenas como verificação/relatório informativo (avisa "sem orçamentos para esta máquina" e sai 0).
+  perf:
+    name: Performance Benchmark Report (manual / semanal)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Fetch face fixtures (not versioned)
+        run: cargo xtask fetch-fixtures
+
+      - name: Run perf report
+        run: cargo xtask perf
+
+  android:
+    name: Android AAR & Consumer Gate
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform, build-tools and NDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+
+      - name: Install pinned kotlinc 2.1.20 (JVM/JNI host proofs)
+        env:
+          KOTLINC_VERSION: "2.1.20"
+          KOTLINC_SHA256: a118197b0de55ffab2bc8d5cd03a5e39033cfb53383d6931bc761dec0784891a
+        run: |
+          set -euo pipefail
+          url="https://github.com/JetBrains/kotlin/releases/download/v${KOTLINC_VERSION}/kotlin-compiler-${KOTLINC_VERSION}.zip"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/kotlin-compiler.zip" "$url"
+          echo "${KOTLINC_SHA256}  $RUNNER_TEMP/kotlin-compiler.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/kotlin-compiler.zip" -d "$RUNNER_TEMP/kotlin"
+          echo "$RUNNER_TEMP/kotlin/kotlinc/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/kotlin/kotlinc/bin/kotlinc" -version
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Setup Rust toolchain (with Android targets)
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Fetch face fixtures (not versioned)
+        run: cargo xtask fetch-fixtures
+
+      - name: Build & verify Android AAR + consumer + negative proofs
+        run: |
+          cargo xtask android
+          cargo xtask android --selftest

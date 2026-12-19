@@ -1,0 +1,15 @@
+[package]
+name = "vultus-offline-poc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+coset = "=0.4.2"
+ring = "=0.17.14"
+vultus-core = { path = "../vultus-core", version = "0.0.0" }
+
+[lints]
+workspace = true

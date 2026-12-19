@@ -1,0 +1,645 @@
+fn vultus_core::model::FaceDetector::descriptor(&self) -> &vultus_core::model::ModelDescriptor
+fn vultus_core::model::FaceDetector::detect(&self, frame: &vultus_core::frame::FrameRef) -> core::result::Result<alloc::vec::Vec<vultus_core::model::FaceDetection>, vultus_core::model::InferenceError>
+fn vultus_core::model::FaceEmbedder::descriptor(&self) -> &vultus_core::model::ModelDescriptor
+fn vultus_core::model::FaceEmbedder::embed(&self, frame: &vultus_core::frame::FrameRef, face: core::option::Option<&vultus_core::model::FaceDetection>) -> core::result::Result<alloc::vec::Vec<f32>, vultus_core::model::InferenceError>
+fn vultus_core::model::PresentationAttackDetector::assess_presentation(&self, frame: &vultus_core::frame::FrameRef, face: core::option::Option<&vultus_core::model::FaceDetection>) -> core::result::Result<vultus_core::signals::LivenessAssessment, vultus_core::model::InferenceError>
+fn vultus_core::model::PresentationAttackDetector::descriptor(&self) -> &vultus_core::model::ModelDescriptor
+fn vultus_core::model::QualityAssessor::assess(&self, frame: &vultus_core::frame::FrameRef, face: core::option::Option<&vultus_core::model::FaceDetection>) -> core::result::Result<vultus_core::signals::QualityAssessment, vultus_core::model::InferenceError>
+fn vultus_core::model::QualityAssessor::descriptor(&self) -> &vultus_core::model::ModelDescriptor
+fn vultus_core::policy::DecisionPolicy::approval_floor(&self) -> &vultus_core::policy::ApprovalFloor
+fn vultus_core::policy::DecisionPolicy::evaluate(&self, signals: &vultus_core::signals::VerificationSignals) -> vultus_core::policy::PolicyVerdict
+fn vultus_core::policy::DecisionPolicy::policy_id(&self) -> &vultus_core::policy::PolicyId
+fn vultus_core::storage::TemplateRepository::create_exclusive(&self, subject: &vultus_core::storage::SubjectKey, batch: vultus_core::storage::TemplateBatch) -> core::result::Result<(), vultus_core::storage::StorageError>
+fn vultus_core::storage::TemplateRepository::delete_all(&self, subject: &vultus_core::storage::SubjectKey) -> core::result::Result<vultus_core::storage::DeletionReceipt, vultus_core::storage::StorageError>
+fn vultus_core::storage::TemplateRepository::read(&self, subject: &vultus_core::storage::SubjectKey) -> core::result::Result<vultus_core::storage::TemplateSet, vultus_core::storage::StorageError>
+impl core::clone::Clone for vultus_core::assurance::AssuranceLevel
+impl core::clone::Clone for vultus_core::auto_capture::CaptureObservation
+impl core::clone::Clone for vultus_core::auto_capture::CaptureUpdate
+impl core::clone::Clone for vultus_core::auto_capture::FrameSelection
+impl core::clone::Clone for vultus_core::auto_capture::SelectionId
+impl core::clone::Clone for vultus_core::capture::CaptureConfig
+impl core::clone::Clone for vultus_core::capture::CaptureEvent
+impl core::clone::Clone for vultus_core::capture::CaptureIssue
+impl core::clone::Clone for vultus_core::capture::CaptureSession
+impl core::clone::Clone for vultus_core::capture::CaptureState
+impl core::clone::Clone for vultus_core::error::Error
+impl core::clone::Clone for vultus_core::error::ErrorCode
+impl core::clone::Clone for vultus_core::frame::FrameOrientation
+impl core::clone::Clone for vultus_core::frame::FramePlanes
+impl core::clone::Clone for vultus_core::frame::FrameRef
+impl core::clone::Clone for vultus_core::frame::PixelFormat
+impl core::clone::Clone for vultus_core::frame::Rotation
+impl core::clone::Clone for vultus_core::frame::YuvRange
+impl core::clone::Clone for vultus_core::model::BoundingBox
+impl core::clone::Clone for vultus_core::model::FaceDetection
+impl core::clone::Clone for vultus_core::model::InferenceError
+impl core::clone::Clone for vultus_core::model::InferenceErrorKind
+impl core::clone::Clone for vultus_core::model::ModelDescriptor
+impl core::clone::Clone for vultus_core::model::ModelId
+impl core::clone::Clone for vultus_core::model::ModelTask
+impl core::clone::Clone for vultus_core::policy::ApprovalFloor
+impl core::clone::Clone for vultus_core::policy::InconclusiveAction
+impl core::clone::Clone for vultus_core::policy::PolicyId
+impl core::clone::Clone for vultus_core::policy::PolicyVerdict
+impl core::clone::Clone for vultus_core::policy::RejectionReason
+impl core::clone::Clone for vultus_core::policy::ThresholdPolicy
+impl core::clone::Clone for vultus_core::policy::ThresholdPolicyConfig
+impl core::clone::Clone for vultus_core::signals::DeviceRiskAssessment
+impl core::clone::Clone for vultus_core::signals::DeviceRiskFlag
+impl core::clone::Clone for vultus_core::signals::LivenessAssessment
+impl core::clone::Clone for vultus_core::signals::LivenessMode
+impl core::clone::Clone for vultus_core::signals::QualityAssessment
+impl core::clone::Clone for vultus_core::signals::QualityGate
+impl core::clone::Clone for vultus_core::signals::Score
+impl core::clone::Clone for vultus_core::signals::SignalOrigin
+impl core::clone::Clone for vultus_core::signals::Similarity
+impl core::clone::Clone for vultus_core::signals::SimilaritySignal
+impl core::clone::Clone for vultus_core::signals::VerificationSignals
+impl core::clone::Clone for vultus_core::storage::DeletionReceipt
+impl core::clone::Clone for vultus_core::storage::StorageError
+impl core::clone::Clone for vultus_core::storage::SubjectKey
+impl core::clone::Clone for vultus_core::storage::TemplateBatch
+impl core::clone::Clone for vultus_core::storage::TemplateSet
+impl core::clone::Clone for vultus_core::template::AcceptedCapture
+impl core::clone::Clone for vultus_core::template::Template
+impl core::clone::Clone for vultus_core::verification::EvidencePolicy
+impl core::clone::Clone for vultus_core::verification::SessionId
+impl core::clone::Clone for vultus_core::verification::VerificationEvidence
+impl core::cmp::Eq for vultus_core::assurance::AssuranceLevel
+impl core::cmp::Eq for vultus_core::auto_capture::CaptureUpdate
+impl core::cmp::Eq for vultus_core::auto_capture::FrameSelection
+impl core::cmp::Eq for vultus_core::auto_capture::SelectionId
+impl core::cmp::Eq for vultus_core::capture::CaptureConfig
+impl core::cmp::Eq for vultus_core::capture::CaptureEvent
+impl core::cmp::Eq for vultus_core::capture::CaptureIssue
+impl core::cmp::Eq for vultus_core::capture::CaptureSession
+impl core::cmp::Eq for vultus_core::capture::CaptureState
+impl core::cmp::Eq for vultus_core::error::Error
+impl core::cmp::Eq for vultus_core::error::ErrorCode
+impl core::cmp::Eq for vultus_core::frame::FrameOrientation
+impl core::cmp::Eq for vultus_core::frame::FramePlanes
+impl core::cmp::Eq for vultus_core::frame::FrameRef
+impl core::cmp::Eq for vultus_core::frame::PixelFormat
+impl core::cmp::Eq for vultus_core::frame::Rotation
+impl core::cmp::Eq for vultus_core::frame::YuvRange
+impl core::cmp::Eq for vultus_core::model::InferenceError
+impl core::cmp::Eq for vultus_core::model::InferenceErrorKind
+impl core::cmp::Eq for vultus_core::model::ModelDescriptor
+impl core::cmp::Eq for vultus_core::model::ModelId
+impl core::cmp::Eq for vultus_core::model::ModelTask
+impl core::cmp::Eq for vultus_core::policy::ApprovalProof
+impl core::cmp::Eq for vultus_core::policy::Decision
+impl core::cmp::Eq for vultus_core::policy::InconclusiveAction
+impl core::cmp::Eq for vultus_core::policy::PolicyId
+impl core::cmp::Eq for vultus_core::policy::PolicyVerdict
+impl core::cmp::Eq for vultus_core::policy::RejectionReason
+impl core::cmp::Eq for vultus_core::signals::DeviceRiskFlag
+impl core::cmp::Eq for vultus_core::signals::LivenessMode
+impl core::cmp::Eq for vultus_core::signals::SignalOrigin
+impl core::cmp::Eq for vultus_core::storage::DeletionReceipt
+impl core::cmp::Eq for vultus_core::storage::StorageError
+impl core::cmp::Eq for vultus_core::storage::SubjectKey
+impl core::cmp::Eq for vultus_core::verification::EvidencePolicy
+impl core::cmp::Eq for vultus_core::verification::SessionId
+impl core::cmp::Ord for vultus_core::model::ModelId
+impl core::cmp::Ord for vultus_core::storage::SubjectKey
+impl core::cmp::PartialEq for vultus_core::assurance::AssuranceLevel
+impl core::cmp::PartialEq for vultus_core::auto_capture::CaptureObservation
+impl core::cmp::PartialEq for vultus_core::auto_capture::CaptureUpdate
+impl core::cmp::PartialEq for vultus_core::auto_capture::FrameSelection
+impl core::cmp::PartialEq for vultus_core::auto_capture::SelectionId
+impl core::cmp::PartialEq for vultus_core::capture::CaptureConfig
+impl core::cmp::PartialEq for vultus_core::capture::CaptureEvent
+impl core::cmp::PartialEq for vultus_core::capture::CaptureIssue
+impl core::cmp::PartialEq for vultus_core::capture::CaptureSession
+impl core::cmp::PartialEq for vultus_core::capture::CaptureState
+impl core::cmp::PartialEq for vultus_core::error::Error
+impl core::cmp::PartialEq for vultus_core::error::ErrorCode
+impl core::cmp::PartialEq for vultus_core::frame::FrameOrientation
+impl core::cmp::PartialEq for vultus_core::frame::FramePlanes
+impl core::cmp::PartialEq for vultus_core::frame::FrameRef
+impl core::cmp::PartialEq for vultus_core::frame::PixelFormat
+impl core::cmp::PartialEq for vultus_core::frame::Rotation
+impl core::cmp::PartialEq for vultus_core::frame::YuvRange
+impl core::cmp::PartialEq for vultus_core::model::BoundingBox
+impl core::cmp::PartialEq for vultus_core::model::FaceDetection
+impl core::cmp::PartialEq for vultus_core::model::InferenceError
+impl core::cmp::PartialEq for vultus_core::model::InferenceErrorKind
+impl core::cmp::PartialEq for vultus_core::model::ModelDescriptor
+impl core::cmp::PartialEq for vultus_core::model::ModelId
+impl core::cmp::PartialEq for vultus_core::model::ModelTask
+impl core::cmp::PartialEq for vultus_core::policy::ApprovalFloor
+impl core::cmp::PartialEq for vultus_core::policy::ApprovalProof
+impl core::cmp::PartialEq for vultus_core::policy::Decision
+impl core::cmp::PartialEq for vultus_core::policy::InconclusiveAction
+impl core::cmp::PartialEq for vultus_core::policy::PolicyId
+impl core::cmp::PartialEq for vultus_core::policy::PolicyVerdict
+impl core::cmp::PartialEq for vultus_core::policy::RejectionReason
+impl core::cmp::PartialEq for vultus_core::policy::ThresholdPolicy
+impl core::cmp::PartialEq for vultus_core::policy::ThresholdPolicyConfig
+impl core::cmp::PartialEq for vultus_core::signals::DeviceRiskAssessment
+impl core::cmp::PartialEq for vultus_core::signals::DeviceRiskFlag
+impl core::cmp::PartialEq for vultus_core::signals::LivenessAssessment
+impl core::cmp::PartialEq for vultus_core::signals::LivenessMode
+impl core::cmp::PartialEq for vultus_core::signals::QualityAssessment
+impl core::cmp::PartialEq for vultus_core::signals::QualityGate
+impl core::cmp::PartialEq for vultus_core::signals::Score
+impl core::cmp::PartialEq for vultus_core::signals::SignalOrigin
+impl core::cmp::PartialEq for vultus_core::signals::Similarity
+impl core::cmp::PartialEq for vultus_core::signals::SimilaritySignal
+impl core::cmp::PartialEq for vultus_core::signals::VerificationSignals
+impl core::cmp::PartialEq for vultus_core::storage::DeletionReceipt
+impl core::cmp::PartialEq for vultus_core::storage::StorageError
+impl core::cmp::PartialEq for vultus_core::storage::SubjectKey
+impl core::cmp::PartialEq for vultus_core::storage::TemplateBatch
+impl core::cmp::PartialEq for vultus_core::storage::TemplateSet
+impl core::cmp::PartialEq for vultus_core::template::AcceptedCapture
+impl core::cmp::PartialEq for vultus_core::template::Template
+impl core::cmp::PartialEq for vultus_core::verification::EvidencePolicy
+impl core::cmp::PartialEq for vultus_core::verification::SessionId
+impl core::cmp::PartialEq for vultus_core::verification::VerificationEvidence
+impl core::cmp::PartialEq for vultus_core::verification::VerificationOutcome
+impl core::cmp::PartialOrd for vultus_core::model::ModelId
+impl core::cmp::PartialOrd for vultus_core::signals::Score
+impl core::cmp::PartialOrd for vultus_core::signals::Similarity
+impl core::cmp::PartialOrd for vultus_core::storage::SubjectKey
+impl core::convert::From<vultus_core::model::InferenceError> for vultus_core::error::Error
+impl core::convert::From<vultus_core::model::InferenceError> for vultus_core::model::InferenceError
+impl core::default::Default for vultus_core::capture::CaptureConfig
+impl core::default::Default for vultus_core::frame::FrameOrientation
+impl core::default::Default for vultus_core::frame::Rotation
+impl core::default::Default for vultus_core::frame::YuvRange
+impl core::default::Default for vultus_core::storage::InMemoryTemplateRepository
+impl core::default::Default for vultus_core::verification::EvidencePolicy
+impl core::error::Error for vultus_core::error::Error
+impl core::error::Error for vultus_core::model::InferenceError
+impl core::error::Error for vultus_core::storage::StorageError
+impl core::fmt::Debug for vultus_core::assurance::AssuranceLevel
+impl core::fmt::Debug for vultus_core::auto_capture::AutoCaptureSession
+impl core::fmt::Debug for vultus_core::auto_capture::CaptureObservation
+impl core::fmt::Debug for vultus_core::auto_capture::CaptureUpdate
+impl core::fmt::Debug for vultus_core::auto_capture::FrameSelection
+impl core::fmt::Debug for vultus_core::auto_capture::SelectionId
+impl core::fmt::Debug for vultus_core::capture::CaptureConfig
+impl core::fmt::Debug for vultus_core::capture::CaptureEvent
+impl core::fmt::Debug for vultus_core::capture::CaptureIssue
+impl core::fmt::Debug for vultus_core::capture::CaptureSession
+impl core::fmt::Debug for vultus_core::capture::CaptureState
+impl core::fmt::Debug for vultus_core::error::Error
+impl core::fmt::Debug for vultus_core::error::ErrorCode
+impl core::fmt::Debug for vultus_core::frame::FrameOrientation
+impl core::fmt::Debug for vultus_core::frame::FramePlanes
+impl core::fmt::Debug for vultus_core::frame::FrameRef
+impl core::fmt::Debug for vultus_core::frame::PixelFormat
+impl core::fmt::Debug for vultus_core::frame::Rotation
+impl core::fmt::Debug for vultus_core::frame::YuvRange
+impl core::fmt::Debug for vultus_core::model::BoundingBox
+impl core::fmt::Debug for vultus_core::model::FaceDetection
+impl core::fmt::Debug for vultus_core::model::InferenceError
+impl core::fmt::Debug for vultus_core::model::InferenceErrorKind
+impl core::fmt::Debug for vultus_core::model::ModelDescriptor
+impl core::fmt::Debug for vultus_core::model::ModelId
+impl core::fmt::Debug for vultus_core::model::ModelTask
+impl core::fmt::Debug for vultus_core::policy::ApprovalFloor
+impl core::fmt::Debug for vultus_core::policy::ApprovalProof
+impl core::fmt::Debug for vultus_core::policy::Decision
+impl core::fmt::Debug for vultus_core::policy::InconclusiveAction
+impl core::fmt::Debug for vultus_core::policy::PolicyId
+impl core::fmt::Debug for vultus_core::policy::PolicyVerdict
+impl core::fmt::Debug for vultus_core::policy::RejectionReason
+impl core::fmt::Debug for vultus_core::policy::ThresholdPolicy
+impl core::fmt::Debug for vultus_core::policy::ThresholdPolicyConfig
+impl core::fmt::Debug for vultus_core::signals::DeviceRiskAssessment
+impl core::fmt::Debug for vultus_core::signals::DeviceRiskFlag
+impl core::fmt::Debug for vultus_core::signals::LivenessAssessment
+impl core::fmt::Debug for vultus_core::signals::LivenessMode
+impl core::fmt::Debug for vultus_core::signals::QualityAssessment
+impl core::fmt::Debug for vultus_core::signals::QualityGate
+impl core::fmt::Debug for vultus_core::signals::Score
+impl core::fmt::Debug for vultus_core::signals::SignalOrigin
+impl core::fmt::Debug for vultus_core::signals::Similarity
+impl core::fmt::Debug for vultus_core::signals::SimilaritySignal
+impl core::fmt::Debug for vultus_core::signals::VerificationSignals
+impl core::fmt::Debug for vultus_core::storage::DeletionReceipt
+impl core::fmt::Debug for vultus_core::storage::InMemoryTemplateRepository
+impl core::fmt::Debug for vultus_core::storage::StorageError
+impl core::fmt::Debug for vultus_core::storage::SubjectKey
+impl core::fmt::Debug for vultus_core::storage::TemplateBatch
+impl core::fmt::Debug for vultus_core::storage::TemplateSet
+impl core::fmt::Debug for vultus_core::template::AcceptedCapture
+impl core::fmt::Debug for vultus_core::template::Template
+impl core::fmt::Debug for vultus_core::verification::EvidencePolicy
+impl core::fmt::Debug for vultus_core::verification::SessionId
+impl core::fmt::Debug for vultus_core::verification::VerificationEvidence
+impl core::fmt::Debug for vultus_core::verification::VerificationOutcome
+impl core::fmt::Display for vultus_core::error::Error
+impl core::fmt::Display for vultus_core::error::ErrorCode
+impl core::fmt::Display for vultus_core::model::InferenceError
+impl core::fmt::Display for vultus_core::model::ModelId
+impl core::fmt::Display for vultus_core::policy::PolicyId
+impl core::fmt::Display for vultus_core::storage::StorageError
+impl core::hash::Hash for vultus_core::assurance::AssuranceLevel
+impl core::hash::Hash for vultus_core::capture::CaptureIssue
+impl core::hash::Hash for vultus_core::error::ErrorCode
+impl core::hash::Hash for vultus_core::frame::FrameOrientation
+impl core::hash::Hash for vultus_core::frame::PixelFormat
+impl core::hash::Hash for vultus_core::frame::Rotation
+impl core::hash::Hash for vultus_core::frame::YuvRange
+impl core::hash::Hash for vultus_core::model::InferenceErrorKind
+impl core::hash::Hash for vultus_core::model::ModelId
+impl core::hash::Hash for vultus_core::model::ModelTask
+impl core::hash::Hash for vultus_core::policy::InconclusiveAction
+impl core::hash::Hash for vultus_core::policy::PolicyId
+impl core::hash::Hash for vultus_core::policy::RejectionReason
+impl core::hash::Hash for vultus_core::signals::DeviceRiskFlag
+impl core::hash::Hash for vultus_core::signals::LivenessMode
+impl core::hash::Hash for vultus_core::storage::SubjectKey
+impl core::hash::Hash for vultus_core::verification::SessionId
+impl core::marker::Copy for vultus_core::assurance::AssuranceLevel
+impl core::marker::Copy for vultus_core::capture::CaptureConfig
+impl core::marker::Copy for vultus_core::capture::CaptureIssue
+impl core::marker::Copy for vultus_core::error::ErrorCode
+impl core::marker::Copy for vultus_core::frame::FrameOrientation
+impl core::marker::Copy for vultus_core::frame::FramePlanes
+impl core::marker::Copy for vultus_core::frame::FrameRef
+impl core::marker::Copy for vultus_core::frame::PixelFormat
+impl core::marker::Copy for vultus_core::frame::Rotation
+impl core::marker::Copy for vultus_core::frame::YuvRange
+impl core::marker::Copy for vultus_core::model::BoundingBox
+impl core::marker::Copy for vultus_core::model::InferenceErrorKind
+impl core::marker::Copy for vultus_core::model::ModelTask
+impl core::marker::Copy for vultus_core::policy::ApprovalFloor
+impl core::marker::Copy for vultus_core::policy::InconclusiveAction
+impl core::marker::Copy for vultus_core::policy::PolicyVerdict
+impl core::marker::Copy for vultus_core::policy::RejectionReason
+impl core::marker::Copy for vultus_core::signals::DeviceRiskFlag
+impl core::marker::Copy for vultus_core::signals::LivenessMode
+impl core::marker::Copy for vultus_core::signals::QualityGate
+impl core::marker::Copy for vultus_core::signals::Score
+impl core::marker::Copy for vultus_core::signals::Similarity
+impl core::marker::Copy for vultus_core::storage::DeletionReceipt
+impl core::marker::Copy for vultus_core::storage::StorageError
+impl core::marker::Copy for vultus_core::verification::EvidencePolicy
+impl vultus_core::policy::DecisionPolicy for vultus_core::policy::ThresholdPolicy
+impl vultus_core::storage::TemplateRepository for vultus_core::storage::InMemoryTemplateRepository
+pub const fn vultus_core::assurance::AssuranceLevel::as_str(self) -> &'static str
+pub const fn vultus_core::assurance::AssuranceLevel::is_low_guarantee(self) -> bool
+pub const fn vultus_core::auto_capture::AutoCaptureSession::attempts_used(&self) -> u32
+pub const fn vultus_core::auto_capture::AutoCaptureSession::state(&self) -> &vultus_core::capture::CaptureState
+pub const fn vultus_core::auto_capture::CaptureUpdate::selection(&self) -> &vultus_core::auto_capture::FrameSelection
+pub const fn vultus_core::capture::CaptureConfig::max_attempts(self) -> u32
+pub const fn vultus_core::capture::CaptureConfig::session_timeout_ms(self) -> u64
+pub const fn vultus_core::capture::CaptureIssue::guidance_code(self) -> &'static str
+pub const fn vultus_core::capture::CaptureSession::attempts_used(&self) -> u32
+pub const fn vultus_core::capture::CaptureSession::config(&self) -> vultus_core::capture::CaptureConfig
+pub const fn vultus_core::capture::CaptureSession::is_timed_out(&self, now_ns: u64) -> bool
+pub const fn vultus_core::capture::CaptureSession::new(config: vultus_core::capture::CaptureConfig, started_at_ns: u64) -> Self
+pub const fn vultus_core::capture::CaptureSession::state(&self) -> &vultus_core::capture::CaptureState
+pub const fn vultus_core::capture::CaptureState::is_terminal(&self) -> bool
+pub const fn vultus_core::error::Error::actionable_hint(&self) -> core::option::Option<&'static str>
+pub const fn vultus_core::error::Error::code(&self) -> vultus_core::error::ErrorCode
+pub const fn vultus_core::error::ErrorCode::actionable_hint(self) -> core::option::Option<&'static str>
+pub const fn vultus_core::error::ErrorCode::as_str(self) -> &'static str
+pub const fn vultus_core::error::ErrorCode::numeric_code(self) -> u32
+pub const fn vultus_core::frame::FrameOrientation::new(rotation: vultus_core::frame::Rotation, mirrored: bool) -> Self
+pub const fn vultus_core::frame::FrameRef::format(&self) -> vultus_core::frame::PixelFormat
+pub const fn vultus_core::frame::FrameRef::height(&self) -> u32
+pub const fn vultus_core::frame::FrameRef::is_mirrored(&self) -> bool
+pub const fn vultus_core::frame::FrameRef::orientation(&self) -> vultus_core::frame::FrameOrientation
+pub const fn vultus_core::frame::FrameRef::planes(&self) -> &vultus_core::frame::FramePlanes<'a>
+pub const fn vultus_core::frame::FrameRef::rotation(&self) -> vultus_core::frame::Rotation
+pub const fn vultus_core::frame::FrameRef::timestamp_ns(&self) -> u64
+pub const fn vultus_core::frame::FrameRef::upright_dimensions(&self) -> (u32, u32)
+pub const fn vultus_core::frame::FrameRef::width(&self) -> u32
+pub const fn vultus_core::frame::FrameRef::with_mirrored(self, mirrored: bool) -> Self
+pub const fn vultus_core::frame::FrameRef::with_orientation(self, orientation: vultus_core::frame::FrameOrientation) -> Self
+pub const fn vultus_core::frame::FrameRef::with_yuv_range(self, yuv_range: vultus_core::frame::YuvRange) -> Self
+pub const fn vultus_core::frame::FrameRef::yuv_range(&self) -> vultus_core::frame::YuvRange
+pub const fn vultus_core::frame::Rotation::degrees(self) -> u16
+pub const fn vultus_core::model::BoundingBox::height(self) -> f32
+pub const fn vultus_core::model::BoundingBox::width(self) -> f32
+pub const fn vultus_core::model::BoundingBox::x(self) -> f32
+pub const fn vultus_core::model::BoundingBox::y(self) -> f32
+pub const fn vultus_core::model::FaceDetection::bbox(&self) -> vultus_core::model::BoundingBox
+pub const fn vultus_core::model::FaceDetection::confidence(&self) -> vultus_core::signals::Score
+pub const fn vultus_core::model::FaceDetection::new(bbox: vultus_core::model::BoundingBox, confidence: vultus_core::signals::Score, origin: vultus_core::signals::SignalOrigin) -> Self
+pub const fn vultus_core::model::FaceDetection::origin(&self) -> &vultus_core::signals::SignalOrigin
+pub const fn vultus_core::model::InferenceError::kind(&self) -> vultus_core::model::InferenceErrorKind
+pub const fn vultus_core::model::InferenceError::model(&self) -> &vultus_core::model::ModelId
+pub const fn vultus_core::model::ModelDescriptor::expected_sha256(&self) -> &[u8; 32]
+pub const fn vultus_core::model::ModelDescriptor::id(&self) -> &vultus_core::model::ModelId
+pub const fn vultus_core::model::ModelDescriptor::input_dimensions(&self) -> (u32, u32)
+pub const fn vultus_core::model::ModelDescriptor::task(&self) -> vultus_core::model::ModelTask
+pub const fn vultus_core::policy::ApprovalFloor::min_liveness(&self) -> vultus_core::signals::Score
+pub const fn vultus_core::policy::ApprovalFloor::min_similarity(&self) -> vultus_core::signals::Similarity
+pub const fn vultus_core::policy::ApprovalFloor::quality(&self) -> vultus_core::signals::QualityGate
+pub const fn vultus_core::policy::Decision::inconclusive_action(&self) -> core::option::Option<vultus_core::policy::InconclusiveAction>
+pub const fn vultus_core::policy::Decision::is_approved(&self) -> bool
+pub const fn vultus_core::policy::Decision::is_inconclusive(&self) -> bool
+pub const fn vultus_core::policy::Decision::is_rejected(&self) -> bool
+pub const fn vultus_core::policy::Decision::rejection_reason(&self) -> core::option::Option<vultus_core::policy::RejectionReason>
+pub const fn vultus_core::policy::ThresholdPolicy::config(&self) -> &vultus_core::policy::ThresholdPolicyConfig
+pub const fn vultus_core::signals::DeviceRiskAssessment::new(risk_score: vultus_core::signals::Score, flags: alloc::vec::Vec<vultus_core::signals::DeviceRiskFlag>, origin: vultus_core::signals::SignalOrigin) -> Self
+pub const fn vultus_core::signals::DeviceRiskAssessment::origin(&self) -> &vultus_core::signals::SignalOrigin
+pub const fn vultus_core::signals::DeviceRiskAssessment::risk_score(&self) -> vultus_core::signals::Score
+pub const fn vultus_core::signals::LivenessAssessment::mode(&self) -> vultus_core::signals::LivenessMode
+pub const fn vultus_core::signals::LivenessAssessment::new(mode: vultus_core::signals::LivenessMode, score: vultus_core::signals::Score, origin: vultus_core::signals::SignalOrigin) -> Self
+pub const fn vultus_core::signals::LivenessAssessment::origin(&self) -> &vultus_core::signals::SignalOrigin
+pub const fn vultus_core::signals::LivenessAssessment::score(&self) -> vultus_core::signals::Score
+pub const fn vultus_core::signals::QualityAssessment::new(score: vultus_core::signals::Score, issues: alloc::vec::Vec<vultus_core::capture::CaptureIssue>, origin: vultus_core::signals::SignalOrigin) -> Self
+pub const fn vultus_core::signals::QualityAssessment::origin(&self) -> &vultus_core::signals::SignalOrigin
+pub const fn vultus_core::signals::QualityAssessment::score(&self) -> vultus_core::signals::Score
+pub const fn vultus_core::signals::QualityGate::min_score(self) -> vultus_core::signals::Score
+pub const fn vultus_core::signals::QualityGate::new(min_score: vultus_core::signals::Score) -> Self
+pub const fn vultus_core::signals::Score::value(self) -> f32
+pub const fn vultus_core::signals::Similarity::value(self) -> f32
+pub const fn vultus_core::signals::SimilaritySignal::new(similarity: vultus_core::signals::Similarity, origin: vultus_core::signals::SignalOrigin) -> Self
+pub const fn vultus_core::signals::SimilaritySignal::origin(&self) -> &vultus_core::signals::SignalOrigin
+pub const fn vultus_core::signals::SimilaritySignal::similarity(&self) -> vultus_core::signals::Similarity
+pub const fn vultus_core::signals::VerificationSignals::device_risk(&self) -> core::option::Option<&vultus_core::signals::DeviceRiskAssessment>
+pub const fn vultus_core::signals::VerificationSignals::liveness(&self) -> core::option::Option<&vultus_core::signals::LivenessAssessment>
+pub const fn vultus_core::signals::VerificationSignals::new(quality: vultus_core::signals::QualityAssessment, similarity: core::option::Option<vultus_core::signals::SimilaritySignal>, liveness: core::option::Option<vultus_core::signals::LivenessAssessment>, device_risk: core::option::Option<vultus_core::signals::DeviceRiskAssessment>) -> Self
+pub const fn vultus_core::signals::VerificationSignals::quality(&self) -> &vultus_core::signals::QualityAssessment
+pub const fn vultus_core::signals::VerificationSignals::similarity(&self) -> core::option::Option<&vultus_core::signals::SimilaritySignal>
+pub const fn vultus_core::storage::DeletionReceipt::new(removed: usize) -> Self
+pub const fn vultus_core::storage::DeletionReceipt::removed(&self) -> usize
+pub const fn vultus_core::storage::TemplateSet::subject(&self) -> &vultus_core::storage::SubjectKey
+pub const fn vultus_core::template::AcceptedCapture::frame_dimensions(&self) -> (u32, u32)
+pub const fn vultus_core::template::AcceptedCapture::frame_format(&self) -> vultus_core::frame::PixelFormat
+pub const fn vultus_core::template::AcceptedCapture::quality(&self) -> &vultus_core::signals::QualityAssessment
+pub const fn vultus_core::template::AcceptedCapture::timestamp_ns(&self) -> u64
+pub const fn vultus_core::template::Template::format_version(&self) -> u16
+pub const fn vultus_core::template::Template::model(&self) -> &vultus_core::model::ModelId
+pub const fn vultus_core::verification::EvidencePolicy::is_empty(&self) -> bool
+pub const fn vultus_core::verification::VerificationOutcome::assurance(&self) -> vultus_core::assurance::AssuranceLevel
+pub const fn vultus_core::verification::VerificationOutcome::decision(&self) -> &vultus_core::policy::Decision
+pub const fn vultus_core::verification::VerificationOutcome::evidence(&self) -> core::option::Option<&vultus_core::verification::VerificationEvidence>
+pub const fn vultus_core::verification::VerificationOutcome::policy_id(&self) -> &vultus_core::policy::PolicyId
+pub const fn vultus_core::verification::VerificationOutcome::session_id(&self) -> &vultus_core::verification::SessionId
+pub const vultus_core::storage::MAX_BATCH_TEMPLATES: usize
+pub const vultus_core::storage::MAX_SUBJECT_KEY_BYTES: usize
+pub const vultus_core::template::MAX_EMBEDDING_DIM: u32
+pub const vultus_core::template::TEMPLATE_FORMAT_VERSION_V1: u16
+pub enum vultus_core::assurance::AssuranceLevel #[non_exhaustive]
+pub enum vultus_core::auto_capture::CaptureObservation #[non_exhaustive]
+pub enum vultus_core::auto_capture::FrameSelection #[non_exhaustive]
+pub enum vultus_core::capture::CaptureEvent #[non_exhaustive]
+pub enum vultus_core::capture::CaptureIssue #[non_exhaustive]
+pub enum vultus_core::capture::CaptureState #[non_exhaustive]
+pub enum vultus_core::error::ErrorCode #[non_exhaustive]
+pub enum vultus_core::frame::FramePlanes #[non_exhaustive]
+pub enum vultus_core::frame::PixelFormat #[non_exhaustive]
+pub enum vultus_core::frame::Rotation
+pub enum vultus_core::frame::YuvRange #[non_exhaustive]
+pub enum vultus_core::model::InferenceErrorKind #[non_exhaustive]
+pub enum vultus_core::model::ModelTask #[non_exhaustive]
+pub enum vultus_core::policy::Decision #[non_exhaustive]
+pub enum vultus_core::policy::InconclusiveAction #[non_exhaustive]
+pub enum vultus_core::policy::PolicyVerdict #[non_exhaustive]
+pub enum vultus_core::policy::RejectionReason #[non_exhaustive]
+pub enum vultus_core::signals::DeviceRiskFlag #[non_exhaustive]
+pub enum vultus_core::signals::LivenessMode #[non_exhaustive]
+pub enum vultus_core::signals::SignalOrigin #[non_exhaustive]
+pub enum vultus_core::storage::StorageError #[non_exhaustive]
+pub field vultus_core::frame::FrameOrientation::mirrored: bool
+pub field vultus_core::frame::FrameOrientation::rotation: vultus_core::frame::Rotation
+pub field vultus_core::policy::ThresholdPolicyConfig::inconclusive_action: vultus_core::policy::InconclusiveAction
+pub field vultus_core::policy::ThresholdPolicyConfig::inconclusive_similarity_floor: core::option::Option<vultus_core::signals::Similarity>
+pub field vultus_core::policy::ThresholdPolicyConfig::max_device_risk: vultus_core::signals::Score
+pub field vultus_core::policy::ThresholdPolicyConfig::min_liveness: vultus_core::signals::Score
+pub field vultus_core::policy::ThresholdPolicyConfig::min_quality: vultus_core::signals::Score
+pub field vultus_core::policy::ThresholdPolicyConfig::min_similarity: vultus_core::signals::Similarity
+pub field vultus_core::policy::ThresholdPolicyConfig::missing_signal_action: vultus_core::policy::InconclusiveAction
+pub field vultus_core::policy::ThresholdPolicyConfig::policy_id: vultus_core::policy::PolicyId
+pub field vultus_core::policy::ThresholdPolicyConfig::require_device_risk: bool
+pub field vultus_core::policy::ThresholdPolicyConfig::require_liveness: bool
+pub field vultus_core::verification::EvidencePolicy::include_device_risk: bool
+pub field vultus_core::verification::EvidencePolicy::include_liveness: bool
+pub field vultus_core::verification::EvidencePolicy::include_quality: bool
+pub field vultus_core::verification::EvidencePolicy::include_similarity: bool
+pub field vultus_core::verification::VerificationEvidence::device_risk: core::option::Option<vultus_core::signals::DeviceRiskAssessment>
+pub field vultus_core::verification::VerificationEvidence::liveness: core::option::Option<vultus_core::signals::LivenessAssessment>
+pub field vultus_core::verification::VerificationEvidence::quality: core::option::Option<vultus_core::signals::QualityAssessment>
+pub field vultus_core::verification::VerificationEvidence::similarity: core::option::Option<vultus_core::signals::SimilaritySignal>
+pub fn vultus_core::auto_capture::AutoCaptureSession::advance_time(&mut self, now_ns: u64) -> core::result::Result<vultus_core::auto_capture::CaptureUpdate, vultus_core::error::Error>
+pub fn vultus_core::auto_capture::AutoCaptureSession::complete_processing(&mut self, selection_id: &vultus_core::auto_capture::SelectionId, now_ns: u64) -> core::result::Result<vultus_core::auto_capture::CaptureUpdate, vultus_core::error::Error>
+pub fn vultus_core::auto_capture::AutoCaptureSession::new(config: vultus_core::capture::CaptureConfig, quality_gate: vultus_core::signals::QualityGate, started_at_ns: u64) -> Self
+pub fn vultus_core::auto_capture::AutoCaptureSession::observe(&mut self, observation: vultus_core::auto_capture::CaptureObservation, now_ns: u64) -> core::result::Result<vultus_core::auto_capture::CaptureUpdate, vultus_core::error::Error>
+pub fn vultus_core::auto_capture::AutoCaptureSession::record_processing_failure(&mut self, selection_id: &vultus_core::auto_capture::SelectionId, issues: alloc::vec::Vec<vultus_core::capture::CaptureIssue>, now_ns: u64) -> core::result::Result<vultus_core::auto_capture::CaptureUpdate, vultus_core::error::Error>
+pub fn vultus_core::auto_capture::CaptureUpdate::events(&self) -> &[vultus_core::capture::CaptureEvent]
+pub fn vultus_core::capture::CaptureConfig::new(max_attempts: u32, session_timeout_ms: u64) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::capture::CaptureSession::advance_time(&mut self, now_ns: u64) -> core::result::Result<core::option::Option<vultus_core::capture::CaptureEvent>, vultus_core::error::Error>
+pub fn vultus_core::capture::CaptureSession::record_attempt(&mut self, accepted: bool, issues: alloc::vec::Vec<vultus_core::capture::CaptureIssue>, now_ns: u64) -> core::result::Result<vultus_core::capture::CaptureEvent, vultus_core::error::Error>
+pub fn vultus_core::error::Error::message(&self) -> &str
+pub fn vultus_core::error::Error::new(code: vultus_core::error::ErrorCode, message: impl core::convert::Into<alloc::string::String>) -> Self
+pub fn vultus_core::frame::FrameRef::from_contiguous(width: u32, height: u32, format: vultus_core::frame::PixelFormat, data: &'a [u8], rotation: vultus_core::frame::Rotation, timestamp_ns: u64) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::frame::FrameRef::from_planes(width: u32, height: u32, format: vultus_core::frame::PixelFormat, planes: vultus_core::frame::FramePlanes<'a>, rotation: vultus_core::frame::Rotation, timestamp_ns: u64) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::frame::Rotation::from_degrees(degrees: u16) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::model::BoundingBox::new(x: f32, y: f32, width: f32, height: f32) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::model::InferenceError::message(&self) -> &str
+pub fn vultus_core::model::InferenceError::new(kind: vultus_core::model::InferenceErrorKind, model: vultus_core::model::ModelId, message: impl core::convert::Into<alloc::string::String>) -> Self
+pub fn vultus_core::model::ModelDescriptor::new(id: vultus_core::model::ModelId, task: vultus_core::model::ModelTask, expected_sha256: [u8; 32], input_width: u32, input_height: u32) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::model::ModelId::name(&self) -> &str
+pub fn vultus_core::model::ModelId::new(name: impl core::convert::Into<alloc::string::String>, version: impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::model::ModelId::version(&self) -> &str
+pub fn vultus_core::policy::ApprovalFloor::new(quality: vultus_core::signals::QualityGate, min_similarity: vultus_core::signals::Similarity, min_liveness: vultus_core::signals::Score) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::policy::PolicyId::id(&self) -> &str
+pub fn vultus_core::policy::PolicyId::new(id: impl core::convert::Into<alloc::string::String>, version: impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::policy::PolicyId::version(&self) -> &str
+pub fn vultus_core::policy::ThresholdPolicy::new(config: vultus_core::policy::ThresholdPolicyConfig) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::policy::ThresholdPolicy::placeholder_defaults(policy_id: vultus_core::policy::PolicyId) -> Self
+pub fn vultus_core::policy::evaluate_policy<P>(policy: &P, signals: &vultus_core::signals::VerificationSignals) -> vultus_core::policy::Decision
+pub fn vultus_core::signals::DeviceRiskAssessment::flags(&self) -> &[vultus_core::signals::DeviceRiskFlag]
+pub fn vultus_core::signals::QualityAssessment::issues(&self) -> &[vultus_core::capture::CaptureIssue]
+pub fn vultus_core::signals::QualityGate::is_satisfied(&self, assessment: &vultus_core::signals::QualityAssessment) -> bool
+pub fn vultus_core::signals::Score::new(value: f32) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::signals::Similarity::new(value: f32) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::storage::InMemoryTemplateRepository::new() -> Self
+pub fn vultus_core::storage::SubjectKey::as_str(&self) -> &str
+pub fn vultus_core::storage::SubjectKey::new(key: impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, vultus_core::storage::StorageError>
+pub fn vultus_core::storage::TemplateBatch::dimension(&self) -> core::option::Option<usize>
+pub fn vultus_core::storage::TemplateBatch::into_templates(self) -> alloc::vec::Vec<vultus_core::template::Template>
+pub fn vultus_core::storage::TemplateBatch::is_empty(&self) -> bool
+pub fn vultus_core::storage::TemplateBatch::len(&self) -> usize
+pub fn vultus_core::storage::TemplateBatch::model(&self) -> core::option::Option<&vultus_core::model::ModelId>
+pub fn vultus_core::storage::TemplateBatch::new(templates: alloc::vec::Vec<vultus_core::template::Template>) -> core::result::Result<Self, vultus_core::storage::StorageError>
+pub fn vultus_core::storage::TemplateBatch::templates(&self) -> &[vultus_core::template::Template]
+pub fn vultus_core::storage::TemplateSet::dimension(&self) -> core::option::Option<usize>
+pub fn vultus_core::storage::TemplateSet::ensure_subject(&self, requested: &vultus_core::storage::SubjectKey) -> core::result::Result<(), vultus_core::storage::StorageError>
+pub fn vultus_core::storage::TemplateSet::is_empty(&self) -> bool
+pub fn vultus_core::storage::TemplateSet::len(&self) -> usize
+pub fn vultus_core::storage::TemplateSet::model(&self) -> core::option::Option<&vultus_core::model::ModelId>
+pub fn vultus_core::storage::TemplateSet::new(subject: vultus_core::storage::SubjectKey, templates: alloc::vec::Vec<vultus_core::template::Template>) -> core::result::Result<Self, vultus_core::storage::StorageError>
+pub fn vultus_core::storage::TemplateSet::templates(&self) -> &[vultus_core::template::Template]
+pub fn vultus_core::storage::read_checked<R>(repository: &R, subject: &vultus_core::storage::SubjectKey) -> core::result::Result<vultus_core::storage::TemplateSet, vultus_core::storage::StorageError>
+pub fn vultus_core::template::AcceptedCapture::try_new(quality: vultus_core::signals::QualityAssessment, frame: &vultus_core::frame::FrameRef, gate: &vultus_core::signals::QualityGate) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::template::Template::decode(bytes: &[u8]) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::template::Template::dimension(&self) -> usize
+pub fn vultus_core::template::Template::embedding(&self) -> &[f32]
+pub fn vultus_core::template::Template::encode(&self) -> core::result::Result<alloc::vec::Vec<u8>, vultus_core::error::Error>
+pub fn vultus_core::template::Template::extract(capture: &vultus_core::template::AcceptedCapture, embedder: &dyn vultus_core::model::FaceEmbedder, frame: &vultus_core::frame::FrameRef, face: core::option::Option<&vultus_core::model::FaceDetection>) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::template::Template::from_accepted_capture(_capture: &vultus_core::template::AcceptedCapture, model: vultus_core::model::ModelId, embedding: alloc::vec::Vec<f32>) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::template::compare(enrolled: &vultus_core::template::Template, probe: &vultus_core::template::Template) -> core::result::Result<vultus_core::signals::Similarity, vultus_core::error::Error>
+pub fn vultus_core::verification::SessionId::as_str(&self) -> &str
+pub fn vultus_core::verification::SessionId::new(id: impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, vultus_core::error::Error>
+pub fn vultus_core::verification::VerificationOutcome::evaluate<P>(policy: &P, signals: &vultus_core::signals::VerificationSignals, assurance: vultus_core::assurance::AssuranceLevel, session_id: vultus_core::verification::SessionId, evidence_policy: &vultus_core::verification::EvidencePolicy) -> Self
+pub fn vultus_core::version() -> &'static str
+pub mod vultus_core::assurance
+pub mod vultus_core::auto_capture
+pub mod vultus_core::capture
+pub mod vultus_core::error
+pub mod vultus_core::frame
+pub mod vultus_core::model
+pub mod vultus_core::policy
+pub mod vultus_core::signals
+pub mod vultus_core::storage
+pub mod vultus_core::template
+pub mod vultus_core::verification
+pub struct vultus_core::auto_capture::AutoCaptureSession
+pub struct vultus_core::auto_capture::CaptureUpdate
+pub struct vultus_core::auto_capture::SelectionId #[non_exhaustive]
+pub struct vultus_core::capture::CaptureConfig
+pub struct vultus_core::capture::CaptureSession
+pub struct vultus_core::error::Error
+pub struct vultus_core::frame::FrameOrientation
+pub struct vultus_core::frame::FrameRef
+pub struct vultus_core::model::BoundingBox
+pub struct vultus_core::model::FaceDetection
+pub struct vultus_core::model::InferenceError
+pub struct vultus_core::model::ModelDescriptor
+pub struct vultus_core::model::ModelId
+pub struct vultus_core::policy::ApprovalFloor
+pub struct vultus_core::policy::ApprovalProof
+pub struct vultus_core::policy::PolicyId
+pub struct vultus_core::policy::ThresholdPolicy
+pub struct vultus_core::policy::ThresholdPolicyConfig
+pub struct vultus_core::signals::DeviceRiskAssessment
+pub struct vultus_core::signals::LivenessAssessment
+pub struct vultus_core::signals::QualityAssessment
+pub struct vultus_core::signals::QualityGate
+pub struct vultus_core::signals::Score
+pub struct vultus_core::signals::Similarity
+pub struct vultus_core::signals::SimilaritySignal
+pub struct vultus_core::signals::VerificationSignals
+pub struct vultus_core::storage::DeletionReceipt
+pub struct vultus_core::storage::InMemoryTemplateRepository
+pub struct vultus_core::storage::SubjectKey
+pub struct vultus_core::storage::TemplateBatch
+pub struct vultus_core::storage::TemplateSet
+pub struct vultus_core::template::AcceptedCapture
+pub struct vultus_core::template::Template
+pub struct vultus_core::verification::EvidencePolicy
+pub struct vultus_core::verification::SessionId
+pub struct vultus_core::verification::VerificationEvidence
+pub struct vultus_core::verification::VerificationOutcome
+pub trait vultus_core::model::FaceDetector
+pub trait vultus_core::model::FaceEmbedder
+pub trait vultus_core::model::PresentationAttackDetector
+pub trait vultus_core::model::QualityAssessor
+pub trait vultus_core::policy::DecisionPolicy
+pub trait vultus_core::storage::TemplateRepository
+pub variant vultus_core::assurance::AssuranceLevel::OfflineAttested
+pub variant vultus_core::assurance::AssuranceLevel::OfflineUnattested
+pub variant vultus_core::assurance::AssuranceLevel::Online
+pub variant vultus_core::auto_capture::CaptureObservation::MultipleFaces
+pub variant vultus_core::auto_capture::CaptureObservation::NoFace
+pub variant vultus_core::auto_capture::CaptureObservation::SingleFace(vultus_core::signals::QualityAssessment)
+pub variant vultus_core::auto_capture::FrameSelection::None
+pub variant vultus_core::auto_capture::FrameSelection::SelectedForProcessing(vultus_core::auto_capture::SelectionId)
+pub variant vultus_core::capture::CaptureEvent::AttemptRecorded { attempt: u32, max_attempts: u32, accepted: bool, timestamp_ns: u64 }
+pub variant vultus_core::capture::CaptureEvent::IssuesUpdated { issues: alloc::vec::Vec<vultus_core::capture::CaptureIssue>, timestamp_ns: u64 }
+pub variant vultus_core::capture::CaptureEvent::SessionEnded { state: vultus_core::capture::CaptureState, timestamp_ns: u64 }
+pub variant vultus_core::capture::CaptureEvent::StateChanged { from: vultus_core::capture::CaptureState, to: vultus_core::capture::CaptureState, timestamp_ns: u64 }
+pub variant vultus_core::capture::CaptureIssue::ExcessiveMotion
+pub variant vultus_core::capture::CaptureIssue::EyesClosed
+pub variant vultus_core::capture::CaptureIssue::FaceOutOfFrame
+pub variant vultus_core::capture::CaptureIssue::GlareOrOcclusion
+pub variant vultus_core::capture::CaptureIssue::InadequateAngle
+pub variant vultus_core::capture::CaptureIssue::InadequateDistance
+pub variant vultus_core::capture::CaptureIssue::InsufficientLighting
+pub variant vultus_core::capture::CaptureIssue::MultipleFaces
+pub variant vultus_core::capture::CaptureIssue::QualityBelowThreshold
+pub variant vultus_core::capture::CaptureState::AttemptsExhausted
+pub variant vultus_core::capture::CaptureState::Captured
+pub variant vultus_core::capture::CaptureState::Detecting
+pub variant vultus_core::capture::CaptureState::Failed(vultus_core::error::ErrorCode)
+pub variant vultus_core::capture::CaptureState::Guiding(alloc::vec::Vec<vultus_core::capture::CaptureIssue>)
+pub variant vultus_core::capture::CaptureState::Idle
+pub variant vultus_core::capture::CaptureState::Ready
+pub variant vultus_core::capture::CaptureState::TimedOut
+pub variant vultus_core::error::ErrorCode::CaptureAttemptsExceeded
+pub variant vultus_core::error::ErrorCode::CaptureQualityFailed
+pub variant vultus_core::error::ErrorCode::CaptureTimeout
+pub variant vultus_core::error::ErrorCode::DimensionMismatch
+pub variant vultus_core::error::ErrorCode::FrameMismatch
+pub variant vultus_core::error::ErrorCode::InferenceFailed
+pub variant vultus_core::error::ErrorCode::InvalidCaptureState
+pub variant vultus_core::error::ErrorCode::InvalidFrame
+pub variant vultus_core::error::ErrorCode::InvalidPolicyConfig
+pub variant vultus_core::error::ErrorCode::InvalidSignalValue
+pub variant vultus_core::error::ErrorCode::InvalidTemplate
+pub variant vultus_core::error::ErrorCode::ModelMismatch
+pub variant vultus_core::error::ErrorCode::TemplateFormatError
+pub variant vultus_core::error::ErrorCode::ZeroNormEmbedding
+pub variant vultus_core::frame::FramePlanes::Packed { data: &'a [u8], row_stride: usize }
+pub variant vultus_core::frame::FramePlanes::Planar { y: &'a [u8], y_stride: usize, u: &'a [u8], u_stride: usize, v: &'a [u8], v_stride: usize }
+pub variant vultus_core::frame::FramePlanes::SemiPlanar { y: &'a [u8], y_stride: usize, uv: &'a [u8], uv_stride: usize }
+pub variant vultus_core::frame::FramePlanes::Yuv420 { y: &'a [u8], y_stride: usize, u: &'a [u8], u_stride: usize, u_pixel_stride: usize, v: &'a [u8], v_stride: usize, v_pixel_stride: usize }
+pub variant vultus_core::frame::PixelFormat::Bgra8
+pub variant vultus_core::frame::PixelFormat::I420
+pub variant vultus_core::frame::PixelFormat::Nv12
+pub variant vultus_core::frame::PixelFormat::Nv21
+pub variant vultus_core::frame::PixelFormat::Rgb8
+pub variant vultus_core::frame::PixelFormat::Yuv420888
+pub variant vultus_core::frame::Rotation::Deg0
+pub variant vultus_core::frame::Rotation::Deg180
+pub variant vultus_core::frame::Rotation::Deg270
+pub variant vultus_core::frame::Rotation::Deg90
+pub variant vultus_core::frame::YuvRange::Full
+pub variant vultus_core::frame::YuvRange::Limited
+pub variant vultus_core::model::InferenceErrorKind::IntegrityCheckFailed
+pub variant vultus_core::model::InferenceErrorKind::InvalidInput
+pub variant vultus_core::model::InferenceErrorKind::ModelNotLoaded
+pub variant vultus_core::model::InferenceErrorKind::RuntimeFailure
+pub variant vultus_core::model::InferenceErrorKind::Timeout
+pub variant vultus_core::model::ModelTask::FaceDetection
+pub variant vultus_core::model::ModelTask::FaceEmbedding
+pub variant vultus_core::model::ModelTask::PresentationAttackDetection
+pub variant vultus_core::model::ModelTask::QualityAssessment
+pub variant vultus_core::policy::Decision::Approved(vultus_core::policy::ApprovalProof)
+pub variant vultus_core::policy::Decision::Inconclusive(vultus_core::policy::InconclusiveAction)
+pub variant vultus_core::policy::Decision::Rejected(vultus_core::policy::RejectionReason)
+pub variant vultus_core::policy::InconclusiveAction::Reject
+pub variant vultus_core::policy::InconclusiveAction::RequireAdditionalStep
+pub variant vultus_core::policy::InconclusiveAction::RetryCapture
+pub variant vultus_core::policy::PolicyVerdict::Approve
+pub variant vultus_core::policy::PolicyVerdict::Inconclusive(vultus_core::policy::InconclusiveAction)
+pub variant vultus_core::policy::PolicyVerdict::Reject(vultus_core::policy::RejectionReason)
+pub variant vultus_core::policy::RejectionReason::DeviceRiskAboveThreshold
+pub variant vultus_core::policy::RejectionReason::LivenessBelowThreshold
+pub variant vultus_core::policy::RejectionReason::MissingRequiredSignal
+pub variant vultus_core::policy::RejectionReason::PolicyRuleDenied
+pub variant vultus_core::policy::RejectionReason::QualityBelowThreshold
+pub variant vultus_core::policy::RejectionReason::SimilarityBelowThreshold
+pub variant vultus_core::signals::DeviceRiskFlag::Emulator
+pub variant vultus_core::signals::DeviceRiskFlag::HookingSuspected
+pub variant vultus_core::signals::DeviceRiskFlag::RootOrJailbreak
+pub variant vultus_core::signals::DeviceRiskFlag::VirtualCameraSuspected
+pub variant vultus_core::signals::LivenessMode::Active
+pub variant vultus_core::signals::LivenessMode::Passive
+pub variant vultus_core::signals::SignalOrigin::Heuristic
+pub variant vultus_core::signals::SignalOrigin::Model(vultus_core::model::ModelId)
+pub variant vultus_core::signals::SignalOrigin::Platform
+pub variant vultus_core::storage::StorageError::AlreadyExists
+pub variant vultus_core::storage::StorageError::BatchTooLarge
+pub variant vultus_core::storage::StorageError::CorruptRecord
+pub variant vultus_core::storage::StorageError::DeleteFailed
+pub variant vultus_core::storage::StorageError::EmptyBatch
+pub variant vultus_core::storage::StorageError::IncompatibleDimension
+pub variant vultus_core::storage::StorageError::IncompatibleFormat
+pub variant vultus_core::storage::StorageError::IncompatibleModel
+pub variant vultus_core::storage::StorageError::InvalidIdentity
+pub variant vultus_core::storage::StorageError::NotFound
+pub variant vultus_core::storage::StorageError::ReadFailed
+pub variant vultus_core::storage::StorageError::SubjectMismatch
+pub variant vultus_core::storage::StorageError::WriteFailed

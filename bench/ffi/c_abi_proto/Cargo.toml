@@ -1,0 +1,24 @@
+[package]
+name = "vultus-c-abi-proto"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+license = "LicenseRef-Proprietary"
+publish = false
+
+[workspace]
+
+[lib]
+name = "vultus_c_abi_proto"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vultus-core = { path = "../../../crates/vultus-core" }
+vultus-infer = { path = "../../../crates/vultus-infer", default-features = false, features = ["rt-tract"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+opt-level = 3

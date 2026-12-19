@@ -1,0 +1,138 @@
+[run]
+max_concurrent = 2
+budget_minutes = 180
+
+[guardrails]
+max_rounds = 3
+max_minutes = 45
+max_total_minutes = 120
+same_failure_threshold = 2
+invalid_verdict_threshold = 3
+max_causal_depth = 8
+max_messages_per_minute = 20
+
+[ui]
+prefix_key = "C-]"
+open_workers = "none"
+status_line = true
+
+[pause]
+grace_seconds = 120
+keep_checkpoints = false
+
+[daemon]
+idle_shutdown_minutes = 10
+
+[agents.agy]
+command = "agy"
+adapter = "antigravity"
+env_allow = [
+    "HOME",
+    "PATH",
+    "TERM",
+    "LANG",
+    "TMPDIR",
+]
+
+[agents.claude]
+command = "claude"
+adapter = "claude-code"
+env_allow = [
+    "HOME",
+    "PATH",
+    "USER",
+    "TERM",
+    "LANG",
+    "TMPDIR",
+]
+
+[agents.codex]
+command = "codex"
+adapter = "codex"
+env_allow = [
+    "HOME",
+    "PATH",
+    "TERM",
+    "LANG",
+    "TMPDIR",
+]
+
+[agents.cursor]
+command = "agent"
+adapter = "pty-generic"
+env_allow = [
+    "HOME",
+    "PATH",
+    "USER",
+    "TERM",
+    "LANG",
+    "TMPDIR",
+]
+sandbox_writable = ["~/.cursor"] # Add the real agent state directory here if it differs.
+
+[agents.kiro]
+command = "kiro-cli"
+adapter = "kiro"
+env_allow = [
+    "HOME",
+    "PATH",
+    "USER",
+    "TERM",
+    "LANG",
+    "TMPDIR",
+]
+
+[roles.reviewer]
+profile = "claude"
+mode = "oneshot"
+read_only = true
+
+[mcp]
+wait_for_events_timeout_seconds = 45
+server_timeout_seconds = 300
+
+[policy]
+deny_patterns = [
+    '\bgit\b[^|;&\n]*\spush\b',
+    '\bgit\s+reset\s+--hard\b',
+    '\bgit\s+clean\s+-[a-zA-Z]*f',
+    '\bgit\s+(rebase|filter-branch|filter-repo)\b',
+    '\brm\s+-[a-zA-Z]*[rR][a-zA-Z]*\s+(/|~|\$HOME|/Users/[^/\s]+|/home/[^/\s]+)/?\*?(\s|$)',
+    '\bsudo\b',
+    '(~|\$HOME|/Users/[^/\s]+)/\.(claude|codex|gemini|cursor|config|cargo)(/|\s|$)',
+]
+ask_patterns = [
+    '\bgit\s+branch\s+-[dD]\b',
+    '\bgit\s+checkout\s+(main|master)\b',
+    '\brm\s+-[a-zA-Z]*[rR]',
+    '\bcurl\b[^|]*\|\s*(ba)?sh\b',
+]
+trusted_workdirs = []
+max_auto_responses = 5
+approval_timeout_seconds = 120
+# codex_lead_sandbox = "workspace-write"  # or "read-only" or "none"
+worker_sandbox = "auto"
+sandbox_deny_read = [
+    "~/.ssh",
+    "~/.aws",
+    "~/.gnupg",
+    "~/.netrc",
+]
+
+[notify]
+command = [
+    "osascript",
+    "-e",
+    'display notification "{message}" with title "{title}"',
+]
+on = [
+    "escalated",
+    "blocked",
+    "approved",
+    "hook_failure",
+]
+
+[checks]
+timeout_seconds = 300
+sensitive_scan = true
+output_tail_lines = 40

@@ -1,0 +1,170 @@
+{
+  "report_version": 1,
+  "metadata": {
+    "dataset": "vultus-synthetic-eval",
+    "dataset_version": "1.0.0",
+    "model_version": "synthetic-score-v1",
+    "device": "host-fixture",
+    "conditions": "hand-authored synthetic scores; no images",
+    "configuration": "verification and PAD thresholds fixed at 0.5 for demonstration"
+  },
+  "thresholds": {
+    "verification": 0.5,
+    "pad": 0.5,
+    "verification_decision": "accept when score >= threshold",
+    "pad_decision": "classify as bona fide when score >= threshold"
+  },
+  "verification": {
+    "far": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5,
+      "unit": "impostor_pairs"
+    },
+    "frr": {
+      "numerator": 1,
+      "denominator": 3,
+      "value": 0.3333333333333333,
+      "unit": "genuine_pairs"
+    },
+    "eer": {
+      "estimate": 0.4,
+      "genuine_pairs": 3,
+      "impostor_pairs": 2,
+      "method": "empirical threshold sweep; score ties move as a block; linear interpolation at FAR/FRR crossing; otherwise nearest point, lower FAR on tie"
+    },
+    "genuine_pairs": 3,
+    "impostor_pairs": 2
+  },
+  "pad": {
+    "apcer_by_species": {
+      "printed_photo": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "unit": "attack_presentations_for_species"
+      },
+      "screen_replay": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5,
+        "unit": "attack_presentations_for_species"
+      }
+    },
+    "bpcer": {
+      "numerator": 1,
+      "denominator": 4,
+      "value": 0.25,
+      "unit": "bona_fide_presentations"
+    },
+    "acer_by_species": {
+      "printed_photo": 0.125,
+      "screen_replay": 0.375
+    },
+    "attack_presentations": 3,
+    "bona_fide_presentations": 4
+  },
+  "operational": {
+    "fta": {
+      "numerator": 1,
+      "denominator": 9,
+      "value": 0.1111111111111111,
+      "unit": "acquisition_attempts"
+    },
+    "fte": {
+      "numerator": 1,
+      "denominator": 4,
+      "value": 0.25,
+      "unit": "enrollment_attempts"
+    },
+    "attempts": 9,
+    "enrollment_attempts": 4,
+    "by_group": {
+      "cohort-a": {
+        "far": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "impostor_pairs"
+        },
+        "frr": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "genuine_pairs"
+        },
+        "fta": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0,
+          "unit": "acquisition_attempts"
+        },
+        "fte": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "unit": "enrollment_attempts"
+        }
+      },
+      "cohort-b": {
+        "far": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "impostor_pairs"
+        },
+        "frr": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "unit": "genuine_pairs"
+        },
+        "fta": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25,
+          "unit": "acquisition_attempts"
+        },
+        "fte": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "enrollment_attempts"
+        }
+      },
+      "unknown": {
+        "far": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "unit": "impostor_pairs"
+        },
+        "frr": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "genuine_pairs"
+        },
+        "fta": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "unit": "acquisition_attempts"
+        },
+        "fte": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "enrollment_attempts"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "offline calculations over labelled records; no capture, inference, or attribute estimation",
+    "synthetic fixtures do not establish real-world performance, fairness, or field validity",
+    "results are not certification or formal conformity assessment",
+    "calibration and final testing require separate licensed, representative datasets",
+    "zero-denominator rates are unavailable and excluded failures are not silently counted as comparisons"
+  ]
+}

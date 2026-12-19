@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "generated_at_unix_s": 1797373679,
+  "host": {
+    "host_id": "macos-aarch64",
+    "os": "macos",
+    "arch": "aarch64",
+    "cpu_brand": "Apple M1 Pro",
+    "physical_cores": 10,
+    "logical_cores": 10,
+    "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "models": [
+    {
+      "id": "blazeface-short-range-onnx",
+      "format": "onnx",
+      "sha256": "2d83bf713a7bf67b1d8d65b3d4eb297a4f1029bce51cf0d9f7723046648f10a7",
+      "size_bytes": 425659
+    },
+    {
+      "id": "sface-2021dec-onnx",
+      "format": "onnx",
+      "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+      "size_bytes": 38696353
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "ort",
+      "version": "ort 2.0.0-rc.15 / onnxruntime 1.31.1 (CPU)",
+      "thread_modes": [
+        "1_thread",
+        "default_threads"
+      ],
+      "notes": "Carregamento dinâmico via load-dynamic (MIT)"
+    },
+    {
+      "id": "tract",
+      "version": "tract-onnx 0.23.11 (CPU pure-Rust)",
+      "thread_modes": [
+        "1_thread"
+      ],
+      "notes": "Sem feature multithread-mm, tract executa sempre em 1 thread"
+    }
+  ],
+  "benchmarks": [
+    {
+      "runtime": "ort",
+      "thread_mode": "1_thread",
+      "warmup_iterations": 20,
+      "iterations": 200,
+      "cold_load_blazeface_ms": 738.1461,
+      "cold_load_sface_ms": 771.3438,
+      "peak_rss_bytes": 260734976,
+      "preprocess_blazeface_us": {
+        "p50": 159.834,
+        "p95": 176.25,
+        "p99": 192.584,
+        "mean": 159.014
+      },
+      "align_umeyama_112_us": {
+        "p50": 133.5,
+        "p95": 161.541,
+        "p99": 296.625,
+        "mean": 139.255
+      },
+      "blazeface_infer_us": {
+        "p50": 3606.458,
+        "p95": 4175.917,
+        "p99": 4775.458,
+        "mean": 3648.653
+      },
+      "sface_infer_us": {
+        "p50": 34558.833,
+        "p95": 37891.75,
+        "p99": 40691.208,
+        "mean": 34981.791
+      },
+      "e2e_detect_align_embed_us": {
+        "p50": 39223.833,
+        "p95": 44141.041,
+        "p99": 47328.625,
+        "mean": 39798.209
+      }
+    },
+    {
+      "runtime": "ort",
+      "thread_mode": "default_threads",
+      "warmup_iterations": 20,
+      "iterations": 200,
+      "cold_load_blazeface_ms": 552.2663,
+      "cold_load_sface_ms": 719.3633,
+      "peak_rss_bytes": 263798784,
+      "preprocess_blazeface_us": {
+        "p50": 162.25,
+        "p95": 177.5,
+        "p99": 193.167,
+        "mean": 160.715
+      },
+      "align_umeyama_112_us": {
+        "p50": 133.75,
+        "p95": 146.083,
+        "p99": 172.417,
+        "mean": 136.615
+      },
+      "blazeface_infer_us": {
+        "p50": 3520.708,
+        "p95": 3873.584,
+        "p99": 4185.0,
+        "mean": 3501.874
+      },
+      "sface_infer_us": {
+        "p50": 19033.875,
+        "p95": 20884.833,
+        "p99": 22456.166,
+        "mean": 19230.537
+      },
+      "e2e_detect_align_embed_us": {
+        "p50": 23237.709,
+        "p95": 26163.041,
+        "p99": 35456.792,
+        "mean": 23754.844
+      }
+    },
+    {
+      "runtime": "tract",
+      "thread_mode": "1_thread",
+      "warmup_iterations": 20,
+      "iterations": 200,
+      "cold_load_blazeface_ms": 32.007,
+      "cold_load_sface_ms": 198.9167,
+      "peak_rss_bytes": 203374592,
+      "preprocess_blazeface_us": {
+        "p50": 160.792,
+        "p95": 186.375,
+        "p99": 212.5,
+        "mean": 162.663
+      },
+      "align_umeyama_112_us": {
+        "p50": 136.0,
+        "p95": 159.333,
+        "p99": 195.458,
+        "mean": 140.769
+      },
+      "blazeface_infer_us": {
+        "p50": 2164.417,
+        "p95": 3385.834,
+        "p99": 9589.5,
+        "mean": 2461.128
+      },
+      "sface_infer_us": {
+        "p50": 16006.167,
+        "p95": 17234.5,
+        "p99": 20015.292,
+        "mean": 16081.44
+      },
+      "e2e_detect_align_embed_us": {
+        "p50": 18140.167,
+        "p95": 18790.709,
+        "p99": 19455.541,
+        "mean": 18231.751
+      }
+    }
+  ],
+  "binary_sizes": {
+    "target": "macos-aarch64",
+    "profile": "release (lto=fat, codegen-units=1, opt-level=3, strip=symbols)",
+    "items": [
+      {
+        "runtime": "tract",
+        "artifact": "size_probe_tract",
+        "stripped_bytes": 13442816,
+        "unstripped_or_raw_bytes": null,
+        "note": "Binário Rust standalone puro (sem dylib externa)"
+      },
+      {
+        "runtime": "ort",
+        "artifact": "size_probe_ort (wrapper Rust)",
+        "stripped_bytes": 369296,
+        "unstripped_or_raw_bytes": null,
+        "note": "Binário wrapper com `load-dynamic` (requer libonnxruntime)"
+      },
+      {
+        "runtime": "ort",
+        "artifact": "libonnxruntime.1.31.1.dylib",
+        "stripped_bytes": 29250640,
+        "unstripped_or_raw_bytes": 44797256,
+        "note": "Dylib oficial Microsoft ORT 1.31.1 (stripped via `strip -x` em cópia temporária)"
+      }
+    ]
+  },
+  "consistency": {
+    "fixtures_count": 10,
+    "min_bbox_iou": 0.9997124,
+    "max_keypoint_dist_px": 0.040550467,
+    "min_embedding_cosine": 0.9999755,
+    "thresholds": {
+      "min_bbox_iou": 0.95,
+      "max_keypoint_dist_px": 2.0,
+      "min_embedding_cosine": 0.999
+    },
+    "passed": true
+  },
+  "sanity_1to1": {
+    "fixtures": [
+      "id01_a.jpg",
+      "id01_b.jpg",
+      "id02_a.jpg",
+      "id02_b.jpg",
+      "id03_a.jpg",
+      "id03_b.jpg",
+      "id04_a.jpg",
+      "id05_a.jpg",
+      "id06_a.jpg",
+      "id07_a.jpg"
+    ],
+    "similarity_matrix": [
+      [
+        1.0,
+        0.6587659,
+        0.078257486,
+        -0.036359124,
+        0.10156972,
+        0.16751936,
+        -0.122392334,
+        0.18467651,
+        0.049900927,
+        0.07935618
+      ],
+      [
+        0.6587659,
+        1.0,
+        -0.026615148,
+        -0.067646734,
+        0.02601124,
+        0.14493659,
+        -0.051359884,
+        0.17384507,
+        0.06752711,
+        0.09632068
+      ],
+      [
+        0.078257486,
+        -0.026615148,
+        0.9999999,
+        0.6384402,
+        0.14478335,
+        0.11943072,
+        0.00036189097,
+        0.08852375,
+        -0.06487158,
+        0.15318252
+      ],
+      [
+        -0.036359124,
+        -0.067646734,
+        0.6384402,
+        0.99999994,
+        0.15609707,
+        0.16330607,
+        0.023240196,
+        0.13127123,
+        -0.07389922,
+        0.034103468
+      ],
+      [
+        0.10156972,
+        0.02601124,
+        0.14478335,
+        0.15609707,
+        1.0,
+        0.9006838,
+        0.046049237,
+        0.014207934,
+        0.26476946,
+        0.11124208
+      ],
+      [
+        0.16751936,
+        0.14493659,
+        0.11943072,
+        0.16330607,
+        0.9006838,
+        1.0,
+        0.041276287,
+        0.03629054,
+        0.34823403,
+        0.100644864
+      ],
+      [
+        -0.122392334,
+        -0.051359884,
+        0.00036189097,
+        0.023240196,
+        0.046049237,
+        0.041276287,
+        1.0,
+        0.0748225,
+        -0.037991494,
+        -0.042196643
+      ],
+      [
+        0.18467651,
+        0.17384507,
+        0.08852375,
+        0.13127123,
+        0.014207934,
+        0.03629054,
+        0.0748225,
+        1.0,
+        0.15246049,
+        0.24039692
+      ],
+      [
+        0.049900927,
+        0.06752711,
+        -0.06487158,
+        -0.07389922,
+        0.26476946,
+        0.34823403,
+        -0.037991494,
+        0.15246049,
+        0.9999999,
+        0.15202881
+      ],
+      [
+        0.07935618,
+        0.09632068,
+        0.15318252,
+        0.034103468,
+        0.11124208,
+        0.100644864,
+        -0.042196643,
+        0.24039692,
+        0.15202881,
+        1.0
+      ]
+    ],
+    "identities": [
+      {
+        "identity": "id01",
+        "genuine_similarity": 0.6587659,
+        "max_impostor_similarity": 0.18467651,
+        "margin": 0.47408938,
+        "passed": true
+      },
+      {
+        "identity": "id02",
+        "genuine_similarity": 0.6384402,
+        "max_impostor_similarity": 0.16330607,
+        "margin": 0.47513413,
+        "passed": true
+      },
+      {
+        "identity": "id03",
+        "genuine_similarity": 0.9006838,
+        "max_impostor_similarity": 0.34823403,
+        "margin": 0.5524498,
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+}

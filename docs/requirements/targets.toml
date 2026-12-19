@@ -1,0 +1,457 @@
+# Metas provisórias de performance, memória e tamanho por estágio e faixa de hardware.
+# Base para o `budgets.toml` executável (T06). Ver ADR-0006.
+
+[[device_tier]]
+tier = "low"
+criteria = "Entrada: SoC quad-core ARMv7/ARMv8 de baixo custo (<= 2,0 GHz), <= 3 GB RAM, sem NPU dedicada (hardware >= 2019)."
+reference_devices = "TBD"
+
+[[device_tier]]
+tier = "mid"
+criteria = "Intermediário: SoC octa-core ARM64 intermediário, 4–6 GB RAM, GPU móvel padrão com ou sem NPU básica (hardware >= 2021)."
+reference_devices = "TBD"
+
+[[device_tier]]
+tier = "high"
+criteria = "Topo de linha: SoC flagship ARM64 multicore moderno, >= 8 GB RAM, GPU/NPU dedicada de alta vazão (hardware >= 2022)."
+reference_devices = "TBD"
+
+# --- Estágios end-to-end ---
+
+[[stage_target]]
+stage = "cold_start"
+kind = "end_to_end"
+tier = "low"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Latências TBD até medição no PoC; peak_rss_mb = 150 é premissa provisória global de plan.md §12 pendente de validação no ADR-0006."
+
+[[stage_target]]
+stage = "cold_start"
+kind = "end_to_end"
+tier = "mid"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Latências TBD até medição de carga de modelos no PoC; peak_rss_mb = 150 é premissa provisória global de plan.md §12 pendente de validação no ADR-0006."
+
+[[stage_target]]
+stage = "cold_start"
+kind = "end_to_end"
+tier = "high"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Latências TBD até medição no PoC; peak_rss_mb = 150 é premissa provisória global de plan.md §12 pendente de validação no ADR-0006."
+
+[[stage_target]]
+stage = "time_to_accepted_capture"
+kind = "end_to_end"
+tier = "low"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Depende de posicionamento do usuário e câmera (exclui desafio ativo); latências TBD até testes em campo e peak_rss_mb = 150 é premissa provisória pendente do ADR-0006."
+
+[[stage_target]]
+stage = "time_to_accepted_capture"
+kind = "end_to_end"
+tier = "mid"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Depende de posicionamento do usuário e câmera (exclui desafio ativo); latências TBD até testes em campo e peak_rss_mb = 150 é premissa provisória pendente do ADR-0006."
+
+[[stage_target]]
+stage = "time_to_accepted_capture"
+kind = "end_to_end"
+tier = "high"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Depende de posicionamento do usuário e câmera (exclui desafio ativo); latências TBD até testes em campo e peak_rss_mb = 150 é premissa provisória pendente do ADR-0006."
+
+[[stage_target]]
+stage = "frame_to_decision"
+kind = "end_to_end"
+tier = "low"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Latências p50/p95/p99 TBD até benchmark em hardware real no PoC (sem multiplicador inventado); peak_rss_mb = 150 é premissa provisória global de plan.md §12 pendente do ADR-0006."
+
+[[stage_target]]
+stage = "frame_to_decision"
+kind = "end_to_end"
+tier = "mid"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = 1000
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "p95_ms = 1000 e peak_rss_mb = 150 são uma premissa pendente do ADR-0006 (aplicando 1.000 ms / 150 MB de plan.md §12 como teto p95 pós-captura na faixa mid); p50/p99 TBD até medição no PoC."
+
+[[stage_target]]
+stage = "frame_to_decision"
+kind = "end_to_end"
+tier = "high"
+req = "REQ-PRF-001"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Latências p50/p95/p99 TBD até benchmark em hardware real no PoC; peak_rss_mb = 150 é premissa provisória global de plan.md §12 pendente do ADR-0006."
+
+[[stage_target]]
+stage = "active_challenge"
+kind = "end_to_end"
+tier = "low"
+req = "REQ-PRF-002"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Excluído da meta de 1.000 ms por envolver interação humana (plan-revised.md P5); latências TBD até avaliação de UX e peak_rss_mb = 150 é premissa provisória pendente do ADR-0006."
+
+[[stage_target]]
+stage = "active_challenge"
+kind = "end_to_end"
+tier = "mid"
+req = "REQ-PRF-002"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Excluído da meta de 1.000 ms por envolver interação humana (plan-revised.md P5); latências TBD até avaliação de UX e peak_rss_mb = 150 é premissa provisória pendente do ADR-0006."
+
+[[stage_target]]
+stage = "active_challenge"
+kind = "end_to_end"
+tier = "high"
+req = "REQ-PRF-002"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = 150
+notes = "Excluído da meta de 1.000 ms por envolver interação humana (plan-revised.md P5); latências TBD até avaliação de UX e peak_rss_mb = 150 é premissa provisória pendente do ADR-0006."
+
+# --- Componentes do pipeline ---
+
+[[stage_target]]
+stage = "frame_convert"
+kind = "component"
+tier = "low"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Conversão YUV->RGB e rotação; parcela TBD até instrumentação no PoC (soma dos componentes deve caber no orçamento de frame_to_decision)."
+
+[[stage_target]]
+stage = "frame_convert"
+kind = "component"
+tier = "mid"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Conversão YUV->RGB e rotação; parcela TBD até instrumentação no PoC (compõe o envelope frame_to_decision p95 = 1.000 ms)."
+
+[[stage_target]]
+stage = "frame_convert"
+kind = "component"
+tier = "high"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Conversão YUV->RGB e rotação; parcela TBD até instrumentação no PoC."
+
+[[stage_target]]
+stage = "detect"
+kind = "component"
+tier = "low"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Detecção facial; valores TBD até seleção do modelo e benchmark no PoC."
+
+[[stage_target]]
+stage = "detect"
+kind = "component"
+tier = "mid"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Detecção facial; valores TBD até seleção do modelo e benchmark no PoC."
+
+[[stage_target]]
+stage = "detect"
+kind = "component"
+tier = "high"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Detecção facial; valores TBD até seleção do modelo e benchmark no PoC."
+
+[[stage_target]]
+stage = "quality"
+kind = "component"
+tier = "low"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Avaliação de qualidade facial; valores TBD até seleção do modelo/heurísticas e benchmark no PoC."
+
+[[stage_target]]
+stage = "quality"
+kind = "component"
+tier = "mid"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Avaliação de qualidade facial; valores TBD até seleção do modelo/heurísticas e benchmark no PoC."
+
+[[stage_target]]
+stage = "quality"
+kind = "component"
+tier = "high"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Avaliação de qualidade facial; valores TBD até seleção do modelo/heurísticas e benchmark no PoC."
+
+[[stage_target]]
+stage = "embed"
+kind = "component"
+tier = "low"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Extração de embedding facial; valores TBD até seleção do modelo comercial e benchmark no PoC."
+
+[[stage_target]]
+stage = "embed"
+kind = "component"
+tier = "mid"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Extração de embedding facial; valores TBD até seleção do modelo comercial e benchmark no PoC."
+
+[[stage_target]]
+stage = "embed"
+kind = "component"
+tier = "high"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Extração de embedding facial; valores TBD até seleção do modelo comercial e benchmark no PoC."
+
+[[stage_target]]
+stage = "pad_passive"
+kind = "component"
+tier = "low"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Liveness passivo (PAD); valores TBD até seleção do modelo comercial e benchmark no PoC."
+
+[[stage_target]]
+stage = "pad_passive"
+kind = "component"
+tier = "mid"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Liveness passivo (PAD); valores TBD até seleção do modelo comercial e benchmark no PoC."
+
+[[stage_target]]
+stage = "pad_passive"
+kind = "component"
+tier = "high"
+req = "REQ-PRF-003"
+provisional = true
+p50_ms = "TBD"
+p95_ms = "TBD"
+p99_ms = "TBD"
+peak_rss_mb = "TBD"
+notes = "Liveness passivo (PAD); valores TBD até seleção do modelo comercial e benchmark no PoC."
+
+# --- Orçamento de tamanho (download vs. instalado) ---
+
+[[size_budget]]
+component = "sdk_download_envelope"
+category = "total"
+abi = "single-abi"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = 30
+installed_mb = "TBD"
+notes = "download_mb = 30 é premissa provisória de plan.md §12 pendente do ADR-0006 aplicada a um pacote single-ABI (core + modelos + bindings); installed_mb TBD até medição de descompressão."
+
+[[size_budget]]
+component = "core_android_arm64_v8a"
+category = "core"
+abi = "arm64-v8a"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = 5.62
+installed_mb = 15.48
+notes = "Medido na T08 em vultus-sdk-release.aar (rustc 1.100.1, NDK 27.2.12479018, lto=fat, panic=abort, strip=symbols, 16KB page align): 5 611 798 B compactado (5.35 MiB) / 15 462 312 B descompactado (14.75 MiB); orçamento aplica margem ceil_kib(baseline * 1.05) conforme T06."
+
+[[size_budget]]
+component = "core_android_armeabi_v7a"
+category = "core"
+abi = "armeabi-v7a"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = 4.65
+installed_mb = 9.27
+notes = "Medido na T08 em vultus-sdk-release.aar (rustc 1.100.1, NDK 27.2.12479018, lto=fat, panic=abort, strip=symbols): 4 642 689 B compactado (4.43 MiB) / 9 254 316 B descompactado (8.83 MiB); orçamento aplica margem ceil_kib(baseline * 1.05) conforme T06."
+
+[[size_budget]]
+component = "core_ios_arm64"
+category = "core"
+abi = "arm64"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = "TBD"
+installed_mb = "TBD"
+notes = "Parcela do core Rust + runtime em XCFramework arm64; TBD até spike iOS no PoC."
+
+[[size_budget]]
+component = "model_detect"
+category = "model"
+abi = "all"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = "TBD"
+installed_mb = "TBD"
+notes = "Peso do modelo de detecção facial; TBD até seleção com licença verde no PoC."
+
+[[size_budget]]
+component = "model_quality"
+category = "model"
+abi = "all"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = "TBD"
+installed_mb = "TBD"
+notes = "Peso do modelo de qualidade facial (se neural); TBD até seleção no PoC."
+
+[[size_budget]]
+component = "model_embed"
+category = "model"
+abi = "all"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = "TBD"
+installed_mb = "TBD"
+notes = "Peso do modelo de embedding facial; TBD até seleção com licença verde no PoC."
+
+[[size_budget]]
+component = "model_pad_passive"
+category = "model"
+abi = "all"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = "TBD"
+installed_mb = "TBD"
+notes = "Peso do modelo de PAD passivo; TBD até seleção com licença verde no PoC."
+
+[[size_budget]]
+component = "bindings_android"
+category = "bindings"
+abi = "all"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = 0.03
+installed_mb = 0.03
+notes = "Medido na T08 (classes.jar + AndroidManifest.xml + metadados Kotlin/JNI sem CameraX/UI): 20 107 B compactado / 21 969 B descompactado (~0.02 MiB); teto provisório 0.03 MiB antes da T09 (CameraX/UI)."
+
+[[size_budget]]
+component = "bindings_ios"
+category = "bindings"
+abi = "arm64"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = "TBD"
+installed_mb = "TBD"
+notes = "Camada Swift e AVFoundation; TBD até spike iOS/Beta."
+
+[[size_budget]]
+component = "bindings_hybrid"
+category = "bindings"
+abi = "all"
+req = "REQ-PRF-005"
+provisional = true
+download_mb = "TBD"
+installed_mb = "TBD"
+notes = "Wrappers React Native, Flutter e Expo; TBD até fase Beta."

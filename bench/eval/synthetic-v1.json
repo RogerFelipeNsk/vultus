@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "dataset": "vultus-synthetic-eval",
+    "dataset_version": "1.0.0",
+    "model_version": "synthetic-score-v1",
+    "device": "host-fixture",
+    "conditions": "hand-authored synthetic scores; no images",
+    "configuration": "verification and PAD thresholds fixed at 0.5 for demonstration"
+  },
+  "thresholds": {
+    "verification": 0.5,
+    "pad": 0.5
+  },
+  "attempts": [
+    {
+      "attempt_id": "trial-a",
+      "group": "cohort-a",
+      "acquisition": "succeeded",
+      "enrollment": "succeeded",
+      "comparison": { "class": "genuine", "score": 0.5, "subject_groups": ["cohort-a", "cohort-a"] },
+      "presentation": { "class": "bona_fide", "score": 0.5 }
+    },
+    {
+      "attempt_id": "trial-b",
+      "group": "cohort-a",
+      "acquisition": "succeeded",
+      "enrollment": "succeeded",
+      "comparison": { "class": "genuine", "score": 0.4, "subject_groups": ["cohort-a", "cohort-a"] },
+      "presentation": { "class": "bona_fide", "score": 0.4 }
+    },
+    {
+      "attempt_id": "trial-c",
+      "group": "cohort-b",
+      "acquisition": "succeeded",
+      "enrollment": "succeeded",
+      "comparison": { "class": "genuine", "score": 0.9, "subject_groups": ["cohort-b", "cohort-b"] },
+      "presentation": { "class": "bona_fide", "score": 0.7 }
+    },
+    {
+      "attempt_id": "trial-d",
+      "group": "cohort-a",
+      "acquisition": "succeeded",
+      "enrollment": "not_applicable",
+      "comparison": { "class": "impostor", "score": 0.5, "subject_groups": ["cohort-a", "cohort-a"] },
+      "presentation": { "class": "attack", "score": 0.5, "species": "screen_replay" }
+    },
+    {
+      "attempt_id": "trial-e",
+      "group": "cohort-a",
+      "acquisition": "succeeded",
+      "enrollment": "not_applicable",
+      "comparison": { "class": "impostor", "score": 0.2, "subject_groups": ["cohort-a", "cohort-b"] },
+      "presentation": { "class": "attack", "score": 0.4, "species": "screen_replay" }
+    },
+    {
+      "attempt_id": "trial-f",
+      "group": "cohort-b",
+      "acquisition": "failed",
+      "enrollment": "not_applicable"
+    },
+    {
+      "attempt_id": "trial-g",
+      "acquisition": "succeeded",
+      "enrollment": "not_applicable",
+      "presentation": { "class": "attack", "score": 0.4, "species": "printed_photo" }
+    },
+    {
+      "attempt_id": "trial-h",
+      "group": "cohort-b",
+      "acquisition": "succeeded",
+      "enrollment": "not_applicable",
+      "presentation": { "class": "bona_fide", "score": 0.8 }
+    },
+    {
+      "attempt_id": "trial-i",
+      "group": "cohort-b",
+      "acquisition": "succeeded",
+      "enrollment": "failed"
+    }
+  ]
+}

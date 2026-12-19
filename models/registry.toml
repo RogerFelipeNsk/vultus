@@ -1,0 +1,1702 @@
+# Catálogo de auditoria de licenças de modelos, datasets e runtimes — Vultus
+# Esquema e regras de derivação documentados em docs/models/README.md
+
+schema_version = 1
+
+# ==============================================================================
+# 1. DETECÇÃO FACIAL (detection) — 7 candidatos (mínimo: 5)
+# ==============================================================================
+
+[[model]]
+id = "blazeface-short-range"
+task = "detection"
+name = "MediaPipe BlazeFace (Short-Range)"
+upstream = "https://github.com/google-ai-edge/mediapipe"
+version = "v1-2023-04-26"
+format = ["tflite"]
+size_mb = 0.23
+input = "128x128 RGB"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["google-ar-consented-faces"]
+reported_quality = "99.1% recall / 95.1% precision across 17 UN subregions (Google BlazeFace Short-Range Model Card); Pixel 6 2.94 ms CPU / 7.41 ms GPU"
+mobile_fit = "good"
+classification = "green"
+rationale = "Código (MediaPipe) e pesos (blaze_face_short_range.tflite, 229.7 KB) licenciados sob Apache-2.0 pelo titular (Google). O Model Card oficial do Google declara treinamento e avaliação em imagens consentidas de smartphone (AR) e avalia viés em 17 sub-regiões ONU, gênero e 5 tons de pele Fitzpatrick. Excelente encaixe mobile."
+legal_questions = [
+  "Confirmar que a declaração pública de imagens consentidas no Model Card oficial do Google é suficiente para conformidade LGPD sem acesso ao dataset proprietário bruto.",
+  "Confirmar que a seção Out-of-Scope Applications ('Any form of surveillance or identity recognition is explicitly out of scope') do Model Card não impõe restrição jurídica ao uso como detector sob Apache-2.0."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf"
+accessed = "2026-12-15"
+location = "pdf p.1"
+quote = "Apache License, Version 2.0"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf"
+accessed = "2026-12-15"
+location = "pdf p.2"
+quote = "This model was trained and evaluated on consented images of people using a mobile AR application captured with smartphone cameras in various “in the wild” conditions."
+
+[[model.evidence]]
+field = "reported_quality"
+url = "https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector.md.txt"
+accessed = "2026-12-15"
+quote = "| BlazeFace (short-range) | Pixel 6 | 2.94ms | 7.41ms |"
+
+[[model]]
+id = "blazeface-full-range"
+task = "detection"
+name = "MediaPipe BlazeFace (Full-Range)"
+upstream = "https://github.com/google-ai-edge/mediapipe"
+version = "v1-2023-04-26"
+format = ["tflite"]
+size_mb = 1.08
+input = "192x192 RGB"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["google-ar-consented-faces"]
+reported_quality = "CenterNet-like full-range detector (até ~5 m); detalhes de fairness publicados no Google BlazeFace Full-Range Model Card"
+mobile_fit = "good"
+classification = "green"
+rationale = "Código (MediaPipe) e pesos (blaze_face_full_range.tflite, 1.08 MB) licenciados sob Apache-2.0 pelo titular (Google). O Model Card oficial Full-Range declara igualmente treinamento e avaliação em imagens consentidas de smartphone (AR). Útil caso o usuário afaste o aparelho além de 2 m."
+legal_questions = [
+  "Confirmar que a declaração pública de imagens consentidas no Model Card oficial do Google é suficiente para conformidade LGPD sem acesso ao dataset proprietário bruto.",
+  "Confirmar que a seção Out-of-Scope Applications do Model Card não restringe o uso do detector em pipeline de verificação sob Apache-2.0."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Full%20Range).pdf"
+accessed = "2026-12-15"
+location = "pdf p.1"
+quote = "Apache License, Version 2.0"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Full%20Range).pdf"
+accessed = "2026-12-15"
+location = "pdf p.2"
+quote = "This model was trained and evaluated on consented images of people using a mobile AR application captured with smartphone cameras in various “in the wild” conditions."
+
+[[model.evidence]]
+field = "input"
+url = "https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector.md.txt"
+accessed = "2026-12-15"
+quote = "| [BlazeFace (full-range)](https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range/resolve/main/blaze_face_full_range.tflite) | 192 x 192 | float 16 |"
+
+[[model]]
+id = "yunet-2023mar"
+task = "detection"
+name = "YuNet (2023mar)"
+upstream = "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet"
+version = "2023mar"
+format = ["onnx"]
+size_mb = 0.23
+input = "320x320 RGB"
+code_license = "Apache-2.0"
+weights_license = "MIT"
+training_data = ["widerface"]
+reported_quality = "0.8844 (Easy AP), 0.8656 (Medium AP), 0.7503 (Hard AP) on WIDER FACE val (opencv_zoo README)"
+mobile_fit = "good"
+classification = "yellow"
+rationale = "Código do OpenCV Zoo (Apache-2.0) / pipeline de treino libfacedetection.train (BSD-3-Clause) e pesos ONNX no OpenCV Zoo licenciados sob MIT (0.23 MB). Porém, foi treinado no WIDER FACE, que possui licença CC-BY-NC-ND-4.0 (não comercial), tornando o modelo amarelo até parecer jurídico ou retreinamento em dados comerciais."
+legal_questions = [
+  "Pesos distribuídos sob MIT pelo autor (Shiqi Yu) mas treinados sobre o dataset WIDER FACE (CC BY-NC-ND): a restrição não comercial/sem derivados do dataset contamina os pesos derivados em uso comercial?"
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/opencv/opencv_zoo/main/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/ShiqiYu/libfacedetection.train/master/README.md"
+accessed = "2026-12-15"
+quote = "- YuNet face detection training on WIDER Face."
+
+[[model]]
+id = "ultraface-slim-320"
+task = "detection"
+name = "Ultra-Light-Fast-Generic-Face-Detector-1MB (version-slim-320)"
+upstream = "https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB"
+version = "master"
+format = ["onnx", "ncnn", "pytorch"]
+size_mb = 1.2
+input = "320x240 RGB"
+code_license = "MIT"
+weights_license = "MIT"
+training_data = ["widerface"]
+reported_quality = "0.770 (Easy), 0.671 (Medium), 0.395 (Hard) on WIDER FACE val at 320x240 (repo README)"
+mobile_fit = "good"
+classification = "yellow"
+rationale = "Código e pesos ONNX/NCNN (1.20 MB) sob licença MIT, muito leve para mobile (90–109 MFlops). Contudo, os modelos pré-treinados foram treinados sobre o WIDER FACE (CC-BY-NC-ND-4.0), exigindo parecer jurídico."
+legal_questions = [
+  "Pesos MIT treinados em WIDER FACE (CC BY-NC-ND): avaliar risco de uso comercial dos pesos derivados."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB/master/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Permission is hereby granted, free of charge, to any person obtaining a copy"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB/master/README.md"
+accessed = "2026-12-15"
+quote = "The training set is the VOC format data set generated by using the cleaned widerface labels provided by [Retinaface]"
+
+[[model]]
+id = "openvino-face-detection-0200"
+task = "detection"
+name = "OpenVINO face-detection-0200"
+upstream = "https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel/face-detection-0200"
+version = "2023.0-FP16"
+format = ["other"]
+size_mb = 3.63
+input = "256x256 BGR"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["widerface"]
+reported_quality = "86.74% AP on WIDER FACE (>64x64 faces), 0.786 GFlops, 1.828 MParams (Open Model Zoo README)"
+mobile_fit = "possible"
+classification = "yellow"
+rationale = "Código e pesos OpenVINO IR distribuídos pela Intel sob Apache-2.0 (3.63 MB em FP16). Contudo, avaliado/baseado no WIDER FACE (CC-BY-NC-ND) e em formato OpenVINO IR (.xml/.bin), exigindo conversão e parecer jurídico sobre dados de treino."
+legal_questions = [
+  "Verificar junto à Intel/jurídico se o treinamento do face-detection-0200 usou apenas WIDER FACE (CC BY-NC-ND) ou conjunto adicional licenciado."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/openvinotoolkit/open_model_zoo/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/openvinotoolkit/open_model_zoo/master/models/intel/face-detection-0200/model.yml"
+accessed = "2026-12-15"
+quote = "license: https://raw.githubusercontent.com/openvinotoolkit/open_model_zoo/master/LICENSE"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/openvinotoolkit/open_model_zoo/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/openvinotoolkit/open_model_zoo/master/models/intel/face-detection-0200/accuracy-check.yml"
+accessed = "2026-12-15"
+quote = "- name: wider_without_bkgr"
+
+[[model]]
+id = "insightface-scrfd-500m"
+task = "detection"
+name = "InsightFace SCRFD-500MF"
+upstream = "https://github.com/deepinsight/insightface/tree/master/detection/scrfd"
+version = "buffalo_sc-det_500m"
+format = ["onnx"]
+size_mb = "unknown"
+input = "640x640 RGB"
+code_license = "MIT"
+weights_license = "non-commercial"
+training_data = ["widerface"]
+reported_quality = "90.57% (Easy), 88.12% (Medium), 68.51% (Hard) on WIDER FACE 640x480; 0.57 MParams (SCRFD README)"
+mobile_fit = "good"
+classification = "red"
+rationale = "O código do InsightFace é MIT, mas a documentação oficial e o model zoo determinam que todos os modelos pré-treinados fornecidos pelo projeto são restritos a pesquisa não comercial. Além disso, é treinado em WIDER FACE."
+legal_questions = [
+  "Descartar para uso comercial ou negociar licença comercial diretamente com os autores do InsightFace."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+accessed = "2026-12-15"
+quote = "The code of InsightFace is released under the MIT License. There is no limitation for both academic and commercial usage."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/model_zoo/README.md"
+accessed = "2026-12-15"
+quote = "ALL models are available for non-commercial research purposes only."
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/detection/scrfd/README.md"
+accessed = "2026-12-15"
+quote = "1. Download WIDERFace datasets and put it under `data/retinaface`."
+
+[[model]]
+id = "insightface-retinaface-mnet025"
+task = "detection"
+name = "InsightFace RetinaFace MobileNet-0.25"
+upstream = "https://github.com/deepinsight/insightface/tree/master/detection/retinaface"
+version = "mnet_025"
+format = ["onnx"]
+size_mb = "unknown"
+input = "640x640 RGB"
+code_license = "MIT"
+weights_license = "non-commercial"
+training_data = ["widerface"]
+reported_quality = "87.78% (Easy), 81.16% (Medium), 47.32% (Hard) on WIDER FACE VGA; 0.44 MParams (SCRFD README)"
+mobile_fit = "good"
+classification = "red"
+rationale = "Código MIT, porém pesos pré-treinados do repositório InsightFace são estritamente não comerciais e treinados em WIDER FACE."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+accessed = "2026-12-15"
+quote = "The code of InsightFace is released under the MIT License. There is no limitation for both academic and commercial usage."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/python-package/docs/model_zoo.md"
+accessed = "2026-12-15"
+quote = "non-commercial research purposes only, including both automatically and"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/detection/retinaface/README.md"
+accessed = "2026-12-15"
+quote = "2. Download the [WIDERFACE](http://shuoyang1213.me/WIDERFACE/WiderFace_Results.html) dataset."
+
+# ==============================================================================
+# 2. RECONHECIMENTO FACIAL (recognition) — 7 candidatos (mínimo: 6)
+# ==============================================================================
+
+[[model]]
+id = "insightface-arcface-w600k-r50"
+task = "recognition"
+name = "InsightFace buffalo_l (ArcFace ResNet50@WebFace600K)"
+upstream = "https://github.com/deepinsight/insightface"
+version = "buffalo_l"
+format = ["onnx"]
+size_mb = 174.38
+input = "112x112 RGB"
+code_license = "MIT"
+weights_license = "non-commercial"
+training_data = ["webface600k"]
+reported_quality = "LFW 99.83%, CFP-FP 99.33%, AgeDB-30 98.23%, IJB-C(E4) 97.25% (InsightFace model_zoo README)"
+mobile_fit = "poor"
+classification = "red"
+rationale = "Embora o código Python e de treino do InsightFace seja MIT, os pesos pré-treinados e as anotações de treino são estritamente para pesquisa não comercial. Além disso, o arquivo ONNX de reconhecimento pesa 174.38 MB (326 MB no pacote buffalo_l completo), inviável no orçamento mobile de 30 MB."
+legal_questions = [
+  "Confirmar descarte definitivo da família InsightFace/ArcFace ou necessidade de cotação comercial."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+accessed = "2026-12-15"
+quote = "The code of InsightFace is released under the MIT License. There is no limitation for both academic and commercial usage."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/model_zoo/README.md"
+accessed = "2026-12-15"
+quote = "ALL models are available for non-commercial research purposes only."
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+accessed = "2026-12-15"
+quote = "The training data containing the annotation (and the models trained with these data) are available for non-commercial research purposes only."
+
+[[model]]
+id = "insightface-arcface-w600k-mbf"
+task = "recognition"
+name = "InsightFace buffalo_sc (ArcFace MobileFaceNet@WebFace600K)"
+upstream = "https://github.com/deepinsight/insightface"
+version = "buffalo_sc"
+format = ["onnx"]
+size_mb = "unknown"
+input = "112x112 RGB"
+code_license = "MIT"
+weights_license = "non-commercial"
+training_data = ["webface600k"]
+reported_quality = "LFW 99.70%, CFP-FP 98.00%, AgeDB-30 96.58%, IJB-C(E4) 95.02% (InsightFace model_zoo README; pacote completo 16 MB)"
+mobile_fit = "good"
+classification = "red"
+rationale = "Apesar do tamanho excelente para mobile (pacote buffalo_sc completo com 16 MB descompactado / 14.97 MB zip), sofre exatamente a mesma trava jurídica que o buffalo_l: pesos do model zoo restritos a uso não comercial e treinados em WebFace600K."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+accessed = "2026-12-15"
+quote = "The code of InsightFace is released under the MIT License. There is no limitation for both academic and commercial usage."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/python-package/docs/model_zoo.md"
+accessed = "2026-12-15"
+quote = "non-commercial research purposes only, including both automatically and"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/model_zoo/README.md"
+accessed = "2026-12-15"
+quote = "| buffalo_sc      | SCRFD-500MF     | MBF@WebFace600K | - | - | 16MB |"
+
+[[model]]
+id = "adaface-ir18-webface4m"
+task = "recognition"
+name = "AdaFace IR-18 (WebFace4M)"
+upstream = "https://github.com/mk-minchul/AdaFace"
+version = "master"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "112x112 BGR"
+code_license = "MIT"
+weights_license = "commercial-required"
+training_data = ["webface4m"]
+reported_quality = "LFW 99.53%, CFP-FP 97.26%, IJB-B 93.74% (AdaFace README)"
+mobile_fit = "possible"
+classification = "red"
+rationale = "Código-fonte licenciado sob MIT, porém o arquivo LICENSE separa explicitamente os modelos pré-treinados: uso gratuito apenas para pesquisa não comercial; uso comercial exige licença paga/negociada com a Michigan State University (MSU Technologies)."
+legal_questions = [
+  "Avaliar custo/viabilidade de licenciamento comercial do AdaFace junto à MSU Technologies caso não haja alternativa viável."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/mk-minchul/AdaFace/master/LICENSE"
+accessed = "2026-12-15"
+quote = "The source code in this repository is released under the MIT License below."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/mk-minchul/AdaFace/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Commercial use of the models requires a license from Michigan State University."
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/mk-minchul/AdaFace/master/README.md"
+accessed = "2026-12-15"
+quote = "| R18  | WebFace4M     | [gdrive]"
+
+[[model]]
+id = "edgeface-xs-gamma-06"
+task = "recognition"
+name = "EdgeFace-XS (gamma=0.6)"
+upstream = "https://github.com/otroshi/edgeface"
+version = "main"
+format = ["pytorch"]
+size_mb = 7.17
+input = "112x112 RGB"
+code_license = "BSD-3-Clause"
+weights_license = "CC-BY-NC-SA-4.0"
+training_data = ["webface260m"]
+reported_quality = "LFW 99.73%, CALFW 95.28%, IJB-B 92.67%, IJB-C 94.85%, 1.77 MParams, 154 MFLOPs (Idiap model card)"
+mobile_fit = "good"
+classification = "red"
+rationale = "Excelente arquitetura compacta (7.17 MB, 1.77M parâmetros), com código BSD-3-Clause no GitHub; entretanto, o model card oficial do Idiap no HuggingFace licencia os pesos pré-treinados sob CC-BY-NC-SA-4.0 (não comercial e share-alike), treinados em WebFace260M."
+legal_questions = [
+  "Confirmar se há possibilidade de licenciamento comercial junto ao Idiap Research Institute ou retreinamento da arquitetura BSD-3-Clause com dataset próprio."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/otroshi/edgeface/main/LICENSE"
+accessed = "2026-12-15"
+quote = "BSD 3-Clause License"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://huggingface.co/Idiap/EdgeFace-XS-GAMMA/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "license: cc-by-nc-sa-4.0"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://huggingface.co/Idiap/EdgeFace-XS-GAMMA/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "* **Training**: EdgeFace-Base was trained on [Webface260M](https://www.face-benchmark.org/) dataset (12M and 4M subsets)"
+
+[[model]]
+id = "sface-2021dec"
+task = "recognition"
+name = "OpenCV Zoo SFace (MobileFaceNet)"
+upstream = "https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface"
+version = "2021dec"
+format = ["onnx"]
+size_mb = 38.7
+input = "112x112 BGR"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = []
+reported_quality = "0.9940 accuracy on LFW eval (opencv_zoo SFace README)"
+mobile_fit = "possible"
+classification = "yellow"
+rationale = "O diretório do modelo no OpenCV Zoo contém LICENSE próprio Apache-2.0 cobrindo código e artefatos ONNX (38.70 MB; versão int8 disponível). Porém, o README do OpenCV Zoo não especifica exatamente qual dataset (CASIA-WebFace, VGGFace2 ou MS1MV2 usados no artigo original) originou o checkpoint 2021dec, deixando training_data não documentado."
+legal_questions = [
+  "Confirmar junto aos autores (Yaoyao Zhong / OpenCV Zoo) em qual dataset (CASIA-WebFace, VGGFace2 ou MS1MV2) o arquivo face_recognition_sface_2021dec.onnx foi treinado; sendo MS1MV2 ou CASIA-WebFace, o risco jurídico é alto."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_recognition_sface/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_recognition_sface/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/zhongyy/SFace/main/SFace_torch/README.md"
+accessed = "2026-12-15"
+quote = "3. The training databases, CASIA-WebFace, VGGFace2 and MS1MV2, evaluation datasets can be downloaded from Data Zoo of [InsightFace]"
+
+[[model]]
+id = "facenet-inception-resnet-v1"
+task = "recognition"
+name = "FaceNet-PyTorch InceptionResnetV1 (vggface2)"
+upstream = "https://github.com/timesler/facenet-pytorch"
+version = "master"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "160x160 RGB"
+code_license = "MIT"
+weights_license = "MIT"
+training_data = ["vggface2"]
+reported_quality = "LFW ~99.65% (port do FaceNet de David Sandberg; InceptionResnetV1)"
+mobile_fit = "poor"
+classification = "yellow"
+rationale = "Repositório e port em PyTorch licenciados sob MIT, mas os pesos pré-treinados foram treinados em VGGFace2 (dataset retirado de distribuição pela Universidade de Oxford e com licença não comercial/restrita) ou CASIA-WebFace."
+legal_questions = [
+  "Uso comercial de pesos MIT treinados em VGGFace2 (retirado de circulação por Oxford)."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/timesler/facenet-pytorch/master/LICENSE.md"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/timesler/facenet-pytorch/master/LICENSE.md"
+accessed = "2026-12-15"
+quote = "Permission is hereby granted, free of charge, to any person obtaining a copy"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/timesler/facenet-pytorch/master/README.md"
+accessed = "2026-12-15"
+quote = "This is a repository for Inception Resnet (V1) models in pytorch, pretrained on VGGFace2 and CASIA-Webface."
+
+[[model]]
+id = "vec2face-hsface200k"
+task = "recognition"
+name = "Vec2Face FR ResNet (HSFace200K)"
+upstream = "https://github.com/HaiyuWu/Vec2Face"
+version = "ICLR2025-hsface200k"
+format = ["pytorch"]
+size_mb = 174.85
+input = "112x112 RGB"
+code_license = "MIT"
+weights_license = "MIT"
+training_data = ["hsface-synthetic"]
+reported_quality = "HSFace10K (0.5M imgs): LFW 98.87%, AgeDB 93.12%, CALFW 93.57% (Vec2Face model card)"
+mobile_fit = "poor"
+classification = "yellow"
+rationale = "Código, pesos (fr_weights/hsface200k.pth, 174.85 MB) e o dataset sintético HSFace estão todos sob MIT. Porém, o gerador vec2face_generator.pth que produziu o HSFace foi treinado no WebFace4M (não comercial) e os autores registraram em 2025-04-15 uma correção de vazamento de identidade em versões antigas do dataset. Classificação conservadora yellow + tamanho R50/R100 inviável sem destilação para MobileFaceNet."
+legal_questions = [
+  "Dados sintéticos (HSFace, MIT) produzidos por um gerador treinado em WebFace4M (acadêmico/não comercial) transferem restrições de uso comercial ou risco de PII residual após a correção de identity leakage de 2025-04-15?"
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/HaiyuWu/Vec2Face/main/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://huggingface.co/BooBooWu/Vec2Face/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "license: mit"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/HaiyuWu/Vec2Face/main/README.md"
+accessed = "2026-12-15"
+quote = "2) The weights of the FR models trained with HSFace (10k, 20k, 100k, 200k) can be downloaded using python:"
+
+# ==============================================================================
+# 3. QUALIDADE FACIAL (quality) — 6 candidatos (mínimo: 4)
+# ==============================================================================
+
+[[model]]
+id = "ofiq-iso-29794-5"
+task = "quality"
+name = "OFIQ (ISO/IEC 29794-5 Reference Implementation)"
+upstream = "https://github.com/BSI-OFIQ/OFIQ-Project"
+version = "main"
+format = ["onnx", "other"]
+size_mb = "unknown"
+input = "unknown"
+code_license = "MIT"
+weights_license = "custom"
+training_data = []
+reported_quality = "Implementação de referência oficial da norma ISO/IEC 29794-5 (conformance tests no portal ISO)"
+mobile_fit = "possible"
+classification = "unknown"
+rationale = "Código C++ da biblioteca OFIQ (com suporte mobile Android/iOS documentado em mobile/BUILD.md) é MIT, mas os pesos neurais (incluindo MagFace iResNet50 modificado, ADNet, BiSeNet, 3DDFAV2, HSEmotion) são baixados externamente do portal ISO com arquivos LICENSE.md individuais por subdiretório. Como weights_license é 'custom' (lista REVIEW), deriva unknown até auditoria jurídica de cada submodelo do pacote ISO."
+legal_questions = [
+  "Auditar os arquivos LICENSE.md individuais contidos no pacote OFIQ-MODELS.zip do portal ISO (especialmente MagFace/iResNet50 e HSEmotion) para verificar quais componentes têm uso comercial permitido.",
+  "Alternativa técnica: usar apenas as medidas algorítmicas/clássicas do OFIQ (iluminação, nitidez, contraste) sem os modelos neurais restritos."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/BSI-OFIQ/OFIQ-Project/main/LICENSE.md"
+accessed = "2026-12-15"
+quote = "OFIQ is licensed under the MIT licenses (see text below)."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/BSI-OFIQ/OFIQ-Project/main/data/models/README.md"
+accessed = "2026-12-15"
+quote = "The files need to be downloaded from the"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/BSI-OFIQ/OFIQ-Project/main/LICENSE.md"
+accessed = "2026-12-15"
+quote = "The license situation of the model files is documented separately in license files placed in the sub-directories after download."
+
+[[model]]
+id = "ediffiqa-tiny-2024jun"
+task = "quality"
+name = "OpenCV Zoo eDifFIQA(T)"
+upstream = "https://github.com/opencv/opencv_zoo/tree/main/models/face_image_quality_assessment_ediffiqa"
+version = "jun2024"
+format = ["onnx"]
+size_mb = 7.27
+input = "112x112 RGB"
+code_license = "CC-BY-4.0"
+weights_license = "CC-BY-4.0"
+training_data = ["vggface2"]
+reported_quality = "Destilação leve de eDifFIQA (MobileFaceNet); separação clara LFW (>0.5) vs XQLFW (opencv_zoo README)"
+mobile_fit = "good"
+classification = "yellow"
+rationale = "Implementação e pesos ONNX no OpenCV Zoo (7.27 MB, 112x112) licenciados sob CC-BY-4.0 (permissiva com atribuição), porém o pipeline upstream (LSIbabnikz/eDifFIQA) treina a regressão de qualidade sobre o dataset VGGFace2 (retirado de distribuição pela Oxford e com licença restrita)."
+legal_questions = [
+  "Pesos CC-BY-4.0 destilados e treinados sobre VGGFace2 (retirado): avaliar risco comercial derivado."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_image_quality_assessment_ediffiqa/README.md"
+accessed = "2026-12-15"
+quote = "All files in this directory are licensed under [CC-BY-4.0](./LICENSE)."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_image_quality_assessment_ediffiqa/LICENSE"
+accessed = "2026-12-15"
+quote = "Attribution 4.0 International"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/LSIbabnikz/eDifFIQA/main/README.md"
+accessed = "2026-12-15"
+quote = "- Alter the dataset image location (_image\\_loc_) to point to the cropped VGGFace2 dataset."
+
+[[model]]
+id = "magface-iresnet50"
+task = "quality"
+name = "MagFace (iResNet50)"
+upstream = "https://github.com/IrvingMeng/MagFace"
+version = "main"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "112x112 BGR"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["ms1mv2"]
+reported_quality = "CVPR 2021; LFW/IJB-B/IJB-C quality error-versus-reject curves"
+mobile_fit = "poor"
+classification = "yellow"
+rationale = "Repositório sob Apache-2.0 sem cláusula separada restringindo os checkpoints, mas o modelo principal iResNet50 foi treinado em MS1MV2 (derivado do MS-Celeb-1M, retirado pela Microsoft por privacidade/uso não consensual) além de ser pesado para mobile."
+legal_questions = [
+  "Pesos pré-treinados em MS1MV2 (MS-Celeb-1M retirado de circulação): alto risco jurídico e LGPD para distribuição comercial."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/IrvingMeng/MagFace/main/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/IrvingMeng/MagFace/main/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/IrvingMeng/MagFace/main/README.md"
+accessed = "2026-12-15"
+quote = "In the paper, we employ MS1MV2 as the training dataset which can be downloaded from InsightFace (MS1M-ArcFace in [DataZoo]"
+
+[[model]]
+id = "ser-fiq"
+task = "quality"
+name = "SER-FIQ (Stochastic Embedding Robustness)"
+upstream = "https://github.com/pterhoer/FaceImageQuality"
+version = "master"
+format = ["other"]
+size_mb = "unknown"
+input = "112x112 RGB"
+code_license = "CC-BY-NC-SA-4.0"
+weights_license = "non-commercial"
+training_data = ["ms1mv2"]
+reported_quality = "CVPR 2020; FNMR@FMR=1e-3 em LFW e Adience (repo README)"
+mobile_fit = "poor"
+classification = "red"
+rationale = "Projeto licenciado sob CC-BY-NC-SA-4.0 (não comercial e share-alike, Fraunhofer IGD) e implementado sobre modelo ArcFace do InsightFace (pesos não comerciais)."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/pterhoer/FaceImageQuality/master/README.md"
+accessed = "2026-12-15"
+quote = "This project is licensed under the terms of the Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) license."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/model_zoo/README.md"
+accessed = "2026-12-15"
+quote = "ALL models are available for non-commercial research purposes only."
+
+[[model]]
+id = "cr-fiqa"
+task = "quality"
+name = "CR-FIQA (Classifiability-based FIQA)"
+upstream = "https://github.com/fdbtrs/CR-FIQA"
+version = "main"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "112x112 BGR"
+code_license = "CC-BY-NC-4.0"
+weights_license = "CC-BY-NC-4.0"
+training_data = ["ms1mv2"]
+reported_quality = "CVPR 2023; ERC curves em XQLFW e benchmarks padrão (repo README)"
+mobile_fit = "poor"
+classification = "red"
+rationale = "Tanto o código quanto os modelos fornecidos no repositório estão explicitamente licenciados sob CC-BY-NC-4.0 (Attribution-NonCommercial 4.0 International, Fraunhofer IGD)."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/fdbtrs/CR-FIQA/main/README.md"
+accessed = "2026-12-15"
+quote = "This project is licensed under the terms of the Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) license."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/fdbtrs/CR-FIQA/main/README.md"
+accessed = "2026-12-15"
+quote = "This project is licensed under the terms of the Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) license."
+
+[[model]]
+id = "sdd-fiqa"
+task = "quality"
+name = "SDD-FIQA (Similarity Distribution Distance)"
+upstream = "https://github.com/Tencent/TFace/tree/quality"
+version = "quality-branch"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "112x112 RGB"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["ms1mv2"]
+reported_quality = "CVPR 2021; estado da arte em ERC à época (Tencent TFace README)"
+mobile_fit = "possible"
+classification = "yellow"
+rationale = "Código no repositório Tencent/TFace sob Apache-2.0, mas o modelo pré-treinado disponibilizado foi treinado no dataset MS1M refinado (MS1MV2, retirado de circulação)."
+legal_questions = [
+  "Pesos treinados sobre derivado do MS-Celeb-1M (retirado pela Microsoft): avaliar viabilidade jurídica ou retreinar com dados licenciados."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/Tencent/TFace/master/License.txt"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/Tencent/TFace/master/License.txt"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/Tencent/TFace/quality/README.md"
+accessed = "2026-12-15"
+quote = "We provide the pre-trained model on the refined MS1M dataset with IR50:"
+
+# ==============================================================================
+# 4. DETECÇÃO DE ATAQUES DE APRESENTAÇÃO / PAD PASSIVO (pad) — 5 candidatos (mínimo: 4)
+# ==============================================================================
+
+[[model]]
+id = "silent-face-minifasnet-v2"
+task = "pad"
+name = "Silent-Face-Anti-Spoofing (MiniFASNetV2)"
+upstream = "https://github.com/minivision-ai/Silent-Face-Anti-Spoofing"
+version = "2.7_80x80_MiniFASNetV2"
+format = ["pytorch", "onnx", "tflite"]
+size_mb = 1.85
+input = "80x80 BGR"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = []
+reported_quality = "97.8% TPR @ FPR=1e-5 (modelo open-source); 20 ms CPU / ~5 ms GPU mobile (repo README e LiteRT card)"
+mobile_fit = "good"
+classification = "yellow"
+rationale = "Arquitetura MiniFASNetV2 extremamente compacta (1.85 MB, 0.081 GFLOPs) com código e pesos sob Apache-2.0 no repositório oficial da Minivision. Contudo, os dados de treino usados pela Minivision não são documentados nem publicados (training_data = []), tornando a proveniência e o consentimento desconhecidos."
+legal_questions = [
+  "Os pesos Apache-2.0 da Minivision não documentam qual dataset foi usado no treino nem o consentimento dos titulares; verificar aceitabilidade de uso comercial diante de LGPD e ausência de proveniência."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/README_EN.md"
+accessed = "2026-12-15"
+quote = "In this project, we open source the silent face anti-spoofing model with training architecture, data preprocessing method, model training & test script and open source APK for real time testing."
+
+[[model.evidence]]
+field = "reported_quality"
+url = "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/README_EN.md"
+accessed = "2026-12-15"
+quote = "|   APK |84M| 20ms | 1e-5|97.8%| Open Source|"
+
+[[model]]
+id = "faceplugin-liveness-mobilenetv2"
+task = "pad"
+name = "Faceplugin Open-Source Face Liveness (MobileNetV2)"
+upstream = "https://github.com/Faceplugin-ltd/Open-Source-Face-Liveness-Detection-SDK"
+version = "main"
+format = ["other"]
+size_mb = 32.11
+input = "unknown"
+code_license = "MIT-0"
+weights_license = "MIT-0"
+training_data = []
+reported_quality = "unknown"
+mobile_fit = "possible"
+classification = "yellow"
+rationale = "Licença MIT-0 explícita declarando uso comercial gratuito sem necessidade de atribuição; porém distribui weights/liveness.hdf5 (32.11 MB) sem documentar dataset de treino, consentimento ou métricas de APCER/BPCER."
+legal_questions = [
+  "Pesos MIT-0 sem qualquer documentação do dataset de treino nem métricas publicadas; validar procedência ou usar como referência apenas após teste independente."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/Faceplugin-ltd/Open-Source-Face-Liveness-Detection-SDK/main/README.md"
+accessed = "2026-12-15"
+quote = "- 🆓 **Completely Free**: MIT-0 licensed, free for commercial use with no attribution required"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/Faceplugin-ltd/Open-Source-Face-Liveness-Detection-SDK/main/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT No Attribution"
+
+[[model]]
+id = "feathernets-b"
+task = "pad"
+name = "FeatherNets (FeatherNetB)"
+upstream = "https://github.com/SoftwareGift/FeatherNets_Face-Anti-spoofing-Attack-Detection-Challenge-CVPR2019"
+version = "CVPR2019"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "224x224 RGB"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["casia-surf"]
+reported_quality = "ACER 0.00168, TPR@FPR=1e-3 0.9977 on CASIA-SURF val; 0.35 MParams, 83.05 MFLOPs (repo README)"
+mobile_fit = "good"
+classification = "yellow"
+rationale = "Código e arquitetura muito leves (0.35M parâmetros, Apache-2.0), mas treinados no CASIA-SURF e em dataset privado dos autores, restringindo o uso comercial dos pesos pré-treinados até parecer jurídico."
+legal_questions = [
+  "Pesos Apache-2.0 treinados em CASIA-SURF (acadêmico): confirmar se uso comercial exige treino com dados próprios."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/SoftwareGift/FeatherNets_Face-Anti-spoofing-Attack-Detection-Challenge-CVPR2019/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/SoftwareGift/FeatherNets_Face-Anti-spoofing-Attack-Detection-Challenge-CVPR2019/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/SoftwareGift/FeatherNets_Face-Anti-spoofing-Attack-Detection-Challenge-CVPR2019/master/README.md"
+accessed = "2026-12-15"
+quote = "### [CASIA-SURF Dataset](https://arxiv.org/abs/1812.00408)[2]"
+
+[[model]]
+id = "celeba-spoof-resnet18"
+task = "pad"
+name = "CelebA-Spoof ResNet-18 (ONNX INT8/FP16)"
+upstream = "https://huggingface.co/haroonx02/face-antispoofing-resnet18"
+version = "s1.6-int8"
+format = ["onnx", "pytorch"]
+size_mb = 11.0
+input = "128x128 RGB"
+code_license = "MIT"
+weights_license = "non-commercial"
+training_data = ["celeba-spoof"]
+reported_quality = "Test APCER 26.6% / BPCER 1.6% (INT8, 11 MB) on CelebA-Spoof subset (HF model card)"
+mobile_fit = "possible"
+classification = "red"
+rationale = "Embora o código de treino seja MIT, o model card dos pesos ONNX marca explicitamente a licença 'celeba-spoof-non-commercial' herdada do dataset CelebA-Spoof (uso estritamente não comercial)."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/haroonkhan02/face-recognition-antispoofing/main/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://huggingface.co/haroonx02/face-antispoofing-resnet18/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "license_name: celeba-spoof-non-commercial"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://huggingface.co/haroonx02/face-antispoofing-resnet18/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "ImageNet ResNet-18 fine-tuned for 8 epochs on 18,064 crops from a CelebA-Spoof subset"
+
+[[model]]
+id = "cdcn-pp"
+task = "pad"
+name = "CDCN / CDCN++ (Central Difference Convolutional Networks)"
+upstream = "https://github.com/ZitongYu/CDCN"
+version = "CVPR2020"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "256x256 RGB"
+code_license = "research-only"
+weights_license = "research-only"
+training_data = ["oulu-npu"]
+reported_quality = "CVPR 2020; benchmark OULU-NPU / SiW"
+mobile_fit = "poor"
+classification = "red"
+rationale = "O arquivo LICENSE do repositório adiciona cláusula no topo restringindo o uso apenas a pesquisa e exigindo contato com os autores para uso comercial; além disso, treinado em OULU-NPU (EULA acadêmico)."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/ZitongYu/CDCN/master/LICENSE"
+accessed = "2026-12-15"
+quote = "It is just for research purpose, and commercial use should be contacted with authors first."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/ZitongYu/CDCN/master/LICENSE"
+accessed = "2026-12-15"
+quote = "It is just for research purpose, and commercial use should be contacted with authors first."
+
+# ==============================================================================
+# 5. LANDMARKS / EYE_STATE / HEAD_POSE — 6 candidatos (mínimo: 3 no total)
+# ==============================================================================
+
+[[model]]
+id = "mediapipe-face-landmarker"
+task = "landmarks"
+name = "MediaPipe Face Landmarker (FaceMesh V2 + Blendshape V2)"
+upstream = "https://github.com/google-ai-edge/mediapipe"
+version = "v1-2023-05-03"
+format = ["tflite"]
+size_mb = 3.76
+input = "256x256 RGB"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["google-facemesh-ar-faces"]
+reported_quality = "2.62% tracking / 3.24% reacquisition 2D IOD MAE em 1.700 imagens (17 regiões ONU); 52 blendshapes incl. eyeBlinkLeft/Right MAD 0.199 (Model Cards FaceMesh V2 / Blendshape V2)"
+mobile_fit = "good"
+classification = "yellow"
+rationale = "Pacote único (3.76 MB) que entrega 478 landmarks 3D, pose aproximada e 52 blendshapes (cobrindo eye_state via eyeBlinkLeft/eyeBlinkRight e desafios ativos) sob Apache-2.0. Diferente dos Model Cards do BlazeFace, os PDFs oficiais de Face Mesh V2 e Blendshape V2 NÃO declaram explicitamente o termo 'consented images'; pela regra E3, consent_documented fica 'unknown' e o modelo classifica como yellow até confirmação jurídica."
+legal_questions = [
+  "Diferente do BlazeFace, os Model Cards de Face Mesh V2 e Blendshape V2 não contêm declaração textual explícita de consentimento dos dados de treino: confirmar com jurídico se a garantia Apache-2.0 do Google basta ou exige esclarecimento."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf"
+accessed = "2026-12-15"
+location = "pdf p.1"
+quote = "Apache License, Version 2.0"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Blendshape%20V2.pdf"
+accessed = "2026-12-15"
+location = "pdf p.1"
+quote = "Apache License, Version 2.0"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf"
+accessed = "2026-12-15"
+location = "pdf p.3"
+quote = "Model is trained on images with various lighting, noise and motion conditions and with diverse augmentations."
+
+[[model]]
+id = "rtmpose-face-wflw"
+task = "landmarks"
+name = "RTMPose-Face (WFLW 98 landmarks)"
+upstream = "https://github.com/open-mmlab/mmpose"
+version = "litert-fp16"
+format = ["tflite", "pytorch"]
+size_mb = 33.6
+input = "256x256 RGB"
+code_license = "Apache-2.0"
+weights_license = "Apache-2.0"
+training_data = ["wflw"]
+reported_quality = "~4 ms GPU Pixel 8a; 98 facial landmarks (LiteRT card)"
+mobile_fit = "possible"
+classification = "yellow"
+rationale = "Código MMPose e pesos LiteRT sob Apache-2.0, mas treinados no dataset WFLW (acadêmico, sem licença comercial) e com tamanho (33.6 MB) acima do orçamento total de 30 MB."
+legal_questions = [
+  "Treinado em WFLW (acadêmico): validar restrições comerciais antes de eventual uso."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/open-mmlab/mmpose/main/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://huggingface.co/litert-community/RTMPose-Face-WFLW-LiteRT/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "license: apache-2.0"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://huggingface.co/litert-community/RTMPose-Face-WFLW-LiteRT/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "[RTMPose](https://github.com/open-mmlab/mmpose) (mmpose) face alignment, trained on **WFLW**, converted to"
+
+[[model]]
+id = "pfld-106"
+task = "landmarks"
+name = "PFLD-pytorch (98 landmarks WFLW)"
+upstream = "https://github.com/polarisZhao/PFLD-pytorch"
+version = "master"
+format = ["pytorch", "onnx", "ncnn"]
+size_mb = "unknown"
+input = "112x112 RGB"
+code_license = "none"
+weights_license = "none"
+training_data = ["wflw"]
+reported_quality = "WFLW 98 landmarks (arXiv:1902.10859); exportável para ONNX e ncnn"
+mobile_fit = "good"
+classification = "red"
+rationale = "Apesar de muito leve para mobile (112x112), o repositório polarisZhao/PFLD-pytorch (bem como o upstream guoqiangqi/PFLD) não possui arquivo LICENSE, configurando 'todos os direitos reservados' (none -> red)."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://api.github.com/repos/polarisZhao/PFLD-pytorch"
+accessed = "2026-12-15"
+location = "GitHub repository metadata (sem arquivo LICENSE)"
+quote = '"license": null,'
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://api.github.com/repos/polarisZhao/PFLD-pytorch"
+accessed = "2026-12-15"
+location = "GitHub repository metadata (sem arquivo LICENSE)"
+quote = '"license": null,'
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/polarisZhao/PFLD-pytorch/master/README.md"
+accessed = "2026-12-15"
+quote = "[Wider Facial Landmarks in-the-wild (WFLW)](https://wywu.github.io/projects/LAB/WFLW.html) is a new proposed face dataset."
+
+[[model]]
+id = "insightface-2d106det"
+task = "landmarks"
+name = "InsightFace 2D-106 Landmarks (2d106det)"
+upstream = "https://github.com/deepinsight/insightface/tree/master/alignment/coordinate_reg"
+version = "buffalo_l-2d106det"
+format = ["onnx"]
+size_mb = 5.0
+input = "192x192 RGB"
+code_license = "MIT"
+weights_license = "non-commercial"
+training_data = []
+reported_quality = "MobileNet-0.5, 5 MB, 106 landmarks 2D (InsightFace alignment README)"
+mobile_fit = "good"
+classification = "red"
+rationale = "Código MIT, porém pesos pré-treinados do model zoo do InsightFace são restritos a pesquisa não comercial."
+legal_questions = []
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+accessed = "2026-12-15"
+quote = "The code of InsightFace is released under the MIT License. There is no limitation for both academic and commercial usage."
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/model_zoo/README.md"
+accessed = "2026-12-15"
+quote = "ALL models are available for non-commercial research purposes only."
+
+[[model]]
+id = "6drepnet"
+task = "head_pose"
+name = "6DRepNet (Head Pose Estimation)"
+upstream = "https://github.com/thohemp/6DRepNet"
+version = "master"
+format = ["pytorch"]
+size_mb = "unknown"
+input = "224x224 RGB"
+code_license = "MIT"
+weights_license = "MIT"
+training_data = ["300w-lp"]
+reported_quality = "Trained on 300W-LP, evaluated on AFLW2000 and BIWI (ICIP 2022)"
+mobile_fit = "possible"
+classification = "yellow"
+rationale = "Código e repositório sob licença MIT, mas treinado no dataset sintetizado 300W-LP (derivado de 300W e Basel Face Model, sem licença comercial documentada nem consentimento)."
+legal_questions = [
+  "Pesos MIT treinados em 300W-LP (acadêmico): validar se há risco para uso comercial ou optar por PnP geométrico sobre landmarks."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://raw.githubusercontent.com/thohemp/6DRepNet/master/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://raw.githubusercontent.com/thohemp/6DRepNet/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Permission is hereby granted, free of charge, to any person obtaining a copy"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/thohemp/6DRepNet/master/README.MD"
+accessed = "2026-12-15"
+quote = "## **Trained on 300W-LP, Test on AFLW2000 and BIWI**"
+
+[[model]]
+id = "whenet"
+task = "head_pose"
+name = "WHENet (Wide Headpose Estimation)"
+upstream = "https://github.com/Ascend-Research/HeadPoseEstimation-WHENet"
+version = "BMVC2020"
+format = ["other"]
+size_mb = 18.02
+input = "224x224 RGB"
+code_license = "BSD-3-Clause"
+weights_license = "BSD-3-Clause"
+training_data = ["300w-lp", "cmu-panoptic"]
+reported_quality = "BMVC 2020; EfficientNet-B0 backbone, full 360 yaw range (repo README)"
+mobile_fit = "possible"
+classification = "yellow"
+rationale = "Código e pesos WHENet.h5 (18.02 MB) da Huawei Technologies sob BSD-3-Clause, porém treinados na combinação de 300W-LP e CMU Panoptic (restrito a pesquisa não comercial)."
+legal_questions = [
+  "Pesos BSD-3-Clause treinados em 300W-LP e CMU Panoptic (apenas pesquisa): validar uso comercial ou substituir por estimação geométrica (solvePnP) sobre landmarks."
+]
+
+[[model.evidence]]
+field = "code_license"
+url = "https://api.github.com/repos/Ascend-Research/HeadPoseEstimation-WHENet"
+accessed = "2026-12-15"
+quote = '"spdx_id": "BSD-3-Clause",'
+
+[[model.evidence]]
+field = "weights_license"
+url = "https://api.github.com/repos/Ascend-Research/HeadPoseEstimation-WHENet"
+accessed = "2026-12-15"
+quote = '"spdx_id": "BSD-3-Clause",'
+
+[[model.evidence]]
+field = "training_data"
+url = "https://raw.githubusercontent.com/Ascend-Research/HeadPoseEstimation-WHENet/master/prepare_images.py"
+accessed = "2026-12-15"
+quote = "Preparation of CMU Panoptic derived training data for WHENet"
+
+[[model.evidence]]
+field = "training_data"
+url = "https://arxiv.org/pdf/2005.10353"
+accessed = "2026-12-15"
+location = "pdf p.6"
+quote = "Training data from 300W-LP and the panoptic dataset is used in nearly equal amounts,"
+
+# ==============================================================================
+# 6. DATASETS DE TREINO E AVALIAÇÃO — 20 entradas (todos citados + >= 4 eval)
+# ==============================================================================
+
+[[dataset]]
+id = "google-ar-consented-faces"
+name = "Google Proprietary Consented Smartphone AR Face Dataset (BlazeFace)"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf"
+license = "proprietary-consented"
+commercial_use = "yes"
+consent_documented = "yes"
+withdrawn = false
+use_in_project = ["none"]
+notes = "Dataset proprietário do Google não publicado para download (use_in_project=['none']). O Model Card oficial do BlazeFace (Short-Range e Full-Range) declara explicitamente imagens consentidas de aplicativo AR e distribui os pesos derivados sob Apache-2.0 sem restrições comerciais."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf"
+accessed = "2026-12-15"
+location = "pdf p.1"
+quote = "Apache License, Version 2.0"
+
+[[dataset.evidence]]
+field = "commercial_use"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf"
+accessed = "2026-12-15"
+location = "pdf p.1"
+quote = "Apache License, Version 2.0"
+
+[[dataset.evidence]]
+field = "consent_documented"
+url = "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf"
+accessed = "2026-12-15"
+location = "pdf p.2"
+quote = "This model was trained and evaluated on consented images of people using a mobile AR application captured with smartphone cameras in various “in the wild” conditions."
+
+[[dataset]]
+id = "google-facemesh-ar-faces"
+name = "Google Proprietary Smartphone Selfie/AR Dataset (FaceMesh V2 / Blendshape V2)"
+url = "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf"
+license = "proprietary-undocumented-consent"
+commercial_use = "unclear"
+consent_documented = "unknown"
+withdrawn = false
+use_in_project = ["none"]
+notes = "Dataset proprietário do Google não publicado. Embora o modelo derivado seja Apache-2.0, o PDF do Face Mesh V2 e do Blendshape V2 não traz declaração textual explícita de consentimento dos titulares."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf"
+accessed = "2026-12-15"
+location = "pdf p.1"
+quote = "Apache License, Version 2.0"
+
+[[dataset]]
+id = "widerface"
+name = "WIDER FACE"
+url = "http://shuoyang1213.me/WIDERFACE/"
+license = "CC-BY-NC-ND"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Publicado sob Creative Commons CC BY-NC-ND (não comercial, sem obras derivadas; página oficial não especifica número de versão). Imagens coletadas da web (WIDER). Uso permitido apenas para avaliação/pesquisa interna não comercial."
+
+[[dataset.evidence]]
+field = "license"
+url = "http://shuoyang1213.me/WIDERFACE/"
+accessed = "2026-12-15"
+quote = "Creative Common License (cc by-nc-nd)"
+
+[[dataset]]
+id = "webface600k"
+name = "WebFace600K (InsightFace subset)"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+license = "non-commercial"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["none"]
+notes = "Subconjunto limpo usado no buffalo_l/buffalo_sc do InsightFace; documentação do InsightFace restringe dados anotados e modelos a pesquisa não comercial."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/deepinsight/insightface/master/README.md"
+accessed = "2026-12-15"
+quote = "The training data containing the annotation (and the models trained with these data) are available for non-commercial research purposes only."
+
+[[dataset]]
+id = "webface4m"
+name = "WebFace4M (subconjunto do WebFace260M)"
+url = "https://www.face-benchmark.org/download.html"
+license = "non-commercial"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["none"]
+notes = "Subconjunto de 4M imagens do WebFace260M; imagens web sem consentimento e liberado apenas mediante acordo de pesquisa não comercial."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://www.face-benchmark.org/download.html"
+accessed = "2026-12-15"
+quote = "It is released to researchers under a licence agreement by its authors, and it has never been downloadable from this page."
+
+[[dataset]]
+id = "webface260m"
+name = "WebFace260M / WebFace42M"
+url = "https://www.face-benchmark.org/download.html"
+license = "research-only"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["none"]
+notes = "260M faces raspadas da web sem consentimento; liberado apenas para uso de pesquisa sob acordo de licença com os autores; site antigo transferido em 2026 conforme aviso no domínio."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://www.face-benchmark.org/download.html"
+accessed = "2026-12-15"
+quote = "WebFace260M was released for research use under a licence agreement."
+
+[[dataset]]
+id = "vggface2"
+name = "VGGFace2"
+url = "https://www.robots.ox.ac.uk/~vgg/data/vgg_face2/"
+license = "withdrawn"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = true
+use_in_project = ["none"]
+notes = "Dataset retirado de distribuição oficial pela Universidade de Oxford (sem texto de licença remanescente na página oficial); coletado da web sem consentimento individual."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://www.robots.ox.ac.uk/~vgg/data/vgg_face2/"
+accessed = "2026-12-15"
+location = "seção Download da página oficial Oxford VGG (links removidos, sem termos de licença)"
+quote = "The download links for the VGGFace2 dataset are no\n                  longer available from this website."
+
+[[dataset]]
+id = "hsface-synthetic"
+name = "HSFace (Vec2Face Synthetic Face Datasets)"
+url = "https://huggingface.co/datasets/BooBooWu/Vec2Face"
+license = "MIT"
+commercial_use = "unclear"
+consent_documented = "yes"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Dataset sintético licenciado sob MIT. Porém, o gerador que sintetizou as faces foi treinado em WebFace4M e o repo corrigiu vazamento de identidade em 2025-04-15; marcado como unclear até parecer jurídico."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://huggingface.co/datasets/BooBooWu/Vec2Face/raw/main/README.md"
+accessed = "2026-12-15"
+quote = "license: mit"
+
+[[dataset]]
+id = "ms1mv2"
+name = "MS1MV2 (MS-Celeb-1M ArcFace refined)"
+url = "https://exposing.ai/msceleb/"
+license = "withdrawn-non-commercial"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = true
+use_in_project = ["none"]
+notes = "Derivado do MS-Celeb-1M, retirado de circulação pela Microsoft em maio de 2019 após investigações sobre coleta biométrica não consensual."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://exposing.ai/msceleb/"
+accessed = "2026-12-15"
+quote = "Microsoft has terminated their MS-Celeb website"
+
+[[dataset]]
+id = "casia-surf"
+name = "CASIA-SURF (Multi-modal Face Anti-Spoofing)"
+url = "https://arxiv.org/abs/1812.00408"
+license = "unknown"
+commercial_use = "unknown"
+consent_documented = "unknown"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Dataset de PAD multimodal (1.000 sujeitos, RGB/Depth/IR) para benchmark acadêmico ChaLearn; nem o arXiv nem a página do desafio publicam termos de licença explícitos."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://arxiv.org/abs/1812.00408"
+accessed = "2026-12-15"
+location = "abstract arXiv:1812.00408 e página ChaLearn sem termos de licença explícitos"
+quote = "The dataset is available at"
+
+[[dataset]]
+id = "celeba-spoof"
+name = "CelebA-Spoof (PAD)"
+url = "https://github.com/ZhangYuanhan-AI/CelebA-Spoof"
+license = "non-commercial"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Acordo explícito proíbe exploração comercial e redistribuição. Utilizável apenas para avaliação/pesquisa interna não comercial de PAD."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/ZhangYuanhan-AI/CelebA-Spoof/master/README.md"
+accessed = "2026-12-15"
+quote = "* The CelebA-Spoof dataset is available for **non-commercial research purposes** only."
+
+[[dataset]]
+id = "oulu-npu"
+name = "OULU-NPU Face Presentation Attack Database (PAD)"
+url = "https://sites.google.com/site/oulunpudatabase/"
+license = "custom"
+commercial_use = "no"
+consent_documented = "unknown"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Dataset clássico de PAD móvel (ataques impressos e replay). Exige assinatura de End User License Agreement (EULA) por pesquisador com posição permanente no instituto e e-mail institucional."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://sites.google.com/site/oulunpudatabase/"
+accessed = "2026-12-15"
+location = "seção Download procedure (Google Sites)"
+quote = "End User License Agreement (EULA)"
+
+[[dataset.evidence]]
+field = "license"
+url = "https://sites.google.com/site/oulunpudatabase/"
+accessed = "2026-12-15"
+location = "seção Download procedure (Google Sites)"
+quote = "a person with a permanent position at the institute"
+
+[[dataset]]
+id = "wflw"
+name = "WFLW (Wider Facial Landmarks in-the-wild)"
+url = "https://wywu.github.io/dataset/"
+license = "unknown"
+commercial_use = "unknown"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "10.000 faces com 98 landmarks manuais; o catálogo oficial atual não publica termos de licença e o link antigo WFLW.html retorna 404."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://wywu.github.io/dataset/"
+accessed = "2026-12-15"
+location = "catálogo oficial sem termos de licença (URL antiga WFLW.html retorna 404)"
+quote = "A Large-Scale In-the-wild Dataset for Facial Landmark Detection"
+
+[[dataset]]
+id = "300w-lp"
+name = "300W-LP (Large-Pose Face Alignment)"
+url = "http://www.cbsr.ia.ac.cn/users/xiangyuzhu/projects/3DDFA/main.htm"
+license = "unknown"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Faces sintetizadas em grande pose a partir de 300W e Basel Face Model; página oficial não publica seção ou termos de licença."
+
+[[dataset.evidence]]
+field = "license"
+url = "http://www.cbsr.ia.ac.cn/users/xiangyuzhu/projects/3DDFA/main.htm"
+accessed = "2026-12-15"
+location = "página oficial 3DDFA sem seção ou termos de licença"
+quote = "href=\"Database/300W-LP/main.htm\">300W-LP</a>]: The synthesized large-pose face"
+
+[[dataset]]
+id = "cmu-panoptic"
+name = "CMU Panoptic Studio Dataset"
+url = "http://domedb.perception.cs.cmu.edu/"
+license = "research-only"
+commercial_use = "no"
+consent_documented = "unknown"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Dataset multi-câmera usado no treinamento full-range do WHENet; licença explícita restringe a fins de pesquisa e proíbe qualquer uso comercial ou redistribuição sem permissão."
+
+[[dataset.evidence]]
+field = "license"
+url = "http://domedb.perception.cs.cmu.edu/"
+accessed = "2026-12-15"
+quote = "CMU Panoptic Studio dataset is shared only for research purposes, and this cannot be used for any commercial purposes."
+
+[[dataset]]
+id = "lfw"
+name = "Labeled Faces in the Wild (LFW)"
+url = "https://www.tensorflow.org/datasets/catalog/lfw.md.txt"
+license = "none"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Dataset padrão de avaliação de verificação 1:1 (13.233 imagens de figuras públicas coletadas na web); sem licença comercial explícita; útil apenas como baseline interno histórico de verificação (site original UMass inacessível via DNS)."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://www.tensorflow.org/datasets/catalog/lfw.md.txt"
+accessed = "2026-12-15"
+location = "catálogo TFDS sem licença declarada (site original vis-www.cs.umass.edu/lfw inacessível via DNS)"
+quote = "Labeled Faces in the Wild: A Database for Studying Face Recognition in"
+
+[[dataset]]
+id = "ijb-c"
+name = "IARPA Janus Benchmark-C (IJB-C)"
+url = "https://www.nist.gov/programs-projects/face-challenges"
+license = "withdrawn"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = true
+use_in_project = ["none"]
+notes = "O NIST descontinuou oficialmente a distribuição dos desafios IJB-A, IJB-B e IJB-C em 14 de março de 2023. Não utilizar."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://www.nist.gov/programs-projects/face-challenges"
+accessed = "2026-12-15"
+location = "página oficial NIST Face Challenges"
+quote = "NIST has discontinued distribution of all three IJB challenges (IJB-A, IJB-B, and IJB-C) on March 14th 2023."
+
+[[dataset]]
+id = "rfw"
+name = "RFW (Racial Faces in-the-Wild)"
+url = "http://www.whdeng.cn/RFW/testing.html"
+license = "non-commercial"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Dataset de avaliação de fairness/viés demográfico (4 grupos étnicos). Disponível estritamente para pesquisa não comercial mediante solicitação por e-mail; publicação de métricas agregadas permitida com citação, redistribuição das imagens proibida."
+
+[[dataset.evidence]]
+field = "license"
+url = "http://www.whdeng.cn/RFW/testing.html"
+accessed = "2026-12-15"
+quote = "The RFW dataset is available for non-commercial research purposes only."
+
+[[dataset]]
+id = "fairface"
+name = "FairFace (Balanced Race, Gender, and Age)"
+url = "https://github.com/joojs/fairface"
+license = "CC-BY-4.0"
+commercial_use = "yes"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Licenciado sob CC BY 4.0 (permite uso comercial e publicação de resultados com atribuição), embora as imagens de origem venham do YFCC-100M/web sem consentimento biométrico específico; excelente para avaliação demográfica (raça, gênero, faixa etária)."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/joojs/fairface/master/README.md"
+accessed = "2026-12-15"
+quote = "License: CC BY 4.0"
+
+[[dataset]]
+id = "xqlfw"
+name = "XQLFW (Cross-Quality Labeled Faces in the Wild)"
+url = "https://github.com/Martlgap/xqlfw"
+license = "MIT"
+commercial_use = "no"
+consent_documented = "no"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Código de avaliação sob MIT; imagens derivadas do LFW com degradação sintética de qualidade, útil para avaliar modelos de qualidade (FIQA) e verificação cross-resolution em pesquisa interna."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/Martlgap/xqlfw/main/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[dataset]]
+id = "ofiq-conformance"
+name = "OFIQ Conformance Test Images (ISO/IEC 29794-5)"
+url = "https://github.com/BSI-OFIQ/OFIQ-Project"
+license = "custom"
+commercial_use = "unclear"
+consent_documented = "unknown"
+withdrawn = false
+use_in_project = ["eval"]
+notes = "Imagens de conformidade baixadas do portal ISO (OFIQ-IMAGES.zip) cobrindo cenários como sorriso, óculos escuros, máscara, olhos fechados, múltiplos rostos e desfoque; licença específica vem dentro do pacote ISO."
+
+[[dataset.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/BSI-OFIQ/OFIQ-Project/main/LICENSE.md"
+accessed = "2026-12-15"
+quote = "The license situation of the image files is documented separately in a license file downloaded with the images."
+
+# ==============================================================================
+# 7. RUNTIMES DE INFERÊNCIA — 6 entradas (4 obrigatórios + 2 extras)
+# ==============================================================================
+
+[[runtime]]
+id = "onnxruntime"
+name = "ONNX Runtime"
+license = "MIT"
+platforms = ["android", "ios", "linux", "macos", "windows"]
+accelerators = ["cpu", "xnnpack", "nnapi", "coreml", "qnn"]
+notes = "Licença MIT. Suporta Android/iOS via C API e bindings Rust (ort). ATENÇÃO: NNAPI foi descontinuado no Android 15 (API 35); no Android priorizar XNNPACK (CPU) e QNN (Qualcomm NPU) com fallback CPU; no iOS usar CoreML + CPU/XNNPACK."
+
+[[runtime.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/microsoft/onnxruntime/main/LICENSE"
+accessed = "2026-12-15"
+quote = "MIT License"
+
+[[runtime.evidence]]
+field = "accelerators"
+url = "https://developer.android.com/ndk/guides/neuralnetworks.md.txt"
+accessed = "2026-12-15"
+quote = "but was deprecated in Android 15."
+
+[[runtime]]
+id = "litert"
+name = "LiteRT (anteriormente TensorFlow Lite)"
+license = "Apache-2.0"
+platforms = ["android", "ios", "linux", "macos", "windows", "wasm"]
+accelerators = ["cpu", "xnnpack", "gpu-mldrift", "metal", "coreml", "qnn", "npu-compiled-model"]
+notes = "Licença Apache-2.0. Runtime nativo dos modelos MediaPipe (.tflite/.task). Compiled Model API unifica aceleração GPU (OpenCL/OpenGL/Metal via ML Drift) e NPU (Qualcomm, Google Tensor, MediaTek) substituindo o legado NNAPI."
+
+[[runtime.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/google-ai-edge/LiteRT/main/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[runtime.evidence]]
+field = "accelerators"
+url = "https://raw.githubusercontent.com/google-ai-edge/LiteRT/main/README.md"
+accessed = "2026-12-15"
+quote = "LiteRT continues the legacy of TensorFlow Lite as the trusted, high-performance runtime for on-device AI."
+
+[[runtime]]
+id = "tract"
+name = "Sonos tract"
+license = "Apache-2.0 OR MIT"
+platforms = ["android", "ios", "linux", "macos", "windows", "wasm"]
+accelerators = ["cpu-neon", "cpu-simd", "metal", "apple-gpu"]
+notes = "100% Rust puro (sem dependência C++ de terceiros), licença dual Apache-2.0 OR MIT. Compila facilmente no core Rust para Android/iOS com binário pequeno, executando ONNX/NNEF/TFLite parcial em CPU NEON; menor cobertura de NPU móvel que ORT/LiteRT."
+
+[[runtime.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/sonos/tract/main/LICENSE-APACHE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[runtime.evidence]]
+field = "accelerators"
+url = "https://raw.githubusercontent.com/sonos/tract/main/README.md"
+accessed = "2026-12-15"
+quote = "tract loads ONNX and NNEF models, optimises them, and runs them anywhere —"
+
+[[runtime]]
+id = "ncnn"
+name = "Tencent ncnn"
+license = "BSD-3-Clause"
+platforms = ["android", "ios", "linux", "macos", "windows", "wasm"]
+accelerators = ["cpu-neon", "vulkan"]
+notes = "Licença BSD-3-Clause (com componentes internos sob Zlib). Muito leve e sem dependências externas em runtime, com backend Vulkan GPU; exige conversão de ONNX/PyTorch para .param/.bin via pnnx/onnx2ncnn."
+
+[[runtime.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/Tencent/ncnn/master/LICENSE.txt"
+accessed = "2026-12-15"
+quote = "If you have downloaded a copy of the ncnn binary from Tencent, please note that the ncnn binary is licensed under the BSD 3-Clause License."
+
+[[runtime]]
+id = "mediapipe-tasks"
+name = "MediaPipe Tasks Vision"
+license = "Apache-2.0"
+platforms = ["android", "ios", "linux", "macos", "windows", "wasm"]
+accelerators = ["cpu", "xnnpack", "gpu-opengl", "gpu-metal"]
+notes = "Licença Apache-2.0. Fornece empacotamento completo de pré/pós-processamento (NMS, decodificação de anchors BlazeFace, FaceMesh e blendshapes) sobre LiteRT; útil como referência ou integração nativa Android/iOS caso o core Rust delegue inferência."
+
+[[runtime.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"
+
+[[runtime]]
+id = "candle"
+name = "Hugging Face candle"
+license = "Apache-2.0 OR MIT"
+platforms = ["android", "ios", "linux", "macos", "windows", "wasm"]
+accelerators = ["cpu", "metal", "cuda"]
+notes = "Framework de inferência minimalista em Rust puro (Apache-2.0 OR MIT), candidato secundário para modelos pequenos em Rust sem FFI C++, porém sem suporte maduro a NPU/Vulkan móvel no Android."
+
+[[runtime.evidence]]
+field = "license"
+url = "https://raw.githubusercontent.com/huggingface/candle/main/LICENSE-APACHE"
+accessed = "2026-12-15"
+quote = "Version 2.0, January 2004"

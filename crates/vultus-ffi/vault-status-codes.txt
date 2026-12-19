@@ -1,0 +1,18 @@
+# Fonte única dos códigos de status do cofre Android (byte de status do VaultFacade).
+# Formato: NOME=número (decimal, 0..=255). Linhas vazias e `#` são ignoradas.
+# Consumidores, todos checados por `cargo xtask ci`:
+#   - crates/vultus-ffi/tests/vault_status.rs  (VaultFailure::code/from_code, nos dois sentidos)
+#   - gate `status` do xtask                    (VaultStatus.kt e `fn code` de android_storage.rs)
+# Mudar um número exige mudar este arquivo, o Rust e o Kotlin juntos.
+OK=0
+ALREADY_EXISTS=1
+NOT_FOUND=2
+CHANGED=3
+KEY_LOST=4
+KEY_UNAVAILABLE=5
+AUTH_FAILED=6
+UNSUPPORTED_VERSION=7
+TOO_LARGE=8
+CORRUPT=9
+IO=10
+UNKNOWN=255

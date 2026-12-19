@@ -1,0 +1,744 @@
+# Orçamentos executáveis de performance, memória e tamanho do Vultus (T06).
+# Validado por `cargo xtask budgets` (dentro de `cargo xtask ci`) e aplicado por `cargo xtask perf` / `cargo xtask size`.
+# Ver `docs/reports/perf-baseline-poc.md` e `docs/requirements/targets.toml`.
+
+schema_version = 1
+
+# ==============================================================================
+# Faixa host-dev (Apple M1 Pro / macos-arm64) — runtime padrão `tract` (ADR-0011)
+# ==============================================================================
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.cold_start.cold_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "cold_start"
+metric = "cold_ms"
+baseline = 221.657
+limit = 277.500
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-006"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Soma da carga a frio dos dois modelos (BlazeFace ONNX + SFace ONNX) com verificação SHA-256."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.preprocess.p50_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "preprocess"
+metric = "p50_ms"
+baseline = 0.163
+limit = 0.350
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15))"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Pré-processamento letterbox RGB 128x128 [-1.0, 1.0] para BlazeFace."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.preprocess.p95_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "preprocess"
+metric = "p95_ms"
+baseline = 0.174
+limit = 0.350
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15))"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Cauda p95 de pré-processamento sub-ms com piso contra jitter de timer do SO."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.preprocess.p99_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "preprocess"
+metric = "p99_ms"
+baseline = 0.187
+limit = 0.450
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.25)) [informativo]"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo (H3): com N=200, p99 reflete apenas 2 amostras de cauda."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect.p50_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect"
+metric = "p50_ms"
+baseline = 2.080
+limit = 3.000
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Inferência bruta BlazeFace 128x128 em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect.p95_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect"
+metric = "p95_ms"
+baseline = 2.194
+limit = 3.000
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Cauda p95 BlazeFace 128x128 em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect.p99_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect"
+metric = "p99_ms"
+baseline = 2.305
+limit = 3.500
+margin_rule = "ceil_0.5(max(baseline * 1.50, baseline + 0.50)) [informativo]"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo (H3): com N=200, p99 reflete apenas 2 amostras de cauda."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.align.p50_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "align"
+metric = "p50_ms"
+baseline = 0.136
+limit = 0.300
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15))"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Alinhamento Umeyama 112x112 BGR em Rust puro."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.align.p95_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "align"
+metric = "p95_ms"
+baseline = 0.151
+limit = 0.300
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15))"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Cauda p95 de alinhamento sub-ms com piso contra preempções curtas do macOS."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.align.p99_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "align"
+metric = "p99_ms"
+baseline = 0.170
+limit = 0.400
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.25)) [informativo]"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo (H3): com N=200, p99 reflete apenas 2 amostras de cauda."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.embed.p50_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "embed"
+metric = "p50_ms"
+baseline = 16.522
+limit = 21.000
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Inferência SFace 112x112 BGR em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.embed.p95_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "embed"
+metric = "p95_ms"
+baseline = 17.564
+limit = 22.000
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Cauda p95 SFace 112x112 BGR em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.embed.p99_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "embed"
+metric = "p99_ms"
+baseline = 17.922
+limit = 27.000
+margin_rule = "ceil_0.5(max(baseline * 1.50, baseline + 0.50)) [informativo]"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo (H3): com N=200, p99 reflete apenas 2 amostras de cauda."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect_align_embed.p50_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect_align_embed"
+metric = "p50_ms"
+baseline = 18.246
+limit = 23.000
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-001"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Pipeline ponta a ponta por rosto (detect -> align -> embed) em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect_align_embed.p95_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect_align_embed"
+metric = "p95_ms"
+baseline = 18.738
+limit = 23.500
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-001"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Cauda p95 ponta a ponta por rosto em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect_align_embed.p99_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect_align_embed"
+metric = "p99_ms"
+baseline = 19.247
+limit = 29.000
+margin_rule = "ceil_0.5(max(baseline * 1.50, baseline + 0.50)) [informativo]"
+req = "REQ-PRF-001"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo (H3): com N=200, p99 reflete apenas 2 amostras de cauda."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.process.peak_rss_mb"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "process"
+metric = "peak_rss_mb"
+baseline = 194.109
+limit = 223.000
+margin_rule = "ceil_1(baseline * 1.15)"
+req = "REQ-PRF-004"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Pico de RSS (ru_maxrss) do bench_worker isolado com BlazeFace + SFace (~194 MB; ver análise em perf-baseline-poc.md)."
+
+# Pendências REQ-PRF-003 na faixa host-dev
+[[budget]]
+id = "host-dev.macos-arm64.tract.frame_convert.p50_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "frame_convert"
+metric = "p50_ms"
+baseline = 0.423
+limit = 0.650
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15))"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Amostragem direta YUV 1280x720 (NV21/YUV_420_888 ps=2, Deg90, mirrored) para os dois tensores (128x128 + 112x112)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.frame_convert.p95_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "frame_convert"
+metric = "p95_ms"
+baseline = 0.446
+limit = 0.700
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15))"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Cauda p95 de frame_convert 1280x720 (128x128 com pré-filtro 2x2 + 112x112 bilinear)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.frame_convert.p99_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "frame_convert"
+metric = "p99_ms"
+baseline = 0.459
+limit = 0.750
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.25)) [informativo]"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo (H3): cauda p99 de frame_convert 1280x720."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.frame_convert_640x480.p95_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "frame_convert_640x480"
+metric = "p95_ms"
+baseline = 0.472
+limit = 0.750
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15)) [informativo]"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo: frame_convert 640x480 (128x128 + 112x112, NV21/YUV_420_888 ps=2, Deg90)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.frame_convert_1920x1080.p95_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "frame_convert_1920x1080"
+metric = "p95_ms"
+baseline = 0.449
+limit = 0.700
+margin_rule = "ceil_0.05(max(baseline * 1.50, baseline + 0.15)) [informativo]"
+req = "REQ-PRF-003"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo: frame_convert 1920x1080 (128x128 com pré-filtro 2x2 + 112x112, NV21/YUV_420_888 ps=2, Deg90)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect_align_embed_yuv.p50_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect_align_embed_yuv"
+metric = "p50_ms"
+baseline = 18.498
+limit = 23.500
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-001"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Pipeline ponta a ponta a partir de YUV 1280x720 (NV21/YUV_420_888 ps=2, Deg90, mirrored) em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect_align_embed_yuv.p95_ms"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect_align_embed_yuv"
+metric = "p95_ms"
+baseline = 19.102
+limit = 24.000
+margin_rule = "ceil_0.5(baseline * 1.25)"
+req = "REQ-PRF-001"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Cauda p95 ponta a ponta a partir de YUV 1280x720 em tract (1 thread)."
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.detect_align_embed_yuv.p99_ms"
+status = "report"
+tier = "host-dev"
+platform = "macos-arm64"
+host = "apple-m1-pro"
+runtime = "tract"
+stage = "detect_align_embed_yuv"
+metric = "p99_ms"
+baseline = 19.583
+limit = 29.500
+margin_rule = "ceil_0.5(max(baseline * 1.50, baseline + 0.50)) [informativo]"
+req = "REQ-PRF-001"
+source = "mediana 3 execuções cargo xtask perf em Apple M1 Pro (host apple-m1-pro)"
+notes = "Informativo (H3): cauda p99 ponta a ponta a partir de YUV 1280x720."
+
+[[budget]]
+id = "host-dev.all.none.quality.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "host-dev"
+platform = "all"
+runtime = "none"
+stage = "quality"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente avaliação de qualidade em T10)"
+notes = "Heurísticas/modelo de qualidade facial entram na T10."
+
+[[budget]]
+id = "host-dev.all.none.pad_passive.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "host-dev"
+platform = "all"
+runtime = "none"
+stage = "pad_passive"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente PAD passivo em T10)"
+notes = "Modelo de liveness passivo entra na T10."
+
+# ==============================================================================
+# Orçamentos de tamanho (dependem de toolchain/target, sem seletor `host`)
+# ==============================================================================
+
+[[budget]]
+id = "host-dev.macos-arm64.tract.core_probe.stripped_bytes"
+status = "active"
+tier = "host-dev"
+platform = "macos-arm64"
+runtime = "tract"
+stage = "core_probe"
+metric = "stripped_bytes"
+baseline = 13442816
+limit = 14115840
+margin_rule = "ceil_kib(baseline * 1.05)"
+req = "REQ-PRF-005"
+source = "size_probe_tract release (rustc 1.100.1, lto=fat, codegen-units=1, opt-level=3, strip=symbols)"
+notes = "Binário stripped mínimo com vultus-core + vultus-infer[rt-tract] sem dylib externa."
+
+[[budget]]
+id = "host-dev.all.none.model_blazeface_onnx.download_bytes"
+status = "active"
+tier = "host-dev"
+platform = "all"
+runtime = "none"
+stage = "model_blazeface_onnx"
+metric = "download_bytes"
+baseline = 425659
+limit = 425659
+margin_rule = "exact(manifest.size_bytes)"
+req = "REQ-PRF-005"
+source = "models/manifest.toml (blazeface-short-range-onnx, sha256 2d83bf71...)"
+notes = "Peso ONNX não comprimido; download igual ao arquivo instalado no host."
+
+[[budget]]
+id = "host-dev.all.none.model_blazeface_onnx.installed_bytes"
+status = "active"
+tier = "host-dev"
+platform = "all"
+runtime = "none"
+stage = "model_blazeface_onnx"
+metric = "installed_bytes"
+baseline = 425659
+limit = 425659
+margin_rule = "exact(manifest.size_bytes)"
+req = "REQ-PRF-005"
+source = "models/manifest.toml (blazeface-short-range-onnx, sha256 2d83bf71...)"
+notes = "Peso ONNX em disco pronto para carregamento."
+
+[[budget]]
+id = "host-dev.all.none.model_sface_onnx.download_bytes"
+status = "active"
+tier = "host-dev"
+platform = "all"
+runtime = "none"
+stage = "model_sface_onnx"
+metric = "download_bytes"
+baseline = 38696353
+limit = 38696353
+margin_rule = "exact(manifest.size_bytes)"
+req = "REQ-PRF-005"
+source = "models/manifest.toml (sface-2021dec-onnx, sha256 0ba9fbfa..., internal-poc)"
+notes = "Peso ONNX FP32 do PoC interno; download igual ao arquivo instalado no host."
+
+[[budget]]
+id = "host-dev.all.none.model_sface_onnx.installed_bytes"
+status = "active"
+tier = "host-dev"
+platform = "all"
+runtime = "none"
+stage = "model_sface_onnx"
+metric = "installed_bytes"
+baseline = 38696353
+limit = 38696353
+margin_rule = "exact(manifest.size_bytes)"
+req = "REQ-PRF-005"
+source = "models/manifest.toml (sface-2021dec-onnx, sha256 0ba9fbfa..., internal-poc)"
+notes = "Peso ONNX FP32 em disco."
+
+# ==============================================================================
+# Faixas mobile e ABIs Android — pendentes até medição em hardware físico (T08/T09)
+# ==============================================================================
+
+[[budget]]
+id = "low.android-arm64-v8a.tract.core_android_arm64_v8a.stripped_bytes"
+status = "active"
+tier = "low"
+platform = "android-arm64-v8a"
+runtime = "tract"
+stage = "core_android_arm64_v8a"
+metric = "stripped_bytes"
+baseline = 15462312
+limit = 16235520
+margin_rule = "ceil_kib(baseline * 1.05)"
+req = "REQ-PRF-005"
+source = "cargo xtask android em vultus-sdk-release.aar (rustc 1.100.1, NDK 27.2.12479018, lto=fat, panic=abort, strip=symbols)"
+notes = "Tamanho descompactado de jni/arm64-v8a/libvultus_ffi.so (5 611 798 B compactado no AAR); margem +5% conforme T06."
+
+[[budget]]
+id = "low.android-armeabi-v7a.tract.core_android_armeabi_v7a.stripped_bytes"
+status = "active"
+tier = "low"
+platform = "android-armeabi-v7a"
+runtime = "tract"
+stage = "core_android_armeabi_v7a"
+metric = "stripped_bytes"
+baseline = 9254316
+limit = 9717760
+margin_rule = "ceil_kib(baseline * 1.05)"
+req = "REQ-PRF-005"
+source = "cargo xtask android em vultus-sdk-release.aar (rustc 1.100.1, NDK 27.2.12479018, lto=fat, panic=abort, strip=symbols)"
+notes = "Tamanho descompactado de jni/armeabi-v7a/libvultus_ffi.so (4 642 689 B compactado no AAR); margem +5% conforme T06."
+
+[[budget]]
+id = "low.android.none.frame_convert.p95_ms"
+status = "pending"
+owner_task = "T07"
+tier = "low"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "frame_convert"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T07/T08)"
+notes = "Conversão YUV->RGB em dispositivo low."
+
+[[budget]]
+id = "low.android.tract.detect.p95_ms"
+status = "pending"
+owner_task = "T08"
+tier = "low"
+platform = "android-arm64-v8a"
+runtime = "tract"
+stage = "detect"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente medição em dispositivo físico low na T08)"
+notes = "Detecção facial em dispositivo low."
+
+[[budget]]
+id = "low.android.none.quality.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "low"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "quality"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T10)"
+notes = "Avaliação de qualidade em dispositivo low."
+
+[[budget]]
+id = "low.android.tract.embed.p95_ms"
+status = "pending"
+owner_task = "T08"
+tier = "low"
+platform = "android-arm64-v8a"
+runtime = "tract"
+stage = "embed"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente medição em dispositivo físico low na T08)"
+notes = "Extração de embedding em dispositivo low."
+
+[[budget]]
+id = "low.android.none.pad_passive.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "low"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "pad_passive"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T10)"
+notes = "PAD passivo em dispositivo low."
+
+[[budget]]
+id = "mid.android.none.frame_convert.p95_ms"
+status = "pending"
+owner_task = "T07"
+tier = "mid"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "frame_convert"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T07/T08)"
+notes = "Conversão YUV->RGB em dispositivo mid."
+
+[[budget]]
+id = "mid.android.tract.detect.p95_ms"
+status = "pending"
+owner_task = "T08"
+tier = "mid"
+platform = "android-arm64-v8a"
+runtime = "tract"
+stage = "detect"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente medição em dispositivo físico mid na T08)"
+notes = "Detecção facial em dispositivo mid."
+
+[[budget]]
+id = "mid.android.none.quality.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "mid"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "quality"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T10)"
+notes = "Avaliação de qualidade em dispositivo mid."
+
+[[budget]]
+id = "mid.android.tract.embed.p95_ms"
+status = "pending"
+owner_task = "T08"
+tier = "mid"
+platform = "android-arm64-v8a"
+runtime = "tract"
+stage = "embed"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente medição em dispositivo físico mid na T08)"
+notes = "Extração de embedding em dispositivo mid."
+
+[[budget]]
+id = "mid.android.none.pad_passive.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "mid"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "pad_passive"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T10)"
+notes = "PAD passivo em dispositivo mid."
+
+[[budget]]
+id = "high.android.none.frame_convert.p95_ms"
+status = "pending"
+owner_task = "T07"
+tier = "high"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "frame_convert"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T07/T08)"
+notes = "Conversão YUV->RGB em dispositivo high."
+
+[[budget]]
+id = "high.android.tract.detect.p95_ms"
+status = "pending"
+owner_task = "T08"
+tier = "high"
+platform = "android-arm64-v8a"
+runtime = "tract"
+stage = "detect"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente medição em dispositivo físico high na T08)"
+notes = "Detecção facial em dispositivo high."
+
+[[budget]]
+id = "high.android.none.quality.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "high"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "quality"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T10)"
+notes = "Avaliação de qualidade em dispositivo high."
+
+[[budget]]
+id = "high.android.tract.embed.p95_ms"
+status = "pending"
+owner_task = "T08"
+tier = "high"
+platform = "android-arm64-v8a"
+runtime = "tract"
+stage = "embed"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente medição em dispositivo físico high na T08)"
+notes = "Extração de embedding em dispositivo high."
+
+[[budget]]
+id = "high.android.none.pad_passive.p95_ms"
+status = "pending"
+owner_task = "T10"
+tier = "high"
+platform = "android-arm64-v8a"
+runtime = "none"
+stage = "pad_passive"
+metric = "p95_ms"
+req = "REQ-PRF-003"
+source = "docs/requirements/targets.toml (pendente T10)"
+notes = "PAD passivo em dispositivo high."

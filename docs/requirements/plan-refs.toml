@@ -1,0 +1,10 @@
+# Identificadores citáveis do plano original (`plan.md §N`) e da revisão
+# (`plan-revised.md P/L/A`). Somente identificadores: os planos são locais e não são versionados.
+# O gate `docs` valida `sources` de requirements.toml e coverage.toml contra esta lista.
+
+sections = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+revision_refs = [
+  "P1", "P2", "P3", "P4", "P5",
+  "L1", "L2", "L3", "L4", "L5", "L6", "L7",
+  "A1", "A2", "A3", "A4",
+]

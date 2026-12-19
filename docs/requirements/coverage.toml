@@ -1,0 +1,160 @@
+# Matriz de cobertura das decisões pendentes (§16), riscos (§17) e pontos da revisão (P1–P5, L1–L7, A1–A4).
+# Validado por `cargo xtask docs`.
+
+# --- plan.md §16: Decisões pendentes (15 itens) ---
+
+[[item]]
+source = "plan.md §16 Compatibilidade"
+covered_by = ["REQ-PLT-003", "ADR-0006", "ADR-0009"]
+
+[[item]]
+source = "plan.md §16 Performance"
+covered_by = ["REQ-PRF-001", "REQ-PRF-002", "REQ-PRF-003", "ADR-0006"]
+
+[[item]]
+source = "plan.md §16 Memória"
+covered_by = ["REQ-PRF-004", "ADR-0006"]
+
+[[item]]
+source = "plan.md §16 Tamanho"
+covered_by = ["REQ-PRF-005", "ADR-0006"]
+
+[[item]]
+source = "plan.md §16 Modelos"
+covered_by = ["REQ-MOD-001", "REQ-MOD-003", "REQ-MOD-004", "ADR-0008", "ADR-0009"]
+
+[[item]]
+source = "plan.md §16 Thresholds"
+covered_by = ["REQ-POL-004", "REQ-QA-001", "REQ-QA-002", "ADR-0007"]
+
+[[item]]
+source = "plan.md §16 Enrollment"
+covered_by = ["REQ-ENR-003", "REQ-ENR-005", "REQ-ENR-006", "ADR-0005"]
+
+[[item]]
+source = "plan.md §16 Criptografia"
+covered_by = ["REQ-TPL-002", "REQ-TPL-003", "REQ-SEC-002", "REQ-SEC-003", "ADR-0003", "ADR-0005"]
+
+[[item]]
+source = "plan.md §16 Resultado offline"
+covered_by = ["REQ-OFF-001", "REQ-OFF-002", "REQ-OFF-003", "REQ-OFF-004", "ADR-0003"]
+
+[[item]]
+source = "plan.md §16 Atestação"
+covered_by = ["REQ-OFF-006", "REQ-LIV-008", "ADR-0003"]
+
+[[item]]
+source = "plan.md §16 LGPD"
+covered_by = ["REQ-PRV-001", "REQ-PRV-006", "REQ-PRV-007", "REQ-PRV-008", "REQ-TPL-005", "ADR-0004", "ADR-0005"]
+
+[[item]]
+source = "plan.md §16 Backend"
+covered_by = ["REQ-BCK-001", "REQ-BCK-006"]
+
+[[item]]
+source = "plan.md §16 Licença"
+covered_by = ["REQ-LEG-001", "REQ-LEG-002", "REQ-LEG-003", "ADR-0001", "ADR-0008"]
+
+[[item]]
+source = "plan.md §16 Segurança de release"
+covered_by = ["REQ-REL-005"]
+
+[[item]]
+source = "plan.md §16 UX"
+covered_by = ["REQ-CAP-009", "REQ-CAP-010"]
+
+# --- plan.md §17: Riscos principais (7 itens) ---
+
+[[item]]
+source = "plan.md §17 R1 Desempenho variável por dispositivo"
+covered_by = ["REQ-MOD-002", "REQ-PRF-001", "REQ-PRF-004", "REQ-QA-008", "ADR-0006"]
+
+[[item]]
+source = "plan.md §17 R2 Falsas aceitações ou rejeições"
+covered_by = ["REQ-POL-004", "REQ-QA-001", "REQ-QA-004", "REQ-QA-007", "ADR-0007"]
+
+[[item]]
+source = "plan.md §17 R3 Ataques de apresentação e injeção"
+covered_by = ["REQ-LIV-004", "REQ-LIV-005", "REQ-SEC-001", "ADR-0007"]
+
+[[item]]
+source = "plan.md §17 R4 Proteção de templates"
+covered_by = ["REQ-TPL-002", "REQ-TPL-003", "REQ-PRV-003", "REQ-PRV-005", "REQ-SEC-002", "ADR-0005"]
+
+[[item]]
+source = "plan.md §17 R5 Complexidade multiplataforma"
+covered_by = ["REQ-PLT-001", "REQ-PLT-002", "REQ-PLT-004", "REQ-PLT-005", "ADR-0002", "ADR-0009"]
+
+[[item]]
+source = "plan.md §17 R6 Licenciamento de modelos e dependências"
+covered_by = ["REQ-LEG-001", "REQ-LEG-003", "REQ-SEC-005", "ADR-0001", "ADR-0008"]
+
+[[item]]
+source = "plan.md §17 R7 Alegações de segurança sem evidência"
+covered_by = ["REQ-LEG-005", "REQ-OFF-005", "REQ-QA-005", "REQ-QA-006", "ADR-0007"]
+
+# --- plan-revised.md: Principais problemas, Lacunas menores e Ajustes no roadmap (16 itens) ---
+
+[[item]]
+source = "plan-revised.md P1 Licença dos modelos pré-benchmark"
+covered_by = ["REQ-LEG-001", "REQ-MOD-004", "ADR-0008"]
+
+[[item]]
+source = "plan-revised.md P2 Licença do repositório e definição de derivados"
+covered_by = ["REQ-LEG-002", "REQ-LEG-003", "ADR-0001"]
+
+[[item]]
+source = "plan-revised.md P3 Modelo de confiança do offline e vinculação"
+covered_by = ["REQ-OFF-001", "REQ-OFF-002", "REQ-OFF-004", "REQ-OFF-005", "REQ-SEC-006", "ADR-0003"]
+
+[[item]]
+source = "plan-revised.md P4 Template versionado por modelo e novo enrollment"
+covered_by = ["REQ-TPL-004", "REQ-TPL-005", "REQ-ENR-006", "ADR-0005"]
+
+[[item]]
+source = "plan-revised.md P5 Metas por estágio e faixa de aparelho"
+covered_by = ["REQ-PRF-001", "REQ-PRF-002", "REQ-PRF-003", "REQ-PRF-004", "REQ-PRF-005", "ADR-0006"]
+
+[[item]]
+source = "plan-revised.md L1 Padrões de referência ISO/IEC e CEN/TS"
+covered_by = ["REQ-QA-005", "REQ-QA-009", "REQ-QA-010", "REQ-QA-011", "ADR-0007"]
+
+[[item]]
+source = "plan-revised.md L2 Fairness demográfico e FTA/FTE"
+covered_by = ["REQ-QA-003", "REQ-QA-004", "ADR-0007"]
+
+[[item]]
+source = "plan-revised.md L3 Spike mínimo de iOS no PoC"
+covered_by = ["REQ-PLT-004", "ADR-0009"]
+
+[[item]]
+source = "plan-revised.md L4 FFI, runtimes candidatos e fim do NNAPI"
+covered_by = ["REQ-PLT-005", "REQ-MOD-003", "ADR-0009"]
+
+[[item]]
+source = "plan-revised.md L5 Proteção de pesos dos modelos"
+covered_by = ["REQ-MOD-006", "ADR-0008"]
+
+[[item]]
+source = "plan-revised.md L6 Telemetria zero por padrão e opt-in"
+covered_by = ["REQ-PRV-001", "REQ-PRV-002", "ADR-0004"]
+
+[[item]]
+source = "plan-revised.md L7 Medição separada do pipeline de frames YUV->RGB"
+covered_by = ["REQ-PRF-003", "ADR-0006"]
+
+[[item]]
+source = "plan-revised.md A1 Threat model e desenho criptográfico no PoC/MVP"
+covered_by = ["REQ-SEC-003", "REQ-TPL-003", "ADR-0003", "ADR-0005"]
+
+[[item]]
+source = "plan-revised.md A2 Licenças de modelos no PoC e repo privado até revisão"
+covered_by = ["REQ-LEG-001", "REQ-LEG-002", "ADR-0001", "ADR-0008"]
+
+[[item]]
+source = "plan-revised.md A3 Spike iOS e escolha de FFI no PoC"
+covered_by = ["REQ-PLT-004", "REQ-PLT-005", "ADR-0009"]
+
+[[item]]
+source = "plan-revised.md A4 Decisões pendentes de template, re-enrollment, assurance e pesos"
+covered_by = ["REQ-TPL-004", "REQ-ENR-006", "REQ-OFF-001", "REQ-MOD-006", "ADR-0003", "ADR-0005", "ADR-0008"]

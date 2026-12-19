@@ -1,0 +1,156 @@
+# Proveniência e licenciamento das fixtures faciais de teste — Vultus
+# AVISO (direitos de personalidade / F1): Todas as imagens listadas neste arquivo destinam-se
+# exclusivamente a testes internos de correção (`usage = "internal-test"`), nunca para
+# material de marketing, demonstração pública ou treinamento de modelos.
+
+schema_version = 1
+
+[[fixture]]
+file = "id01_a.jpg"
+identity = "id01"
+usage = "internal-test"
+session = "113th Congress"
+year = 2013
+source_url = "https://upload.wikimedia.org/wikipedia/commons/7/7e/Sanford_Bishop--113th_Congress--.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Sanford_Bishop--113th_Congress--.jpg"
+author = "United States House of Representatives"
+sha256 = "06fa9a161953c0a53edb6efa568af36c3a5ef48d41f01ef0b9e8f68bec7127dc"
+width = 400
+height = 614
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id01_b.jpg"
+identity = "id01"
+usage = "internal-test"
+session = "118th Congress"
+year = 2022
+source_url = "https://upload.wikimedia.org/wikipedia/commons/5/56/Sanford_Bishop_portrait_%28118th_Congress%29.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Sanford_Bishop_portrait_(118th_Congress).jpg"
+author = "U.S. House of Representatives"
+sha256 = "6849fbc5a51e63daab8d4cf9107ef8bb481a7905e62ada97002a64c64f4d931c"
+width = 335
+height = 410
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id02_a.jpg"
+identity = "id02"
+usage = "internal-test"
+session = "116th Congress"
+year = 2018
+source_url = "https://upload.wikimedia.org/wikipedia/commons/2/2a/Angie_Craig_%28MN-02%29.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Angie_Craig_(MN-02).jpg"
+author = "U.S. House of Representatives - Office of the Clerk"
+sha256 = "40a91def41cb7a52aacba80a72613a7152debfad8cbf2a8af590b68ba23d841b"
+width = 335
+height = 410
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id02_b.jpg"
+identity = "id02"
+usage = "internal-test"
+session = "118th Congress"
+year = 2022
+source_url = "https://upload.wikimedia.org/wikipedia/commons/7/70/Angie_Craig_portrait_%28118th_Congress%29.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Angie_Craig_portrait_(118th_Congress).jpg"
+author = "U.S. House of Representatives - Office of the Clerk"
+sha256 = "135f37bebe342f9ac3a7168ddbfd99e0db9f61503d2091fee413b2f9763347c1"
+width = 335
+height = 410
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id03_a.jpg"
+identity = "id03"
+usage = "internal-test"
+session = "116th Congress"
+year = 2019
+source_url = "https://upload.wikimedia.org/wikipedia/commons/5/58/Pete_Aguilar_116th_Congress.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Pete_Aguilar_116th_Congress.jpg"
+author = "The Clerk of the United States House of Representatives"
+sha256 = "b9109e06e547680beb03fc198a499e49ec191f658504e006071f5a3217a630a6"
+width = 335
+height = 410
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id03_b.jpg"
+identity = "id03"
+usage = "internal-test"
+session = "118th Congress"
+year = 2022
+source_url = "https://upload.wikimedia.org/wikipedia/commons/f/f3/Pete_Aguilar_%28118th_Congress%29.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Pete_Aguilar_(118th_Congress).jpg"
+author = "U.S. House of Representatives — Office of the Clerk"
+sha256 = "7f40b51d4e9b8b98578a4e3f00bde83e6eb126507271ed5f95d445b4162a2c80"
+width = 335
+height = 410
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id04_a.jpg"
+identity = "id04"
+usage = "internal-test"
+session = "2024-02-08 corporate portrait"
+year = 2024
+source_url = "https://upload.wikimedia.org/wikipedia/commons/8/8d/Image_vb_face.jpg"
+license = "CC0-1.0"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Image_vb_face.jpg"
+author = "société Bastide le confort médicale"
+sha256 = "c2046390880ac16ad5c6415ec955d573be980b780d78806a8fa4a1539c9d1ac5"
+width = 400
+height = 348
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id05_a.jpg"
+identity = "id05"
+usage = "internal-test"
+session = "119th Congress"
+year = 2025
+source_url = "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sen._Angela_Alsobrooks_official_Senate_photo%2C_119th_Congress_Higher_def_%28cropped%29.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Sen._Angela_Alsobrooks_official_Senate_photo,_119th_Congress_Higher_def_(cropped).jpg"
+author = "United States Senate"
+sha256 = "43fbeca1768dd6d47e9d249304b5e98d3da841fd7baf766b57890078f695b97c"
+width = 372
+height = 497
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id06_a.jpg"
+identity = "id06"
+usage = "internal-test"
+session = "115th Congress"
+year = 2016
+source_url = "https://upload.wikimedia.org/wikipedia/commons/5/57/Ro_Khanna.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Ro_Khanna.jpg"
+author = "U.S. House of Representatives"
+sha256 = "bc8b83f6715ff4e47ef23a23efd3ad45a81c67ed8f571d7e31e9bf3088707444"
+width = 335
+height = 410
+accessed = "2026-12-15"
+
+[[fixture]]
+file = "id07_a.jpg"
+identity = "id07"
+usage = "internal-test"
+session = "119th Congress"
+year = 2025
+source_url = "https://upload.wikimedia.org/wikipedia/commons/5/5d/Rep._Yassamin_Ansari_official_photo%2C_119th_Congress_%283x4_crop%29.jpg"
+license = "public-domain"
+license_evidence_url = "https://commons.wikimedia.org/wiki/File:Rep._Yassamin_Ansari_official_photo,_119th_Congress_(3x4_crop).jpg"
+author = "House Creative Services"
+sha256 = "26412c67941d30487751af1666fd57957a12925ad3ffcab66b7e55959ebb5af1"
+width = 853
+height = 1137
+accessed = "2026-12-15"

@@ -1,0 +1,30 @@
+[package]
+name = "vultus-uniffi-proto"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+# Experiment-only prototype outside workspace: uniffi 0.33.0 is MPL-2.0.
+license = "LicenseRef-Proprietary"
+publish = false
+
+[workspace]
+
+[lib]
+name = "vultus_uniffi_proto"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+uniffi = { version = "0.33.0", features = ["cli"] }
+vultus-core = { path = "../../../crates/vultus-core" }
+vultus-infer = { path = "../../../crates/vultus-infer", default-features = false, features = ["rt-tract"] }
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+opt-level = 3

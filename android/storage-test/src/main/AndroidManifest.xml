@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Isolated T18 test package. No permissions, no activities, no backup, no network. -->
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:label="Vultus T18 storage test"
+        android:supportsRtl="true" />
+
+    <instrumentation
+        android:name="com.vultus.storagetest.StorageInstrumentation"
+        android:label="Vultus T18 storage test"
+        android:targetPackage="com.vultus.storagetest" />
+</manifest>
